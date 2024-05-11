@@ -1,10 +1,132 @@
-# Step 0: Prepare HW
+# Set up
 
-You need:
-* Computer with Ubuntu 22.04
-* STM32MP1 board.
+_Prepare Hardware and set up Workspace_
+
+> [!NOTE]
+> This document is lacking images
+
+### Hardware checklist
+You will need:
+* STM32MP157x-DK2 board (e.g., STM32MP157C-DK2)
+* MicroSD card with at least 8Gb of memory.
+* Micro USB Type-B to USB Type-A cable.
+* 5V/3A power supply.
+* A Computer running Ubuntu 20.04 or 22.04.
+
+The authors use the **STM32MP157C-DK2** board and a computer running **Ubuntu 22.04** so this document will refer to those devices. \
+Change commands/codes accordingly if you use other platforms to replicate this work.
+
+### Set up Workspace on the Ubuntu 22.04 machine
+
+> [!TIP]
+> open a text editor and copy these commands into it to see if you accidentally copy unnecessary characters, fix it, and finally copy into your terminal
+
+Go to home directory \
+```
+cd
+```
+Create a workspace directory named `esps_ws` in home directory \
+```
+mkdir esps_ws esps_ws/toolchain esps_ws/bootloader esps_ws/tinysystem
+```
+
+***
+
+# Build Cross-compiling toolchain
+_Build crosstool-NG_
+
+### Set up
+Go to $HOME/esps_ws/toolchain directory \
+```
+cd $HOME/esps_ws/toolchain
+```
+Install necessary packages to build crosstool-NG tool
+```
+sudo apt install build-essential git autoconf bison flex texinfo help2man gawk libtool-bin libncurses5-dev unzip
+```
+Get crosstool-NG from its source repository, version 1.26.0
+```
+git clone https://github.com/crosstool-ng/crosstool-ng
+cd crosstool-ng/
+git checkout crosstool-ng-1.26.0
+```
+
+### Install crosstool-NG
+https://crosstool-ng.github.io/docs/install/
+
+Run this to generate configure script
+```
+./bootstrap
+```
+Install crosstool-NG locally in the current directory
+```
+./configure --enable-local
+make
+```
+Test by running
+```
+./ct-ng help
+```
+
+### Configure crosstool-NG
+https://crosstool-ng.github.io/docs/configuration/
+
+Run this command to list available configuration files for multiple setups. crosstool-NG calls them _samples_.
+```
+./ct-ng list-samples
+```
+We wish to load a Cortex A7 sample because the STM32MP157C-DK2 has Cortex A7. However, as of April 2024, there is no Cortex A7 sample. So we will use the Cortex A5 sample and configure it further. \
+One of the samples listed by the command above should display the `arm-cortexa5-linux-uclibcgnueabihf`. We will load this one. 
+```
+./ct-ng arm-cortexa5-linux-uclibcgnueabihf
+```
+Run this command to further configure our sample to suit our needs
+```
+./ct-ng menuconfig
+```
+
+The menuconfig will be displayed like the following image
+![crosstool-NG menuconfig](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6d5a3e83-6d01-4b87-ad64-4e0b32eecc8f)
+
+In `Paths and misc options`
+* enable `Try features marked as EXPERIMENTAL`
+
+In `Target options`
+* look for `Emit assembly for CPU`, press Enter and modify it to be `cortex-a7`
+* look for `Use specific FPU`, press Enter and modify it to be `vfpv4`
+
+In `Toolchain options`
+* look for `Tuple's vendor string`, modify it to be `homemade`
+* look for `Tuple's alias`, modify it to be `arm-linux`
+
+In `Operating System`
+* look for `Version of linux`, choose version `6.1.35`
+
+_This image describe the above step_ 
+![crosstool-NG version of linux](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/3a980cd8-8e1a-496c-8f84-41f019560279)
+
+In `C-library`
+* set `C library` to `musl`. Keep the default options.
+
+In `C compiler`
+* look for `Version of gcc`, modify it to be `12.3.0`
+* look for `C++`, make sure it is enabled
+
+In `Debug facilities`
+* disable all
+
+Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
+
+### Build crosstool-NG
+https://crosstool-ng.github.io/docs/build/
 
 
-2. STM32MP1 board
-The authors have an STM32MP157C-DK2 board, so this document will refer to the STM32MP157C-DK2 only.
-If you has a different board of the same family like the `STM32MP157A-DK1` (for example), then replace the text "STM32MP157C-DK2" by "STM32MP157A-DK1" when replicating our steps.
+Run this command to build
+```
+./ct-ng build
+```
+
+crosstool-NG toolchain will be installed into `$HOME/x-tools/`. You can change this in the menuconfig too. However, this document will refer to this path only.
+
+### Test crosstool-NG
+
