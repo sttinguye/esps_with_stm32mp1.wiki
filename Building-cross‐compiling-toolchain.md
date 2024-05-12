@@ -1,5 +1,4 @@
-# Build Cross-compiling toolchain
-_Build crosstool-NG_
+# Build crosstool-NG cross-compiling toolchain
 
 ### Set up
 Go to $HOME/esps_ws/toolchain directory \
