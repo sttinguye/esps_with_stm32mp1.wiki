@@ -1,5 +1,3 @@
-# Set up
-
 _Prepare Hardware and set up Workspace_
 
 > [!NOTE]
@@ -19,7 +17,7 @@ Change commands/codes accordingly if you use other platforms to replicate this w
 ### Set up Workspace on the Ubuntu 22.04 machine
 
 > [!TIP]
-> Click on the "Copy" Icon of github to copy these commands, then open a text editor of your choice and paste the commands into it to modify the commands to suit your needs
+> Click on the "Copy" icon of github to copy these commands, then open a text editor of your choice and paste the commands into it to modify the commands to suit your needs
 
 Go to home directory \
 ```
