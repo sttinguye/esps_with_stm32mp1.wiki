@@ -170,9 +170,46 @@ You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 ### U-Boot Setup
 
-Download U-Boot
+Download U-Boot. Make sure your are in $HOME/esps_ws/bootloader directory.
 ```
 git clone https://gitlab.denx.de/u-boot/u-boot
 cd u-boot
 git checkout v2023.04
+```
+Remember that we built our cross-compiling toolchain, the crosstool-NG, in directory $HOME/x-tools/
+So for our case, the cross compilation tool binaries is in directory $HOME/x-tools/arm-homemade-linux-musleabihf/bin \
+Therefore, before doing anything, we need to add the binaries to our $PATH to use the toolchain easily.
+```
+export PATH=$HOME/x-tools/arm-homemade-linux-musleabihf/bin:$PATH
+```
+Specify the cross-compiler prefix of the toolchain we built in the above section.
+```
+export CROSS_COMPILE=arm-linux-
+```
+Run this command to show the available configurations for the STM32MP15.
+```
+ls -l configs | grep stm32mp15
+```
+We will use the standard one: `stm32mp15_defconfig`. A `.config` file will be generated.
+```
+make stm32mp15_defconfig
+```
+Run this command to further configure our configuration file.
+```
+make menuconfig
+```
+The terminal should display a menu like the following image
+
+
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
 ```
