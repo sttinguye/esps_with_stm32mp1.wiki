@@ -130,3 +130,49 @@ crosstool-NG toolchain will be installed into `$HOME/x-tools/`. You can change t
 
 ### Test crosstool-NG
 
+
+***
+
+# Bootloader
+https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description
+
+### Set up
+
+Go to $HOME/esps_ws/bootloader directory
+```
+cd $HOME/esps_ws/bootloader
+```
+
+Plug the micro USB Type-B to USB Type-A cable to the board's USB port, named CN11 or ST-LINK.
+Run this command. You should see `/dev/ttyACM0` appears
+```
+sudo dmesg
+```
+Run this command to install picocom, a program that communicates with the board through serial port.
+```
+sudo apt install picocom
+```
+Run this command to see who can read the serial console. You should see that only `root` and members of group `dialout` can read the serial console.
+```
+ls -l /dev/ttyACM0
+```
+Therefore, you need to run this command to add yourself to the group `dialout`
+```
+sudo adduser $USER dialout
+```
+You may have to reboot to have everything up to date.
+
+Start the serial communication with this command
+```
+picocom -b 115200 /dev/ttyACM0
+```
+You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
+
+### U-Boot Setup
+
+Download U-Boot
+```
+git clone https://gitlab.denx.de/u-boot/u-boot
+cd u-boot
+git checkout v2023.04
+```
