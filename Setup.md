@@ -23,7 +23,7 @@ Go to home directory \
 ```
 cd
 ```
-Create a workspace directory named `esps_ws` in home directory \
+Create a workspace directory named `esps_ws` in home directory 
 ```
-mkdir esps_ws esps_ws/toolchain esps_ws/bootloader esps_ws/tinysystem
+mkdir esps_ws esps_ws/toolchain esps_ws/bootloader esps_ws/tinysystem esps_ws/kernel
 ```
