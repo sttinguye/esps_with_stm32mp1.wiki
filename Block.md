@@ -67,6 +67,8 @@ sudo eject /dev/sdb
 ```
 
 ```
+sudo mount -t ext4 /dev/sdb6 /mnt/usbkey
+ls /mnt/usbkey/
 ```
 
 ```
