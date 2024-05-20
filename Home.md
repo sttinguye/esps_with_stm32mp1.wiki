@@ -115,9 +115,9 @@ tree $HOME/STM32MPU_workspace/
 The terminal should show something like this
 ```
 /home/tin/STM32MPU_workspace/                                                   
-├── STM32MPU-Ecosystem-v5.0.0                                                   
-├── STM32MPU-Tools                                                              
-└── tmp                                                                                                                                                         
+├── STM32MPU-Ecosystem-v5.0.0
+├── STM32MPU-Tools
+└── tmp
 
 3 directories, 0 files
 ```
