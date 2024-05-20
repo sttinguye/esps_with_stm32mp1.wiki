@@ -31,3 +31,8 @@ To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents ab
 > [!TIP]
 > Click on the "Copy" icon of github to copy these commands, then open a text editor of your choice and paste the commands into it to modify the commands to suit your needs
 
+There are 3 ways to use Linux with the STM32MP1:
+1. Use ST's solution. For example, [ST's STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
+2. Use an _embedded Linux build system_. For example, Buildroot, Yocto/OpenEmbedded, OpenWrt, etc.
+3. Cross-compile everything manually from scratch.
+
