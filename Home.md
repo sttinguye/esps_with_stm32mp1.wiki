@@ -1,6 +1,6 @@
 # Introduction
 
-we use the **STM32MP157C-DK2 Discovery kit**, which is based on the **STM32MP157 microprocessor**, to do the homework/lab.
+we use the **STM32MP157C-DK2 Discovery kit**, which is based on the **STM32MP157 microprocessor**.
 
 The **STM32MP157 microprocessor** has:
 * Cortex A7 dual-core @650MHz
@@ -28,11 +28,56 @@ To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents ab
 
 # Setup
 
-> [!TIP]
-> Click on the "Copy" icon of github to copy these commands, then open a text editor of your choice and paste the commands into it to modify the commands to suit your needs
-
 There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
-1. Use ST's solution. For example, [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions)
+1. Use ST's solution. For example, [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution).
 2. Use an _embedded Linux build system_. For example, Buildroot, Yocto/OpenEmbedded, OpenWrt, etc.
 3. Cross-compile everything manually from scratch.
 
+> [!NOTE]
+> We will use the 1<sup>st</sup> option, STM32MPU Embedded Software distribution. **Specifically**, we use the **Starter Package** of the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+
+## Set up workspace on the Ubuntu 22.04 host machine
+
+_this section is written based on the article [Example of directory structure for Packages](https://wiki.st.com/stm32mpu/wiki/Example_of_directory_structure_for_Packages)_
+
+> [!TIP]
+> Click on the "Copy" icon of github to copy these commands, then open a text editor of your choice and paste the commands into it to modify the commands to suit your needs
+
+Type the following commands to create our workspace
+```
+cd
+mkdir STM32MPU-Ecosystem-v5.0.0
+cd STM32MPU-Ecosystem-v5.0.0
+```
+
+If you read the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions), you will see that ST offers 3 software Packages:
+* Starter Package
+* Developer Package
+* Distribution Package
+
+So we create 3 directories to add more information on which software package we are specifically using.
+```
+mkdir Starter-Package
+mkdir Developer-Package
+mkdir Distribution-Package
+```
+
+Type the following command to see our current tree of directories. If the terminal says that it does not have the command `tree` and suggests a way to install it, do so to install command `tree`
+```
+tree $HOME/STM32MPU-Ecosystem-v5.0.0/
+```
+
+The terminal should show something like this
+```
+/home/tintin/STM32MPU-Ecosystem-v5.0.0/                                            
+├── Developer-Package
+├── Distribution-Package
+└── Starter-Package
+
+3 directories, 0 files
+```
+
+The directory `Starter-Package` will be our focus. For now, we leave the other 2 directories `Developer-Package` and `Distribution-Package` empty.
+```
+cd Starter-Package
+```
