@@ -93,15 +93,36 @@ cd STM32MPU_workspace
 Type the following commands to create our workspace based on which Ecosystem we are using. In this case we are using [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0).
 ```
 mkdir STM32MPU-Ecosystem-v5.0.0
+cd STM32MPU-Ecosystem-v5.0.0
 ```
 
-Create our STM32MPU tools directory. This is where we will install our tools for the workspace.
+If you read the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions), you will see that ST offers 3 software Packages:
+* Starter Package
+* Developer Package
+* Distribution Package
+
+So we create 3 directories to add more information on which software package we are specifically using.
 ```
+mkdir Starter-Package
+mkdir Developer-Package
+mkdir Distribution-Package
+```
+
+Next, we create our STM32MPU tools directory. This is where we will install our tools for the workspace.
+```
+cd ..
 mkdir STM32MPU-Tools
+cd STM32MPU-Tools
 ```
 
-Next, create a temporary directory. We use this directory to store downloaded files. Normally, downloaded files are archive files, so we use this directory to uncompress our archive files.
+We will install the STM32CubeProgrammer **version 2.16.0** for our project. So we locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Tools` and create directory `STM32CubeProgrammer-2.16.0`, where we will install STM32CubeProgrammer version 2.16.0 to.
 ```
+mkdir STM32CubeProgrammer-2.16.0
+```
+
+Finally, create a temporary directory. We use this directory to store downloaded files. Normally, downloaded files are archive files, so we use this directory to uncompress our archive files.
+```
+cd $HOME/STM32MPU_workspace
 mkdir tmp
 ```
 
@@ -116,10 +137,14 @@ tree $HOME/STM32MPU_workspace/
 
 The terminal should show something like this
 ```
-/home/tin/STM32MPU_workspace/                                                   
+/home/tin/STM32MPU_workspace/
 ├── STM32MPU-Ecosystem-v5.0.0
+│   ├── Developer-Package
+│   ├── Distribution-Package
+│   └── Starter-Package
 ├── STM32MPU-Tools
+│   └── STM32CubeProgrammer-2.16.0
 └── tmp
 
-3 directories, 0 files
+7 directories, 0 files
 ```
