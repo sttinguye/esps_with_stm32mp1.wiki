@@ -25,12 +25,6 @@ Starter Package includes:
 
 ## Install the STM32CubeProgrammer tool
 
-We will install the STM32CubeProgrammer **version 2.16.0** for our project. So we locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Tools` and create directory `STM32CubeProgrammer-2.16.0`, where we will install STM32CubeProgrammer tool to.
-```
-cd $HOME/STM32MPU_workspace/STM32MPU-Tools
-mkdir STM32CubeProgrammer-2.16.0
-```
-
 Now, go to website [STM32CubeProgrammer software download page](https://www.st.com/en/development-tools/stm32cubeprog.html#get-software). This step requires you to create an ST account. Luckily, we can create a free ST account.
 
 Download version **2.16.0** for **Linux** like in the following image. 
@@ -121,26 +115,6 @@ sudo cp *.* /etc/udev/rules.d/
 # Download the image and flash on the microSD card
 
 ## Download image
-
-
-
-
-
-If you read the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions), you will see that ST offers 3 software Packages:
-* Starter Package
-* Developer Package
-* Distribution Package
-
-So we create 3 directories to add more information on which software package we are specifically using.
-```
-mkdir Starter-Package
-mkdir Developer-Package
-mkdir Distribution-Package
-```
-
-
-
-
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
