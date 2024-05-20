@@ -11,6 +11,7 @@ To learn more about the **STM32MP157 microprocessor** and find documents about i
 
 To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents about it, please refer to [STM32MP15 Discovery kits wiki](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits).
 
+
 # Hardware checklist
 
 <ins>Must-have</ins>:
@@ -26,7 +27,8 @@ To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents ab
 <ins>Optional</ins>:
 - [ ] BMP280
 
-# Setup
+
+# Our approach to build embedded Linux system on STM32MP157C-DK2
 
 There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 1. Use ST's solution. For example, [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution).
@@ -38,7 +40,8 @@ There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 > 
 > **Specifically**, we use the **Starter Package** of the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
-## Set up workspace on the Ubuntu 22.04 host machine
+
+# Set up workspace on the Ubuntu 22.04 host machine
 
 _this section is written based on the article [Example of directory structure for Packages](https://wiki.st.com/stm32mpu/wiki/Example_of_directory_structure_for_Packages) and ST's [STM32MP157x-DK2 getting started series](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2)_
 
@@ -48,7 +51,7 @@ _this section is written based on the article [Example of directory structure fo
 > The following example image shows the Copy icon (in red circle).
 ![Copy icon](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72f2882e-8a66-430f-8778-b7a877e5bc4b)
 
-### Open a terminal
+## Open a terminal
 
 Open a terminal on the Ubuntu 22.04 host computer.
 
@@ -68,7 +71,7 @@ Open a terminal on the Ubuntu 22.04 host computer.
 > 
 > ![command ls in terminal](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/33d4dd7a-34d5-4dc9-a3e7-fe561f26ffc6)
 
-### Check the host machine Internet access
+## Check the host machine Internet access
 
 The command below enables checking for Internet access through http/https protocols
 ```
@@ -79,7 +82,7 @@ The above command should return `Internet access over HTTP/HTTPS is OK !`
 
 If it shows otherwise, a proxy for http/https protocols is required. Please find other articles online to resolve this issue if you face it.
 
-### Create our workspace
+## Create our workspace
 
 Create our STM32MPU workspace directory on the host computer.
 ```
@@ -103,7 +106,7 @@ Next, create a temporary directory. We use this directory to store downloaded fi
 mkdir tmp
 ```
 
-### Verify our work
+## Verify our work
 
 Check if we have done everything so far correctly.
 
