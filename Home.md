@@ -2,7 +2,7 @@
 
 we use the **STM32MP157C-DK2 Discovery kit**, which is based on the **STM32MP157 microprocessor**.
 
-The **STM32MP157 microprocessor** has:
+The **STM32MP157 microprocessor** key features:
 * Cortex A7 dual-core @650MHz
 * Vivante GPU
 * Cortex M4 coprocessor @209 MHz
@@ -19,13 +19,18 @@ To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents ab
 - [ ] MicroSD card with **at least** 8Gb of memory
 - [ ] Micro USB Type-B to USB Type-A cable
 - [ ] Micro USB Type-C to USB Type-A cable
-- [ ] 5V-3A power supply
-- [ ] A computer/laptop running Ubuntu 20.04 or 22.04
+- [ ] **5V-3A** power supply
+- [ ] A computer/laptop running Ubuntu 22.04 (or 20.04).
 
 > [!NOTE]
 > we use the **STM32MP157C-DK2 Discovery kit** and a computer running **Ubuntu 22.04** so this document will refer to those devices only. Change commands/codes accordingly if you use other platforms to replicate this work.
 
-Regarding the STM32MP157C-DK2 Discovery kit, make sure it is assembled correctly as described in [this article](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description#Board_assembly).
+> [!IMPORTANT]
+> Regarding the STM32MP157C-DK2 Discovery kit, make sure it is assembled correctly as described in [this article](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description#Board_assembly).
+
+## Reasons why you should use Ubuntu 22.04
+...to be continued
+
 
 # Our approach to build embedded Linux system on STM32MP157C-DK2
 
@@ -39,6 +44,7 @@ There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 > 
 > **Specifically**, we use the **Starter Package** of the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
+## Brief overview of ST's solution: STM32MPU Embedded Software distribution
 
 # Set up workspace on the Ubuntu 22.04 host machine
 
