@@ -3,9 +3,9 @@ _this section is written based on ST's [STM32MP15 Discovery kits - Starter Packa
 
 # Introduction
 
-As mentioned earlier, we use the **Starter Package** of the [**STM32MP157x-DKx - software distributions**](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
-Therefore, this Wiki page serves as a guide to set up **Starter Package** for our STM32MP157C-DK2.
+Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our STM32MP157C-DK2.
 
 
 # Starter Package content
@@ -18,7 +18,7 @@ Starter Package includes:
 
 ![STM32_MPU_Embedded_Software_Starter_Package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09d65853-5ccd-4c40-9540-652c31e57fed)
 
-[image source](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png)
+_Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png)
 
 
 # Install the tools
@@ -88,19 +88,21 @@ The terminal should return something like this:
 
 ![success installation](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/85b8022e-8bae-474d-a626-5c83b8529f3b)
 
-Additionally,
+After installation, the STM32CubeProgrammer shortcut in your Desktop would look greyed-out like the following image
 
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/3bf51e88-fcf8-4f3b-b0f3-36b49aa97950)
+![greyed-out shortcut](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/3bf51e88-fcf8-4f3b-b0f3-36b49aa97950)
 
-![tempsnip](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/771211b2-2910-4d84-867e-1044c156e0e3)
+Just righ-click on it and choose "Allow Launching".
+
+![Allow Launching](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/771211b2-2910-4d84-867e-1044c156e0e3)
 
 ## Prepare USB serial link to flash using the STM32CubeProgrammer tool
 
-Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/an3156-usb-dfu-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf) to flash the image on out microSD card.
+Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/an3156-usb-dfu-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf) to flash the image on our microSD card.
 
 On your terminal.
 
-Install the libusb1.0 package (including USB DFU mode)
+Install the libusb1.0 package, which already includes USB DFU mode.
 ```
 sudo apt-get install libusb-1.0-0
 ```
@@ -118,7 +120,7 @@ sudo cp *.* /etc/udev/rules.d/
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
-Download version 5.0.0 like in the following image. ST calls it [STM32MP1-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0).
+Download **version 5.0.0** like in the following image. Recalls that we are using release STM32MP1-Ecosystem-v5.0.0.
 
 ![STM32MP1-Ecosystem-v5.0.0](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a62b9bf3-8337-4211-9c30-3e3449ab471c)
 
