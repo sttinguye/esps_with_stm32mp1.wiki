@@ -150,6 +150,323 @@ The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_wor
 
 ## 4.2. Flash image
 
+To flash our STM32MP157C-DK2 Discovery kit with the downloaded image, we will use the STM32CubeProgrammer downloaded earlier.
+
+[STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) to know more about the supported Flash memory technologies, and the Flash partitions.
+
+As explained in the [boot chain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview), the optee boot chain is the default solution delivered by STMicroelectronics. Thus, the steps below use the image for the optee boot chain.
+
+The following image demonstrate the steps (numbers on the image are the steps):
+
+<ins>Step 1</ins>: Set the boot switches (located at the back of the board) to the OFF position.
+
+![boot mode](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a3dd5865-c2d3-4bb9-a10f-2aa53f4f8ff3)
+
+"Boot 1" is grounded (always 0) on the Discovery kits
+
+<ins>Step 2</ins>: Connect the USB Type-C™ (OTG) port to our Ubuntu 22.04 host machine.
+
+<ins>Step 3</ins>: Insert the microSD card into the dedicated slot.
+
+<ins>Step 4</ins>: Connect the power supply to the USB Type-C™ port.
+
+<ins>Step 5</ins>: Press the reset button to reset the board.
+
+![STM32MP157x-DKx_flashing_configuration](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/ccbbb808-c6ec-407a-8c60-a01d8cb96fd0)
+
+Go to the Starter Package directory that contains the binaries and the Flash layout files.
+```
+cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1
+```
+
+Check that the STM32CubeProgrammer tool is installed and accessible; if not, go to the installation procedure
+```
+export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-2.16.0/bin:$PATH
+STM32_Programmer_CLI --h
+```
+
+Get the device port location for the USB link
+```
+STM32_Programmer_CLI -l usb
+```
+
+The terminal should show something like the following
+```
+      -------------------------------------------------------------------
+                        STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+=====  DFU Interface   =====
+
+Total number of available STM32 device in DFU mode: 1
+
+  Device Index           : USB1
+  USB Bus Number         : 003
+  USB Address Number     : 001
+  Product ID             : DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000
+  Serial number          : 002A001A3338510939303435
+  Firmware version       : 0x0110
+  Device ID              : 0x0500
+
+```
+
+Flash the microSD card with the image for the optee boot chain
+```
+STM32_Programmer_CLI -c port=usb1 -w flashlayout_st-image-weston/optee/FlashLayout_sdcard_stm32mp157c-dk2-optee.tsv
+```
+
+A successful flashing outputs the following log:
+
+> [!NOTE]
+> Please note that the logs that you will obtain, might be slightly different, especially if you use a different software release.
+
+```
+      -------------------------------------------------------------------
+                        STM32CubeProgrammer v2.16.0                  
+      -------------------------------------------------------------------
+
+
+
+USB speed   : High Speed (480MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000
+SN          : 002A001A3338510939303435
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0500
+Device name : STM32MP15xx
+Device type : MPU
+Revision ID : --  
+Device CPU  : Cortex-A7
+
+Start Embedded Flashing service
+
+
+
+Memory Programming ...
+Opening and parsing file: tf-a-stm32mp157c-dk2-usb.stm32
+  File          : tf-a-stm32mp157c-dk2-usb.stm32
+  Size          : 220,40 KB 
+  Partition ID  : 0x01 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:01.718
+
+RUNNING Program ... 
+  PartID:      :0x01 
+Start operation done successfully at partition 0x01
+
+
+Memory Programming ...
+Opening and parsing file: fip-stm32mp157c-dk2-optee.bin
+  File          : fip-stm32mp157c-dk2-optee.bin
+  Size          : 1,30 MB 
+  Partition ID  : 0x03 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:01.426
+
+RUNNING Program ... 
+  PartID:      :0x03 
+
+Reconnecting the device ...
+
+USB speed   : High Speed (480MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : USB download gadget@Device ID /0x500, @Revision ID /0x2000, @Name /STM32MP157CAC Rev.B,
+SN          : 002A001A3338510939303435
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0500
+Device name : STM32MP157CAC Rev.B
+Device type : MPU
+Device CPU  : Cortex-A7
+Start operation done successfully at partition 0x03
+
+Flashlayout Programming ...
+[==================================================] 100% 
+Running Flashlayout Partition ...
+
+Reconnecting the device ...
+
+USB speed   : High Speed (480MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : USB download gadget@Device ID /0x500, @Revision ID /0x2000, @Name /STM32MP157CAC Rev.B,
+SN          : 002A001A3338510939303435
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0500
+Device name : STM32MP157CAC Rev.B
+Device type : MPU
+Device CPU  : Cortex-A7
+Flashlayout partition started successfully
+
+
+Memory Programming ...
+Opening and parsing file: tf-a-stm32mp157c-dk2-sdcard.stm32
+  File          : tf-a-stm32mp157c-dk2-sdcard.stm32
+  Size          : 220,42 KB 
+  Partition ID  : 0x04 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:00.103
+
+RUNNING Program ... 
+  PartID:      :0x04 
+Start operation done successfully at partition 0x04
+
+
+Memory Programming ...
+Opening and parsing file: tf-a-stm32mp157c-dk2-sdcard.stm32
+  File          : tf-a-stm32mp157c-dk2-sdcard.stm32
+  Size          : 220,42 KB 
+  Partition ID  : 0x05 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:00.104
+
+RUNNING Program ... 
+  PartID:      :0x05 
+Start operation done successfully at partition 0x05
+
+
+Memory Programming ...
+Opening and parsing file: metadata.bin
+  File          : metadata.bin
+  Size          : 96,00 B 
+  Partition ID  : 0x06 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:00.006
+
+RUNNING Program ... 
+  PartID:      :0x06 
+Start operation done successfully at partition 0x06
+
+
+Memory Programming ...
+Opening and parsing file: metadata.bin
+  File          : metadata.bin
+  Size          : 96,00 B 
+  Partition ID  : 0x07 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:00.006
+
+RUNNING Program ... 
+  PartID:      :0x07 
+Start operation done successfully at partition 0x07
+
+
+Memory Programming ...
+Opening and parsing file: fip-stm32mp157c-dk2-optee.bin
+  File          : fip-stm32mp157c-dk2-optee.bin
+  Size          : 1,30 MB 
+  Partition ID  : 0x08 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:00.645
+
+RUNNING Program ... 
+  PartID:      :0x08 
+Start operation done successfully at partition 0x08
+
+
+Memory Programming ...
+Opening and parsing file: st-image-bootfs-openstlinux-weston-stm32mp1.ext4
+  File          : st-image-bootfs-openstlinux-weston-stm32mp1.ext4
+  Size          : 64,00 MB 
+  Partition ID  : 0x10 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:39.584
+
+RUNNING Program ... 
+  PartID:      :0x10 
+Start operation done successfully at partition 0x10
+
+
+Memory Programming ...
+Opening and parsing file: st-image-vendorfs-openstlinux-weston-stm32mp1.ext4
+  File          : st-image-vendorfs-openstlinux-weston-stm32mp1.ext4
+  Size          : 16,00 MB 
+  Partition ID  : 0x11 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:00:09.622
+
+RUNNING Program ... 
+  PartID:      :0x11 
+Start operation done successfully at partition 0x11
+
+
+Memory Programming ...
+Opening and parsing file: st-image-weston-openstlinux-weston-stm32mp1.ext4
+  File          : st-image-weston-openstlinux-weston-stm32mp1.ext4
+  Size          : 586,38 MB 
+  Partition ID  : 0x12 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:06:19.366
+
+RUNNING Program ... 
+  PartID:      :0x12 
+Start operation done successfully at partition 0x12
+
+
+Memory Programming ...
+Opening and parsing file: st-image-userfs-openstlinux-weston-stm32mp1.ext4
+  File          : st-image-userfs-openstlinux-weston-stm32mp1.ext4
+  Size          : 128,00 MB 
+  Partition ID  : 0x13 
+
+Download in Progress:
+[==================================================] 100% 
+
+File download complete
+Time elapsed during download operation: 00:01:21.861
+
+RUNNING Program ... 
+  PartID:      :0x13 
+Start operation done successfully at partition 0x13
+Flashing service completed successfully
+
+```
+
+```
+
+```
+
 ```
 
 ```
