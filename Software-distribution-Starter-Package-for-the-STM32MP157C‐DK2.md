@@ -1,14 +1,14 @@
 _this section is written based on ST's [STM32MP15 Discovery kits - Starter Package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package), article [Example of directory structure for Packages](https://wiki.st.com/stm32mpu/wiki/Example_of_directory_structure_for_Packages), and ST's [STM32MP157x-DK2 getting started series](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2)_
 
 
-# Introduction
+# 1. Introduction
 
 As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
 Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our STM32MP157C-DK2.
 
 
-# Starter Package content
+# 2. Starter Package content
 
 Starter Package includes:
 * the software image for the STM32MPU Embedded Software distribution, which includes:
@@ -21,9 +21,9 @@ Starter Package includes:
 _Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png)
 
 
-# Install the tools
+# 3. Install the tools
 
-## Install the STM32CubeProgrammer tool
+## 3.1. Install the STM32CubeProgrammer tool
 
 Now, go to website [STM32CubeProgrammer software download page](https://www.st.com/en/development-tools/stm32cubeprog.html#get-software). This step requires you to create an ST account. Luckily, we can create a free ST account.
 
@@ -96,7 +96,7 @@ Just righ-click on it and choose "Allow Launching".
 
 ![Allow Launching](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/771211b2-2910-4d84-867e-1044c156e0e3)
 
-## Prepare USB serial link to flash using the STM32CubeProgrammer tool
+## 3.2. Prepare USB serial link to flash using the STM32CubeProgrammer tool
 
 Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/an3156-usb-dfu-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf) to flash the image on our microSD card.
 
@@ -114,27 +114,41 @@ sudo cp *.* /etc/udev/rules.d/
 ```
 
 
-# Download the image and flash on the microSD card
+# 4. Download the image and flash on the microSD card
 
-## Download image
+## 4.1. Download image
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
-Download **version 5.0.0** like in the following image. Recalls that we are using release STM32MP1-Ecosystem-v5.0.0.
+Download **version 5.0.0** like in the following image. Recalls that we are using release **STM32MP1-Ecosystem-v5.0.0**.
 
-![STM32MP1-Ecosystem-v5.0.0](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a62b9bf3-8337-4211-9c30-3e3449ab471c)
+![STM32MP1-Ecosystem-v5.0.0 download](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/511634e2-0e92-4c40-9109-9e94b97d4e32)
 
-Normally, the software should be downloaded as an _archive file_ `` in directory `$HOME/Downloads/`.
-If that is the case, on your terminal, type the following command to locate to directory `$HOME/Downloads/`
+Normally, the software should be downloaded as a tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` in directory `$HOME/Downloads/`.
 
-Locate to our workspace
+![downloaded STM32MP1-Ecosystem-v5.0.0 archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/341dc809-69af-42f0-bc8a-bc056a4bbd48)
+
+If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`
 ```
-cd $HOME/STM32MPU-Ecosystem-v5.0.0/Starter-Package/
+cd $HOME/Downloads/
 ```
 
+Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to our directory `$HOME/STM32MPU_workspace/` created earlier.
+```
+mv en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
 
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then uncompress the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to get the binaries for the different partitions of the image, and the Flash layout files
 ```
+cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
+gzip -dc en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz | tar -xvzf -
+```
+
+The reasons for the above command is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive)
+
+The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`
+
+## 4.2. Flash image
 
 ```
 
