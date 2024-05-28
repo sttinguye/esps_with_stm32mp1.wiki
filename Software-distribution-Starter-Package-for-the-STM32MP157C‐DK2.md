@@ -463,6 +463,21 @@ Flashing service completed successfully
 
 ```
 
+
+# 5 Boot the board
+
+```
+
+```
+
+```
+
+```
+
+
+
+# 6 Test
+
 ```
 
 ```
