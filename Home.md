@@ -6,20 +6,55 @@ we use the **STM32MP157C-DK2 Discovery kit** in our project. The following image
 
 The **STM32MP157C-DK2 Discovery kit** is part of ST's [STM32MP157x-DKx Discovery kits series](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits), which include STM32MP157A-DK1, STM32MP157D-DK1, **STM32MP157C-DK2**, and STM32MP157F-DK2.
 
-The **STM32MP157C-DK2 Discovery kit** is based on the [STM32MP15 microprocessor](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor), which is part of the [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
-
-The STM32 MPU family is very cool, it embeds a STM32 MCU inside itself. The following image illustrates the idea. _Image source:_ [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
-
-![STM32 MPU](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/4a0f89a7-0c7f-4e88-b6e0-0714760f7766)
-
-The **STM32MP157C-DK2 Discovery kit** key features:
+**STM32MP157C-DK2 Discovery kit** key features:
 * Cortex A7 dual-core @650MHz
 * Vivante GPU
 * Cortex M4 coprocessor @209 MHz
 
 To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents about it, please refer to [STM32MP15 Discovery kits wiki](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits).
 
+## 1.1. The STM32 MPU
+
+The **STM32MP157C-DK2 Discovery kit** is based on the [STM32MP15 microprocessor](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor), which is part of the [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
+
+The STM32 MPU family is very cool, it embeds a STM32 MCU inside itself. The following image illustrates the idea. _Image source:_ [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
+
+![STM32 MPU](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/4a0f89a7-0c7f-4e88-b6e0-0714760f7766)
+
 To learn more about the **STM32MP157 microprocessor** and find documents about it, please refer to [STM32MP15 microprocessor wiki](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor).
+
+## 1.2. Multi-core architecture concepts
+
+### 1.2.1. Hardware execution contexts
+
+ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds (Normal World and Secure World) for their ARMv7 and ARMv8 processors.
+
+Hence, we have the concept of **Hardware execution context**, which is composed of a core and a security mode (World).
+
+Our **STM32MP157C-DK2 Discovery kits** has 3 hardware execution contexts:
+* Arm Cortex-A secure (TrustZone)
+* Arm Cortex-A non secure
+* Arm Cortex-M (non secure)
+
+Depending on the **boot time** context or **run time** context, **Hardware execution context** execute different firmwares. Thus, a firmware is executed on a context.
+
+We can manually build the firmwares from source ourselves or use ST's pre-built firmwares from [STM32MPU Embedded Software](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview).
+
+### 1.2.2. Firmwares executed in the boot time contexts
+
+* [ROM code](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ROM_code_overview) and [TF-A BL2](https://wiki.st.com/stm32mpu/wiki/TF-A_BL2_overview) are executed in **Arm Cortex-A secure (TrustZone)** context.
+* [U-Boot](https://wiki.st.com/stm32mpu/wiki/U-Boot_overview) is executed in **Arm Cortex-A non secure** context.
+
+### 1.2.3. Firmwares executed in the run time contexts
+
+* [OP-TEE](https://wiki.st.com/stm32mpu/wiki/OP-TEE_overview) is executed in **Arm Cortex-A secure (TrustZone)** context
+* Linux is executed in **Arm Cortex-A non secure** context.
+* Coprocessor firmware [STM32Cube](https://wiki.st.com/stm32mpu/index.php?title=STM32CubeMP15_Package_architecture&sfr=stm32mpu) is executed in **Arm Cortex-M (non secure)** context.
+
+## 1.3. STM32MPU Bootchain Overview
+
+ST's [Bootchain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview)
+
 
 # 2. Hardware checklist
 
@@ -55,17 +90,11 @@ There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 
 ## 3.1. What is ST's solution: STM32MPU Embedded Software distribution?
 
-We know that the firmwares that are executed at **boot time** of a typical embedded Linux system (based on ARM Cortex-A core) are:
-* [ROM code](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ROM_code_overview) , embedded inside the MPU itself and the first ever code to be executed after reset.
-* [TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview)
-* [U-Boot](https://wiki.st.com/stm32mpu/wiki/U-Boot_overview)
-
-Additionally, the firmwares that are executed at **run time** of a typical embedded Linux system (based on ARM Cortex-A core) are:
-* [OP-TEE](https://wiki.st.com/stm32mpu/wiki/OP-TEE_overview)
-* Linux
-* STM32Cube (specific to STM32MPU), software package for the Cortex-M4 core.
+The firmwares that are executed at **boot time** and **run time** contexts are mentioned in section 1.2.2 and 1.2.3 above.
 
 The STM32MPU Embedded Software distribution comprises all of those firmwares mentioned above and some bonus stuffs.
+
+However, most of the firmwares from ST's STM32MPU Embedded Software are non-official.
 
 To learn the exact details, you can dive deep into these 2 articles:
 * [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
