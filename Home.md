@@ -6,9 +6,7 @@ we use the **STM32MP157C-DK2 Discovery kit** in our project. The following image
 
 The **STM32MP157C-DK2 Discovery kit** is part of ST's [STM32MP157x-DKx Discovery kits series](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits), which include STM32MP157A-DK1, STM32MP157D-DK1, **STM32MP157C-DK2**, and STM32MP157F-DK2.
 
-The **STM32MP157C-DK2 Discovery kit** is based on the [STM32MP15 microprocessor](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor).
-
-Furthermore, the STM32MP15 microprocessor is part of the [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
+The **STM32MP157C-DK2 Discovery kit** is based on the [STM32MP15 microprocessor](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor), which is part of the [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
 
 The STM32 MPU family is very cool, it embeds a STM32 MCU inside itself. The following image illustrates the idea. _Image source:_ [STM32 MPU microprocessor family](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices).
 
@@ -58,12 +56,12 @@ There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 ## 3.1. What is ST's solution: STM32MPU Embedded Software distribution?
 
 We know that the firmwares that are executed at **boot time** of a typical embedded Linux system (based on ARM Cortex-A core) are:
-* ROM code, embedded inside the MPU itself and the first ever code to be executed after reset.
-* TF-A BL2
-* U-Boot
+* [ROM code](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ROM_code_overview) , embedded inside the MPU itself and the first ever code to be executed after reset.
+* [TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview)
+* [U-Boot](https://wiki.st.com/stm32mpu/wiki/U-Boot_overview)
 
 Additionally, the firmwares that are executed at **run time** of a typical embedded Linux system (based on ARM Cortex-A core) are:
-* OP-TEE
+* [OP-TEE](https://wiki.st.com/stm32mpu/wiki/OP-TEE_overview)
 * Linux
 * STM32Cube (specific to STM32MPU), software package for the Cortex-M4 core.
 
