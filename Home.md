@@ -104,8 +104,12 @@ To learn the exact details, you can dive deep into these 2 articles:
 
 ...to be continued
 
+# 4. Set up real-life workspace
 
-# 4. Set up workspace on the Ubuntu 22.04 host machine
+![Development_setup](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/b3d3edfb-d231-45a0-b377-e0c4a5622dc7)
+
+
+# 5. Set up workspace on the Ubuntu 22.04 host machine
 
 _this section is written based on the article [Example of directory structure for Packages](https://wiki.st.com/stm32mpu/wiki/Example_of_directory_structure_for_Packages) and ST's [STM32MP157x-DK2 getting started series](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2)_
 
@@ -115,7 +119,7 @@ _this section is written based on the article [Example of directory structure fo
 > The following example image shows the Copy icon (in red circle).
 ![Copy icon](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72f2882e-8a66-430f-8778-b7a877e5bc4b)
 
-## 4.1. Open a terminal
+## 5.1. Open a terminal
 
 Open a terminal on the Ubuntu 22.04 host computer.
 
@@ -135,7 +139,7 @@ Open a terminal on the Ubuntu 22.04 host computer.
 > 
 > ![command ls in terminal](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/33d4dd7a-34d5-4dc9-a3e7-fe561f26ffc6)
 
-## 4.2. Check the host machine Internet access
+## 5.2. Check the host machine Internet access
 
 The command below enables checking for Internet access through http/https protocols
 ```
@@ -146,7 +150,7 @@ The above command should return `Internet access over HTTP/HTTPS is OK !`
 
 If it shows otherwise, a proxy for http/https protocols is required. Please find other articles online to resolve this issue if you face it.
 
-## 4.3. Create our workspace
+## 5.3. Create our workspace
 
 Create our STM32MPU workspace directory on the host computer.
 ```
@@ -191,7 +195,7 @@ cd $HOME/STM32MPU_workspace
 mkdir tmp
 ```
 
-## 4.4. Verify our work
+## 5.4. Verify our work
 
 Check if we have done everything so far correctly.
 
@@ -215,7 +219,7 @@ The terminal should show something like this
 ```
 
 
-# 5 Quick links
+# 6 Quick links
 
 [STM32MP157x-DK2 getting started series](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2)
 
