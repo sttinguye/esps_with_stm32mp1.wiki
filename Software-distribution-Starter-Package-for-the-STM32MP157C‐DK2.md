@@ -468,16 +468,148 @@ Flashing service completed successfully
 
 ![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
-
 ![STM32MP157x-DKx_connections](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/eb9aacc9-a45e-4cc3-9e78-b1d90a93fe37)
+
+## 5.1. Set up Terminal
+
+Plug the micro USB Type-B to USB Type-A cable to the board's USB port, named CN11 (a.k.a ST-LINK). Run this command. You should see `/dev/ttyACM0` appears
+```
+sudo dmesg
+```
+
+Run this command to install picocom, a program that communicates with the board through serial port.
+```
+sudo apt install picocom
+```
+
+Run this command to see who can read the serial console. You should see that only `root` and members of group `dialout` can read the serial console.
+```
+ls -l /dev/ttyACM0
+```
+
+Therefore, you need to run this command to add yourself to the group `dialout`
+```
+sudo adduser $USER dialout
+```
+
+You may have to reboot to have everything up to date.
+
+Start the serial communication with this command
+```
+picocom -b 115200 /dev/ttyACM0
+```
+
+You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 
 # 6 Test
 
+## 6.1. Basic commands
+
+[OpenSTLinux directory structure](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_directory_structure)
+
+Print system information
 ```
-ip addr show end0
+root@stm32mp1:~# uname -a
+```
+
+Print Linux kernel and GCC versions
+```
+root@stm32mp1:~# cat /proc/version
+```
+
+Print the amount of disk space available on all mounted file systems
+```
+root@stm32mp1:~# df -h
+```
+
+Get board IP address
+```
+root@stm32mp1:~# ip addr show end0
+```
+
+`inet 192.168.0.105/24`
+
+`192.168.0.105`
+
+ssh connection
+```
+ssh root@192.168.0.105
+```
+
+## 6.2. Transfer a file over network (recommended method for transferring a file)
+
+_This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
+
+## 6.2.1. Upload a file from your host machine to your board
+
+```
+echo "scp example: from host PC to board" > ./example.txt
+scp ./example.txt root@192.168.0.105:/home/root
 ```
 
 ```
+root@stm32mp1:~# cat /home/root/example.txt
+```
+
+## 6.2.2. Download a file from your board to your host PC
 
 ```
+root@stm32mp1:~# echo "scp example: from board to host PC" > /home/root/example.txt
+```
+
+```
+scp root@192.168.0.105:/home/root/example.txt ./
+```
+
+## 6.3. Transfer a file over serial console (not a recommended method for transferring file)
+
+_This section is written based on ST's article on [how to transfer a file over serial console](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
+
+```
+sudo apt-get install ckermit
+```
+
+```
+sudo nano kermit_ttyACM0.cfg
+```
+
+```
+set line /dev/ttyACM0
+set speed 115200
+set carrier-watch off
+set flow-control none
+set prefixing all
+set parity none
+set stop-bits 1
+set modem none
+```
+
+### 6.3.1. Download a file from a board to your PC
+
+Get the file `/etc/hosts` from the board:
+```
+kermit kermit_ttyACM0.cfg -g /etc/hosts
+```
+
+### 6.3.2. Upload a file from your PC to a board
+
+Put the local file myfile.txt on the board at specific location: `/home/root/` 
+```
+kermit kermit_ttyACM0.cfg -s myfile.txt
+```
+
+> [!NOTE]
+> To close the kermit session properly, don't forget to run the following command: 
+> ```
+> kermit kermit_ttyACM0.cfg -f
+> ```
+
+> [!TIP]
+> If you encounter this kind of message (or if the command line is stuck, and displays random characters) when executing a command like `kermit kermit_ttyACM0.cfg -s /etc/hosts`
+> ```
+> Locked by process 24320
+> can't open device
+> ```
+> 
+> Please kill/close the serial console application (picocom on Linux) 
