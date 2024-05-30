@@ -466,20 +466,16 @@ Flashing service completed successfully
 
 # 5 Boot the board
 
-```
+![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
-```
 
-```
-
-```
-
+![STM32MP157x-DKx_connections](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/eb9aacc9-a45e-4cc3-9e78-b1d90a93fe37)
 
 
 # 6 Test
 
 ```
-
+ip addr show end0
 ```
 
 ```
