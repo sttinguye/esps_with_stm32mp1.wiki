@@ -108,6 +108,7 @@ To learn the exact details, you can dive deep into these 2 articles:
 
 ![Development_setup](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/b3d3edfb-d231-45a0-b377-e0c4a5622dc7)
 
+![workspace setup](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/4131c919-f0db-4e6c-8633-794e7a77cbe6)
 
 # 5. Set up workspace on the Ubuntu 22.04 host machine
 
