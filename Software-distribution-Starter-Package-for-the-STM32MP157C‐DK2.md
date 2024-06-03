@@ -133,7 +133,7 @@ If that is the case, then on your terminal, type the following command to locate
 cd $HOME/Downloads/
 ```
 
-Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to our directory `$HOME/STM32MPU_workspace/` created earlier.
+Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package` created earlier.
 ```
 mv en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
