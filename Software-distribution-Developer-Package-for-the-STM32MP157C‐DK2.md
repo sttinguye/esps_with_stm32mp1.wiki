@@ -3,14 +3,19 @@
 to be continued...
 
 
+
 # 2. Developer Package content
 
 to be continued...
 
 
+
 # 3. Install the components to develop software running on Arm Cortex-A (OpenSTLinux distribution)
 
-## 3.1. Install the SDK
+
+## 3.1. The SDK
+
+### 3.1.1. What is SDK and Why we need it
 
 [SDK for OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/SDK_for_OpenSTLinux_distribution)
 
@@ -18,17 +23,54 @@ The software development kit (SDK) for the OpenSTLinux distribution is a customi
 
 Using this SDK, developers take advantage of the Yocto project development environment (to quickly develop, deploy and test applications, or any other piece of software, as part of images running hardware), without having to understand all the Yocto project mechanisms that might seem somewhat complex. 
 
-Go to [STM32MP1 Developer Package SDK download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software)
+### 3.1.2. Install the SDK
+
+Firstly, additional Ubuntu packages must be installed to perform basic development tasks, basic cross-compilation (via Developer Package) or more complex cross-compilation such as OpenEmbedded does (via Distribution Package): 
+
+* Packages required by OpenEmbedded/Yocto ([details here](https://docs.yoctoproject.org/4.2.1/singleindex.html#build-host-packages)):
+```
+sudo apt-get update
+```
+
+```
+sudo apt-get install gawk wget git diffstat unzip texinfo gcc-multilib  chrpath socat cpio python3 python3-pip python3-pexpect 
+xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev pylint xterm bsdmainutils
+```
+
+```
+sudo apt-get install libssl-dev libgmp-dev libmpc-dev lz4 zstd
+```
+
+* Packages needed for some "Developer Package" use cases:
+```
+sudo apt-get install build-essential libncurses-dev libyaml-dev libssl-dev
+```
+
+* Useful tools:
+```
+sudo apt-get install coreutils bsdmainutils sed curl bc lrzsz corkscrew cvs subversion mercurial nfs-common nfs-kernel-server libarchive-zip-perl dos2unix texi2html libxml2-utils
+```
+
+**The following are the main steps**.
+
+Go to [STM32MP1 Developer Package download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software)
+
+Find the SDK for our Ubuntu 22.04 host machine. The author's machine is x86 based architecture so the authors chose `MP1-DEV-x86`.
+
+> [!NOTE]
+> If your host machine is ARM based, you can look up at [ST's guide for ARM based machine](https://wiki.st.com/stm32mpu/wiki/STM32MP1_Developer_Package#Installing_the_SDK) for your case.
+
+![STM32MP1 Developer Package SDK for x86 system](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/84ef024b-33e0-40de-b6f7-2474d9a42e85)
 
 Download **version 5.0.0** like in the following image. Recalls that we are using release **STM32MP1-Ecosystem-v5.0.0**.
 
-![STM32MP1 Developer Package SDK - STM32MP1-Ecosystem-v5.0.0 release](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/d4189378-af79-4b23-a181-80ebd9232366)
+![STM32MP1 Developer Package SDK - STM32MP1-Ecosystem-v5.0.0 release](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/d2fac5ba-219d-4fde-ad21-4f03a26d7058)
 
 Normally, the SDK should be downloaded as a tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` in directory `$HOME/Downloads/`.
 
 ![downloaded tarball file of SDK](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/7170beaf-7d75-4516-a57d-edaecfed9f38)
 
-f that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`.
+If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`.
 ```
 cd $HOME/Downloads/
 ```
@@ -63,18 +105,93 @@ Refer to [Standard SDK directory structure](https://wiki.st.com/stm32mpu/wiki/St
 > [!WARNING]
 > The OpenSTLinux SDK install is now complete, do not move or rename the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`. 
 
+### 3.1.3. Start up the SDK
 
+**The SDK environment setup script must be run once in each new working terminal in which you cross-compile:**
 
-```
-
-```
-
-```
+This setup script is located in the SDK installation directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
 ```
+source $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK/environment-setup-cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi
+```
 
-### 3.1.1. Start up the SDK
+The following checkings allow to ensure that the environment is correctly setup.
 
-to be continued...
+* Check the target architecture. Terminal should return `arm`.
+```
+echo $ARCH
+```
 
-## 3.2. Install the OpenSTLinux BSP packages
+* Check the toolchain binary prefix for the target tools. Terminal should return `arm-ostl-linux-gnueabi-`.
+```
+echo $CROSS_COMPILE
+```
+
+* Check the C compiler version.
+```
+$CC --version
+```
+
+Terminal should return
+```
+arm-ostl-linux-gnueabi-gcc (GCC) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+* Check that the SDK version is the expected one. Terminal should return `4.2.1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21`.
+```
+echo $OECORE_SDK_VERSION
+```
+
+If any of the above commands fails or does not return the expected result, try to reinstall the SDK. 
+
+Otherwise, The OpenSTLinux SDK is started. 
+
+
+## 3.2. The OpenSTLinux BSP packages
+
+
+### 3.2.1. What is OpenSTLinux BSP packages and why we need it
+
+it is mandatory only if you want to modify the BSP (Linux kernel, TF-A, U-Boot, OP-TEE OS), or to add external out-of-tree Linux kernel modules.
+
+
+### 3.2.2. Install the OpenSTLinux BSP packages
+
+Go to [STM32MP1 Developer Package download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software).
+
+Find `MP1-DEV-SRC`, which is OpenSTLinux BSP package.
+
+![STM32MP1 Developer Package - OpenSTLinux BSP package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6af21814-5582-4eb8-8e8a-c4713c80e057)
+
+Download **version 5.0.0** like in the following image. Recalls that we are using release **STM32MP1-Ecosystem-v5.0.0**.
+
+![OpenSTLinux BSP package - version 5.0.0](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/3a031508-1024-42fa-8f77-011447716fca)
+
+Normally, the OpenSTLinux BSP package should be downloaded as a tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` in directory `$HOME/Downloads/`.
+
+![downloaded tarball file of OpenSTLinux BSP package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/1ede3ea8-3b5d-4b44-8c0f-7c82bd94239a)
+
+If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`.
+```
+cd $HOME/Downloads/
+```
+
+Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki#53-create-our-workspace).
+```
+mv en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+```
+
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` and then uncompress the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to get the OpenSTLinux BSP package.
+```
+cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+gzip -dc en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz | tar -xvzf -
+```
+The reasons for the above command is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
+
+The OpenSTLinux BSP components are in directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`.
+
+
+
+# 4. Installing the components to develop software running on Arm Cortex-M4 (STM32CubeMPU Package)
