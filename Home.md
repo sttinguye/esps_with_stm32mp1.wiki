@@ -90,6 +90,7 @@ There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
 > 
 > Specifically, we use the **Starter Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
+
 ## 3.1. What is ST's solution: STM32MPU Embedded Software distribution?
 
 The firmwares that are executed at **boot time** and **run time** contexts are mentioned in section 1.2.2 and 1.2.3 above.
@@ -102,13 +103,22 @@ However, most of the firmwares from ST's STM32MPU Embedded Software are non-offi
 
 ![STM32MPU_Embedded_Software_architecture_overview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/ca8f48f4-547f-4f13-b553-a93c76413abe)
 
-![OpenSTLinux_architecture_overview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c99d063b-e5cd-4b34-9b07-b6897dcf1b60)
-
-
-
 To learn the exact details, you can dive deep into these 2 articles:
 * [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
-* [STM32MPU Embedded Software architecture overview](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview) .
+* [STM32MPU Embedded Software architecture overview](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview)
+
+[STM32MP15 Linux kernel overview](https://wiki.st.com/stm32mpu/wiki/Linux_application_frameworks_overview)
+
+![STM32MP15_Linux_kernel](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/e13237bf-9fdb-45b8-8745-d973b338c5a4)
+
+[STM32MP15 peripherals overview](https://wiki.st.com/stm32mpu/wiki/STM32MP15_peripherals_overview)
+
+![STM32MP1IPsOverview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/5ba0d9b7-8f32-4450-a4a0-cccbb5b4321f)
+
+[Linux application frameworks overview](https://wiki.st.com/stm32mpu/wiki/Linux_application_frameworks_overview)
+
+![OpenSTLinux_OE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/f1afe502-30d5-41fb-aa85-7a7c048bbaef)
+
 
 ## 3.2. What is the release STM32MPU-Ecosystem-v5.0.0
 
