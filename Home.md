@@ -185,9 +185,20 @@ mkdir STM32MPU-Tools
 cd STM32MPU-Tools
 ```
 
-We will install the STM32CubeProgrammer **version 2.16.0** for our project. So we locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Tools` and create directory `STM32CubeProgrammer-2.16.0`, this is where we will install STM32CubeProgrammer version 2.16.0 to.
+We will install the STM32CubeProgrammer **version 2.16.0** for our project. 
+
+The STM32CubeProgrammer is used to partition our SD cards. 
+
+So, we locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Tools` and create directory `STM32CubeProgrammer-2.16.0`, this is where we will install STM32CubeProgrammer version 2.16.0 to.
 ```
 mkdir STM32CubeProgrammer-2.16.0
+```
+
+We will install the STM32CubeIDE **version 2.15.0** for our project. 
+
+So we create directory `STM32CubeIDE-2.15.0`, this is where we will install STM32CubeIDE version 2.15.0 to.
+```
+mkdir STM32CubeIDE-2.15.0
 ```
 
 Finally, create a temporary directory. We use this directory to store downloaded files. Normally, downloaded files are archive files, so we use this directory to uncompress the archive files.
@@ -207,16 +218,17 @@ tree $HOME/STM32MPU_workspace/
 
 The terminal should show something like this
 ```
-/home/tin/STM32MPU_workspace/
+/home/tintin/STM32MPU_workspace/
 ├── STM32MPU-Ecosystem-v5.0.0
 │   ├── Developer-Package
 │   ├── Distribution-Package
 │   └── Starter-Package
 ├── STM32MPU-Tools
+│   ├── STM32CubeIDE-2.15.0
 │   └── STM32CubeProgrammer-2.16.0
 └── tmp
 
-7 directories, 0 files
+8 directories, 0 files
 ```
 
 
