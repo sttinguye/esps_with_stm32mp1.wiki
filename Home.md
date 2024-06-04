@@ -38,7 +38,9 @@ Our **STM32MP157C-DK2 Discovery kits** has 3 hardware execution contexts:
 
 Depending on the **boot time** context or **run time** context, **Hardware execution context** execute different firmwares. Thus, a firmware is executed on a context.
 
-We can manually build the firmwares from source ourselves or use ST's pre-built firmwares from [STM32MPU Embedded Software](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview).
+We can: 
+* manually build the firmwares from source ourselves 
+* or use ST's pre-built firmwares from ST's [STM32MPU Embedded Software](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview) and then further configure those to our needs.
 
 ### 1.2.2. Firmwares executed in the boot time contexts
 
@@ -95,6 +97,14 @@ The firmwares that are executed at **boot time** and **run time** contexts are m
 The STM32MPU Embedded Software distribution comprises all of those firmwares mentioned above and some bonus stuffs.
 
 However, most of the firmwares from ST's STM32MPU Embedded Software are non-official.
+
+![STM32MPU_Embedded_Software_distribution](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/8f0da30d-d855-41bb-bfac-1e5fcba566ee)
+
+![STM32MPU_Embedded_Software_architecture_overview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/ca8f48f4-547f-4f13-b553-a93c76413abe)
+
+![OpenSTLinux_architecture_overview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c99d063b-e5cd-4b34-9b07-b6897dcf1b60)
+
+
 
 To learn the exact details, you can dive deep into these 2 articles:
 * [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
