@@ -255,6 +255,14 @@ cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
 ![Allow Launching for STM32CubeIDE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/46a1a0ae-4230-4fa0-b9ab-bbb805d0659a)
 
 
+## 4.2. Install the STM32CubeMPU Package
+
+[STM32CubeMP1 Package download page](https://www.st.com/en/embedded-software/stm32cubemp1.html#get-software)
+
+![STM32CubeMPU Package download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72132f2a-17d2-4f7b-92c1-7531c28b3fdf)
+
+
+
 ```
 
 ```
