@@ -239,14 +239,15 @@ STM32CubeIDE installed successfully
 ```
 It is just a warning, STM32CubeIDE is still installed successfully. You can read more in [this article](https://linuxconfig.org/understanding-the-download-is-performed-unsandboxed-as-root-apt-error-in-ubuntu).
 
+STM32CubeIDE is installed in directory `/opt/st/stm32cubeide_1.15.0`
+
 > [!TIP]
 > In case you did something wrong accidentally, you can type the following commands to uninstall STM32CubeIDE.
 > ```
 > sudo apt-get remove st-stm32cubeide-1.15.0 st-stlink-udev-rules st-stlink-server segger-jlink-udev-rules
 > ```
 
-So, STM32CubeIDE is installed in directory `/opt/st/stm32cubeide_1.15.0`
-
+Execute this command to have a shortcut of STM32CubeIDE on our Desktop.
 ```
 cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
 ```
