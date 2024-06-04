@@ -195,3 +195,90 @@ The OpenSTLinux BSP components are in directory `$HOME/STM32MPU_workspace/STM32M
 
 
 # 4. Installing the components to develop software running on Arm Cortex-M4 (STM32CubeMPU Package)
+
+
+## 4.1. Install STM32CubeIDE
+
+Go to ST's [STM32CubeIDE download page](https://www.st.com/en/development-tools/stm32cubeide.html#get-software).
+
+Download _STM32CubeIDE Debian Linux Installer_ version **1.15.0** like the following image. The reason choosing Debian Linux Installer is because Ubuntu is Debian based.
+
+![STM32CubeIDE download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/2900a4f2-098e-4fc3-a8ae-fdc3df6259b0)
+
+Normally, the software should be downloaded as an archive file `en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip` in directory `$HOME/Downloads/`.
+
+![downloaded STM32CubeIDE archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/b209f327-4615-441e-bfe7-69d670157290)
+
+If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`.
+```
+cd $HOME/Downloads/
+```
+
+Next, we move the archive file `en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip`to our directory `$HOME/STM32MPU_workspace/tmp` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki#53-create-our-workspace).
+```
+mv en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip $HOME/STM32MPU_workspace/tmp
+```
+
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp` and then uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
+```
+cd $HOME/STM32MPU_workspace/tmp
+unzip en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip
+```
+
+Execute the extracted script to begin installing.
+```
+sudo sh ./st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh
+```
+
+After executing the above command, the terminal will display lots of things. You can press `q` on your keyboard to skip those and go straight to the prompt `I ACCEPT (y) / I DO NOT ACCEPT (N) [N/y]`. Remember to press `y` and hit `Enter`.
+
+Additionall,y your terminal may display the following
+```
+N: Download is performed unsandboxed as root as file '/home/tin/STM32MPU_workspace/tmp/makeself_dir_KY59SV/segger-jlink-udev-rules-7.94h-linux-all.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
+STM32CubeIDE installed successfully
+```
+It is just a warning, STM32CubeIDE is still installed successfully. You can read more in [this article](https://linuxconfig.org/understanding-the-download-is-performed-unsandboxed-as-root-apt-error-in-ubuntu).
+
+> [!TIP]
+> In case you did something wrong accidentally, you can type the following commands to uninstall STM32CubeIDE.
+> ```
+> sudo apt-get remove st-stm32cubeide-1.15.0 st-stlink-udev-rules st-stlink-server segger-jlink-udev-rules
+> ```
+
+So, STM32CubeIDE is installed in directory `/opt/st/stm32cubeide_1.15.0`
+
+```
+cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
+```
+
+![Allow Launching for STM32CubeIDE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/46a1a0ae-4230-4fa0-b9ab-bbb805d0659a)
+
+
+```
+
+```
+
+
+```
+
+```
+
+
+```
+
+```
+
+
+```
+
+```
+
+
+```
+
+```
+
+
+```
+
+```
