@@ -261,22 +261,34 @@ cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
 
 ![STM32CubeMPU Package download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72132f2a-17d2-4f7b-92c1-7531c28b3fdf)
 
+![downloaded archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/9d56f392-1d1c-43b4-90fd-b052300d26b6)
 
-
-```
-
-```
-
+`en.STM32Cube_FW_MP1_V1.6.0.zip`
 
 ```
-
+cd $HOME/Downloads/
 ```
 
 
 ```
-
+mv en.STM32Cube_FW_MP1_V1.6.0.zip $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
 
+
+```
+cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+unzip en.STM32Cube_FW_MP1_V1.6.0.zip
+```
+
+`STM32Cube_FW_MP1_V1.6.0`
+
+[STM32CubeMP15 Package directory structure](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package#STM32CubeMP15_Package_structure)
+
+![STM32CubeMPUPackageStructurev3](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/1e213d09-5d5f-4ac6-a910-d06da7e9c28d)
+
+[STM32CubeMP15 Package content](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package#STM32CubeMP15_Package_content)
+
+[STM32CubeMP15 Package architecture](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package_architecture)
 
 ```
 
