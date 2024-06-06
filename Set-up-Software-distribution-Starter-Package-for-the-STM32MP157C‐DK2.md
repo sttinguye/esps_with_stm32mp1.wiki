@@ -1,11 +1,13 @@
 _this section is written based on ST's [STM32MP15 Discovery kits - Starter Package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package), and ST's [STM32MP157x-DK2 getting started series](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2)_
 
 
+
 # 1. Introduction
 
 As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
 Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our STM32MP157C-DK2.
+
 
 
 # 2. Starter Package content
@@ -21,7 +23,9 @@ Starter Package includes:
 _Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png)
 
 
+
 # 3. Install the tools
+
 
 ## 3.1. Install the STM32CubeProgrammer tool
 
@@ -45,13 +49,18 @@ Next, we move the archive file `en.stm32cubeprg-lin-v2-16-0.zip` to our director
 mv en.stm32cubeprg-lin-v2-16-0.zip $HOME/STM32MPU_workspace/tmp
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp` and then uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp`.
 ```
 cd $HOME/STM32MPU_workspace/tmp
-unzip en.stm32cubeprg-lin-v2-16-0.zip
 ```
 
-The above command should generate the STM32CubeProgrammer installers. Execute this command to run the installer.
+Now, uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
+```
+unzip en.stm32cubeprg-lin-v2-16-0.zip
+```
+The above command should generate the STM32CubeProgrammer installers.
+
+Execute this command to run the installer.
 ```
 ./SetupSTM32CubeProgrammer-2.16.0.linux
 ```
@@ -62,7 +71,9 @@ The following screenshots are obtained after executing the above command.
 
 ![welcome page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/0c108b3b-a67a-434b-b4c2-58d64ce9e904)
 
-Click `Next` until you reach the "select installation path" screen. Click on the `Browse...` button.
+Click `Next` until you reach the "select installation path" screen.
+
+Click on the `Browse...` button.
 
 ![installation path](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/321004be-0fdd-4e1b-a089-188566581642)
 
@@ -70,7 +81,7 @@ Select the path to `$HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-
 
 ![choose installation path](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/0e3a0816-d604-4a6b-a53f-ccb0992e2a48)
 
-When you reach the "Shortcuts setup" screen, just leave everything as default (don't change anything)
+When you reach the "Shortcuts setup" screen, just leave everything as default (don't change anything).
 
 ![Shortcuts setup screen](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/30aa5876-0263-4226-9d7c-fe9fb8e3c23b)
 
@@ -88,13 +99,14 @@ The terminal should return something like this:
 
 ![success installation](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/85b8022e-8bae-474d-a626-5c83b8529f3b)
 
-After installation, the STM32CubeProgrammer shortcut in your Desktop would look greyed-out like the following image
+After installation, the STM32CubeProgrammer shortcut in your Desktop would look greyed-out like the following image.
 
 ![greyed-out shortcut](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/3bf51e88-fcf8-4f3b-b0f3-36b49aa97950)
 
 Just righ-click on it and choose "Allow Launching".
 
 ![Allow Launching](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/771211b2-2910-4d84-867e-1044c156e0e3)
+
 
 ## 3.2. Prepare USB serial link to flash using the STM32CubeProgrammer tool
 
@@ -138,15 +150,19 @@ Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledo
 mv en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then uncompress the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to get the binaries for the different partitions of the image, and the Flash layout files
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then 
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
-gzip -dc en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz | tar -xvzf -
 ```
 
-The reasons for the above command is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive)
+Next, uncompress the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to get the binaries for the different partitions of the image, and the Flash layout files.
+```
+gzip -dc en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz | tar -xvzf -
+```
+Why the above command is a little bit complex than the simple one (tar xvf) is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
 The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`
+
 
 ## 4.2. Flash image
 
@@ -464,11 +480,13 @@ Flashing service completed successfully
 ```
 
 
+
 # 5 Boot the board
 
 ![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
 ![STM32MP157x-DKx_connections](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/eb9aacc9-a45e-4cc3-9e78-b1d90a93fe37)
+
 
 ## 5.1. Set up Terminal
 
@@ -536,6 +554,7 @@ ssh connection
 ```
 ssh root@192.168.0.105
 ```
+
 
 ## 6.2. Transfer a file over network (recommended method for transferring a file)
 
