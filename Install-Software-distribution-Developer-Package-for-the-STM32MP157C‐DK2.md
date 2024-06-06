@@ -25,6 +25,8 @@ Using this SDK, developers take advantage of the Yocto project development envir
 
 ### 3.1.2. Install the SDK
 
+**Pre-requisites**
+
 Firstly, additional Ubuntu packages must be installed to perform basic development tasks, basic cross-compilation (via Developer Package) or more complex cross-compilation such as OpenEmbedded does (via Distribution Package): 
 
 * Packages required by OpenEmbedded/Yocto ([details here](https://docs.yoctoproject.org/4.2.1/singleindex.html#build-host-packages)):
@@ -33,8 +35,7 @@ sudo apt-get update
 ```
 
 ```
-sudo apt-get install gawk wget git diffstat unzip texinfo gcc-multilib  chrpath socat cpio python3 python3-pip python3-pexpect 
-xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev pylint xterm bsdmainutils
+sudo apt-get install gawk wget git diffstat unzip texinfo gcc-multilib  chrpath socat cpio python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev pylint xterm bsdmainutils
 ```
 
 ```
@@ -51,13 +52,13 @@ sudo apt-get install build-essential libncurses-dev libyaml-dev libssl-dev
 sudo apt-get install coreutils bsdmainutils sed curl bc lrzsz corkscrew cvs subversion mercurial nfs-common nfs-kernel-server libarchive-zip-perl dos2unix texi2html libxml2-utils
 ```
 
-**The following are the main steps**.
+**Main steps**.
 
 Go to [STM32MP1 Developer Package download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software)
 
 Find the SDK for our Ubuntu 22.04 host machine. The author's machine is x86 based architecture so the authors chose `MP1-DEV-x86`.
 
-> [!NOTE]
+> [!TIP]
 > If your host machine is ARM based, you can look up at [ST's guide for ARM based machine](https://wiki.st.com/stm32mpu/wiki/STM32MP1_Developer_Package#Installing_the_SDK) for your case.
 
 ![STM32MP1 Developer Package SDK for x86 system](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/84ef024b-33e0-40de-b6f7-2474d9a42e85)
@@ -80,14 +81,18 @@ Next, we move the tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mic
 mv en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` and then uncompress the tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to get the SDK installation script.
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package`.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+```
+
+Next, uncompress the tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to get the SDK installation script.
+```
 gzip -dc en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz | tar -xvzf -
 ```
-The reasons for the above command is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
+The reason why the above command is quite complex for an uncompress job is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
-If needed, change the permissions on the SDK installation script so that it is executable.
+It is recommended to change the permissions on the SDK installation script to be executable.
 ```
 chmod +x stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sdk/st-image-weston-openstlinux-weston-stm32mp1-x86_64-toolchain-4.2.1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.sh
 ```
@@ -96,7 +101,7 @@ Run the SDK installation script.
 ```
 ./stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sdk/st-image-weston-openstlinux-weston-stm32mp1-x86_64-toolchain-4.2.1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.sh -d $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK
 ```
-Running the installation script with the `-d` option allows an installation directory to be chosen. In our case the chosen directory is `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
+The `-d` option allows us to choose installation directory, which is `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
 The SDK is now installed in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
@@ -183,14 +188,18 @@ Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickle
 mv en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` and then uncompress the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to get the OpenSTLinux BSP package.
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package`.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+```
+
+Next, uncompress the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to get the OpenSTLinux BSP package.
+```
 gzip -dc en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz | tar -xvzf -
 ```
-The reasons for the above command is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
+The reason why the above command is quite complex for an uncompress job is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
-The OpenSTLinux BSP components are in directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`.
+The OpenSTLinux BSP components are now in directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`.
 
 
 
@@ -201,7 +210,9 @@ The OpenSTLinux BSP components are in directory `$HOME/STM32MPU_workspace/STM32M
 
 Go to ST's [STM32CubeIDE download page](https://www.st.com/en/development-tools/stm32cubeide.html#get-software).
 
-Download _STM32CubeIDE Debian Linux Installer_ version **1.15.0** like the following image. The reason choosing Debian Linux Installer is because Ubuntu is Debian based.
+Download _STM32CubeIDE Debian Linux Installer_ version **1.15.0** like the following image.
+
+The reason choosing Debian Linux Installer is because Ubuntu is Debian based.
 
 ![STM32CubeIDE download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/2900a4f2-098e-4fc3-a8ae-fdc3df6259b0)
 
@@ -219,9 +230,13 @@ Next, we move the archive file `en.st-stm32cubeide_1.15.0_20695_20240315_1429_am
 mv en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip $HOME/STM32MPU_workspace/tmp
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp` and then uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp`.
 ```
 cd $HOME/STM32MPU_workspace/tmp
+```
+
+Next, uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
+```
 unzip en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip
 ```
 
@@ -232,14 +247,14 @@ sudo sh ./st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh
 
 After executing the above command, the terminal will display lots of things. You can press `q` on your keyboard to skip those and go straight to the prompt `I ACCEPT (y) / I DO NOT ACCEPT (N) [N/y]`. Remember to press `y` and hit `Enter`.
 
-Additionall,y your terminal may display the following
+Additionally, your terminal may display the following
 ```
 N: Download is performed unsandboxed as root as file '/home/tin/STM32MPU_workspace/tmp/makeself_dir_KY59SV/segger-jlink-udev-rules-7.94h-linux-all.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
 STM32CubeIDE installed successfully
 ```
-It is just a warning, STM32CubeIDE is still installed successfully. You can read more in [this article](https://linuxconfig.org/understanding-the-download-is-performed-unsandboxed-as-root-apt-error-in-ubuntu).
+It is just a warning, STM32CubeIDE is still installed successfully. You can read more about this in [this article](https://linuxconfig.org/understanding-the-download-is-performed-unsandboxed-as-root-apt-error-in-ubuntu).
 
-STM32CubeIDE is installed in directory `/opt/st/stm32cubeide_1.15.0`
+STM32CubeIDE is now successfully installed in directory `/opt/st/stm32cubeide_1.15.0`
 
 > [!TIP]
 > In case you did something wrong accidentally, you can type the following commands to uninstall STM32CubeIDE.
@@ -252,6 +267,7 @@ Execute this command to have a shortcut of STM32CubeIDE on our Desktop.
 cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
 ```
 
+Finally, allow the Launcher to be launched.
 ![Allow Launching for STM32CubeIDE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/46a1a0ae-4230-4fa0-b9ab-bbb805d0659a)
 
 
@@ -277,6 +293,9 @@ mv en.STM32Cube_FW_MP1_V1.6.0.zip $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5
 
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
+```
+
+```
 unzip en.STM32Cube_FW_MP1_V1.6.0.zip
 ```
 
