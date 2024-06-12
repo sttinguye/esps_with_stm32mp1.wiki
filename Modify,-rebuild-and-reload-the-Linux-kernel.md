@@ -360,7 +360,13 @@ Authors' terminal return `[    2.200117] [drm] Simple example - stm_drm_platform
 
 
 
-# 6. Further examples
+# 6. Update Starter Package with kernel compilation outputs
+
+to be updated...
+
+
+
+# 7. Further examples
 
 https://wiki.st.com/stm32mpu/wiki/STM32MP1_Developer_Package#Modifying_the_Linux_kernel
 
