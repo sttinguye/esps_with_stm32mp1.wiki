@@ -72,7 +72,7 @@ ST's [Bootchain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview)
 > we use the **STM32MP157C-DK2 Discovery kit** and a computer running **Ubuntu 22.04** so this document will refer to those devices only. Change commands/codes accordingly if you use other platforms to replicate this work.
 
 > [!IMPORTANT]
-> Regarding the STM32MP157C-DK2 Discovery kit, make sure it is assembled correctly as described in [this article](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description#Board_assembly).
+> Regarding the **STM32MP157C-DK2 Discovery kit**, make sure it is assembled correctly as described in [this article](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description#Board_assembly).
 
 ## 2.1. Reasons why you should use Ubuntu 22.04
 ...to be continued
