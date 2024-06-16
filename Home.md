@@ -216,18 +216,17 @@ So, we locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Tools` and create 
 mkdir STM32CubeProgrammer-2.16.0
 ```
 
-We will install the STM32CubeIDE **version 2.15.0** for our project. 
-
-So we create directory `STM32CubeIDE-2.15.0`, this is where we will install STM32CubeIDE version 2.15.0 to.
-```
-mkdir STM32CubeIDE-2.15.0
-```
-
-Finally, create a temporary directory. We use this directory to store downloaded files. Normally, downloaded files are archive files, so we use this directory to uncompress the archive files.
+Next, create a temporary directory. We use this directory to store downloaded files. Normally, downloaded files are archive files, so we use this directory to uncompress the archive files.
 ```
 cd $HOME/STM32MPU_workspace
 mkdir tmp
 ```
+
+Now we create directory `manual` as a workspace for our manual build.
+```
+mkdir manual
+```
+
 
 ## 5.4. Verify our work
 
@@ -240,17 +239,7 @@ tree $HOME/STM32MPU_workspace/
 
 The terminal should show something like this
 ```
-/home/tintin/STM32MPU_workspace/
-├── STM32MPU-Ecosystem-v5.0.0
-│   ├── Developer-Package
-│   ├── Distribution-Package
-│   └── Starter-Package
-├── STM32MPU-Tools
-│   ├── STM32CubeIDE-2.15.0
-│   └── STM32CubeProgrammer-2.16.0
-└── tmp
 
-8 directories, 0 files
 ```
 
 
