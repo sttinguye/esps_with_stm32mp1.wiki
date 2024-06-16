@@ -148,14 +148,29 @@ crosstool-NG toolchain will be installed into `$HOME/STM32MPU_workspace/STM32MPU
 
 ## Test crosstool-NG
 
-Add `$HOME/x-tools/arm-training-linux-musleabihf/bin/` to your PATH environment variable.
+Add `$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin` to your PATH environment variable.
 ```
-export PATH=$HOME/x-tools/arm-training-linux-musleabihf/bin:$PATH
+export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
 Go to directory `$HOME/embedded-linux-labs/toolchain` where there is a `hello.c` program.
 ```
-cd $HOME/embedded-linux-labs/toolchain
+cd $HOME/STM32MPU_workspace/tmp
+```
+
+```
+sudo nano hello.c
+```
+
+```
+#include <stdlib.h>
+#include <stdio.h>
+
+int main (void)
+{
+   printf( "Hello world!\n" );
+   return EXIT_SUCCESS;
+}
 ```
 
 Compile the simple `hello.c` program with `arm-linux-gcc`:
@@ -182,14 +197,14 @@ The terminal will display `qemu-arm: Could not open '/lib/ld-musl-armhf.so.1': N
 
 What’s happening is that `qemu-arm` is missing the shared library loader (compiled for ARM) that this binary relies on. Let’s find it in our newly compiled toolchain:
 ```
-find ~/x-tools -name ld-musl-armhf.so.1
+find $HOME/STM32MPU_workspace/STM32MPU-Tools/ -name ld-musl-armhf.so.1
 ```
 
-Terminal will the PATH to it: `/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
+Terminal will the PATH to it: `/home/tin/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
 
 We can now use the `-L` option of `qemu-arm` to let it know where shared libraries are:
 ```
-qemu-arm -L $HOME/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot hello
+qemu-arm -L /home/tin/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot hello
 ```
 
 The result will be `Hello world!`.
