@@ -1,4 +1,24 @@
-# 1. Setup real-life Workspace
+# 1. Hardware checklist
+
+<ins>Must-have</ins>:
+- [ ] **STM32MP157C-DK2** Discovery kit
+- [ ] MicroSD card with at least 8Gb of memory
+- [ ] Micro USB Type-B to USB Type-A cable
+- [ ] Micro USB Type-C to USB Type-A cable
+- [ ] **5V-3A** power supply
+- [ ] A computer/laptop running **Ubuntu 22.04** (or 20.04).
+
+> [!NOTE]
+> we use the **STM32MP157C-DK2 Discovery kit** and a computer running **Ubuntu 22.04** so this document will refer to those devices only. Change commands/codes accordingly if you use other platforms to replicate this work.
+
+> [!IMPORTANT]
+> Regarding the **STM32MP157C-DK2 Discovery kit**, make sure it is assembled correctly as described in [STM32MP157C-DK2 - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description#Board_assembly).
+
+**Reasons why you should use Ubuntu 22.04**: ...to be continued
+
+
+
+# 2. Setup real-life Workspace
 
 ![Development_setup](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/b3d3edfb-d231-45a0-b377-e0c4a5622dc7)
 
@@ -8,15 +28,15 @@
 
 
 
-# 2. Setup Workspace on the Ubuntu 22.04 host machine
+# 3. Setup Workspace on the Ubuntu 22.04 host machine
 
 
-## 2.1. Host vs Target
+## 3.1. Host vs Target
 
-... to be continued ...
+Use the Ubuntu 22.04 machine as the host machine, and the STM32MP157C-DK2 as the target.
 
 
-## 2.2. Open Terminal on the host machine
+## 3.2. Open Terminal on the host machine
 
 Open a terminal on the Ubuntu 22.04 host computer.
 
@@ -43,7 +63,7 @@ Open a terminal on the Ubuntu 22.04 host computer.
 ![Copy icon](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72f2882e-8a66-430f-8778-b7a877e5bc4b)
 
 
-## 2.3. Check the host machine Internet access
+## 3.3. Check the host machine Internet access
 
 The command below enables checking for Internet access through http/https protocols
 ```
@@ -55,7 +75,7 @@ The above command should return `Internet access over HTTP/HTTPS is OK !`
 If it shows otherwise, a proxy for http/https protocols is required. Please find other articles online to resolve this issue if you face it.
 
 
-## 2.4. Create our Workspace
+## 3.4. Create our Workspace
 
 Create the Workspace directory on the host computer.
 ```
@@ -101,7 +121,7 @@ mkdir manual
 ```
 
 
-## 2.5. Verify our work
+## 3.5. Verify our work
 
 Check if we have done everything so far correctly.
 
@@ -117,16 +137,16 @@ The terminal should show something like this
 
 
 
-# 3. Install Tools
+# 4. Install Tools
 
 
-## 3.1. STM32CubeProgrammer (STM32CubeProg)
+## 4.1. STM32CubeProgrammer (STM32CubeProg)
 
-### 3.1.1. What is _STM32CubeProgrammer_ Tool and what does it do
+### 4.1.1. What is _STM32CubeProgrammer_ Tool and what does it do
 
 The STM32CubeProgrammer is used to partition our SD card. 
 
-### 3.1.2. STM32CubeProgrammer installation steps
+### 4.1.2. STM32CubeProgrammer installation steps
 
 We will install the STM32CubeProgrammer **version 2.16.0** for our project. 
 
@@ -225,13 +245,13 @@ Just righ-click on it and choose "Allow Launching".
 ... to be continued ...
 
 
-## 3.2. STM32CubeIDE
+## 4.2. STM32CubeIDE
 
-### 3.2.1. What is STM32CubeIDE and what does it do
+### 4.2.1. What is STM32CubeIDE and what does it do
 
 ... to be continued ...
 
-### 3.2.2. STM32CubeIDE installation steps
+### 4.2.2. STM32CubeIDE installation steps
 
 Go to ST's [STM32CubeIDE download page](https://www.st.com/en/development-tools/stm32cubeide.html#get-software).
 
@@ -295,18 +315,18 @@ cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
 Finally, allow the Launcher to be launched.
 ![Allow Launching for STM32CubeIDE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/46a1a0ae-4230-4fa0-b9ab-bbb805d0659a)
 
-### 3.2.3. Launch STM32CubeIDE
+### 4.2.3. Launch STM32CubeIDE
 
 ... to be continued ...
 
 
-## 3.3. STM32CubeMX
+## 4.3. STM32CubeMX
 
-### 3.3.1. What is STM32CubeMX and what does it do
+### 4.3.1. What is STM32CubeMX and what does it do
 
 ... to be continued ...
 
-### 3.3.2. STM32CubeMX installation steps
+### 4.3.2. STM32CubeMX installation steps
 
 Go to [STM32CubeMX download page](https://www.st.com/en/development-tools/stm32cubemx.html).
 
@@ -390,7 +410,7 @@ sudo ./SetupSTM32CubeMX-6.11.0
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/2deaed0e-b6f3-4374-ba57-0fe9dae5498b)
 
-### 3.3.3. Launch STM32CubeMX
+### 4.3.3. Launch STM32CubeMX
 ```
 cd %HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeMX/
 ./STM32CubeMX
