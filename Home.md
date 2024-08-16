@@ -1,3 +1,20 @@
+# Contents
+
+1. **Introduction** \
+     1.1. The STM32 MPU \
+     1.2. Multi-core architecture concepts \
+     1.3. STM32MPU Bootchain Overview
+
+2. **Our approach to build embedded Linux system on STM32MP157C-DK2** \
+     2.1. What is ST's solution: STM32MPU Embedded Software distribution? \
+     2.2. Starter Package \
+     2.3. Developer Package \
+     2.4. Distribution Package
+
+3. **How to read this Wiki**
+
+
+
 # 1. Introduction
 
 This project uses the **STM32MP157C-DK2 Discovery kit** in our project. The following image shows the board. _Image source:_ [STM32MP157C-DK2 product overview](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html).
@@ -89,15 +106,19 @@ For more info, you can go to ST's [Bootchain overview](https://wiki.st.com/stm32
 
 # 2. Our approach to build embedded Linux system on STM32MP157C-DK2
 
-There are 3 ways to use Linux with the STM32MP157C-DK2 Discovery kit:
-1. Use ST's solution. For example, the [STM32MPU Embedded Software distributions for STM32MP157x-DKx](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions).
+There are 3 ways to build embedded Linux system on STM32MP157C-DK2 Discovery kit:
+1. Use ST's solution: The [STM32MPU Embedded Software distributions for STM32MP157x-DKx](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions).
 2. Use an _embedded Linux build system_. For example, Buildroot, Yocto/OpenEmbedded, OpenWrt, etc.
-3. Cross-compile everything manually from scratch.
+3. Cross-compile manually from cross-compiling toolchain.
 
-> [!NOTE]
-> We will use the 1<sup>st</sup> option, STM32MPU Embedded Software distribution. 
-> 
-> Specifically, we use the **Starter Package**, and **Developer Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+In our project we will go through all 3 methods:
+1. For ST's solution: we use the **Starter Package**, and **Developer Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+2. For _embedded Linux build system_: we use **Buildroot**.
+3. Cross-compile manually: build crosstool-NG cross-compiling toolchain, compile U-Boot bootloader, cross-compile Linux kernel, setup BusyBox, etc..
+
+We have Wiki pages on how to setup for all 3 methods.
+
+We assume the readers are already familiar with _embedded Linux build system_ and Cross-compiling everything manually. The interesting thing is ST's solution. So in the following sub-sections, we give an introduction to the **STM32MPU Embedded Software distribution**.
 
 
 ## 2.1. What is ST's solution: STM32MPU Embedded Software distribution?
@@ -161,3 +182,12 @@ To create your own Linux® distribution, your own Starter Package and your own D
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6aa467c6-460a-4032-bbd2-032b1c9d180f)
 
+
+
+# 3. How to read this Wiki
+
+You start from the Page with in the number index (e.g., "1. Setup Workspace and Install Tools"), then if there is a page with number index "2.", read that one and so on. After that, you can choose your path:
+
+* If you want to use **STM32MPU Embedded Software distribution**, then start from the page with "ST1" index (e.g., "[ST1] Setup Starter Package for the STM32MP157C‐DK2"), and follow the numbering order (e.g., after page [ST1] is page [ST2]).
+
+* If you prefer to cross-compile everything manually from cross-compiling toolchain, then start from the page with "[M1]" index (e.g., "[M1] Build cross‐compiling toolchain"), and follow up numbering order (e.g., after page [M1] is page [M2]).
