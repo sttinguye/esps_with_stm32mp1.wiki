@@ -1,3 +1,4 @@
+Installing all the dependencies
 ```
-sudo apt install python2
+sudo apt install g++ make libncurses-dev unzip bc bzip2 libelf-dev libssl-dev extlinux
 ```
