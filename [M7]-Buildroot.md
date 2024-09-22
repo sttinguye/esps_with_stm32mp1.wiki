@@ -9,7 +9,7 @@ A Linux system is composed of a potentially large number of software components 
 
 Buildroot is a set of Makefiles and script that automates the process of download the source code of the different software components, extract them, configure them, build them and install them. It ultimately generates a system image that is ready to be flashed, and which typically contains the bootloader, the Linux kernel image and the root filesystem. It is important to understand that Buildroot itself does not contain the source code for Linux, U-Boot or any other component: it is only a set of scripts/recipes that describes where to download the source code from, and how to build it.
 
-![Principle of an embedded Linux build system](Building%20a%20Linux%20system%20for%20the%20STM32MP1%20basic%20system%20-%20Bootlin's%20blog/buildsystem-principle-1024x366.png)
+![buildsystem-principle-1024x366](https://github.com/user-attachments/assets/598e8676-6f59-4af1-b7c2-8911e2e6c10c)
 
 ## Building the minimal system with Buildroot
 
@@ -47,7 +47,7 @@ make menuconfig
 
 Once in _menuconfig_, go to the `Toolchain` sub-menu. By default the `Toolchain type` is `Buildroot toolchain`. Change it to `External toolchain` by pressing the _Enter_ key. When _Buildroot toolchain_ is selected, Buildroot builds its own cross-compiler, which takes quite some time. Selecting _External toolchain_ tells Buildroot to use a pre-existing cross-compiler, which in our case is the one provided by ARM for the ARMv7 architecture.
 
-![](Building%20a%20Linux%20system%20for%20the%20STM32MP1%20basic%20system%20-%20Bootlin's%20blog/buildroot-toolchain-config-1024x157.png)
+![buildroot-toolchain-config-1024x157](https://github.com/user-attachments/assets/a37ded36-91b0-4e74-aab1-7a0f453776d7)
 
 Exit _menuconfig_ and save the configuration. It is now time to start the build by running `make`
 
@@ -84,7 +84,8 @@ picocom -b 115200 /dev/ttyACM0
 
 Finally, power up the board by connecting a USB-C cable to connector `PWR_IN CN6`. You should then see a number of messages on the serial port, all the way up to `Buildroot login:`. You can then login with the `root` user, no password will be requested.
 
-![STM32MP157-DK2 in situation](Building%20a%20Linux%20system%20for%20the%20STM32MP1%20basic%20system%20-%20Bootlin's%20blog/stm32mp157-dk2-829x1024.jpg)
+![stm32mp157-dk2-829x1024](https://github.com/user-attachments/assets/bbd1248c-b81e-406e-bd42-8a82dfa50c8b)
+
 
 ## Understanding the Buildroot configuration
 
