@@ -25,7 +25,7 @@ Then start by getting the source of Buildroot from its upstream Git repository:
 git clone -b st/2023.02.10 https://github.com/bootlin/buildroot.git
 ```
 
-Starting a Buildroot configuration is then typically done by running `make menuconfig`, and then selecting all the relevant options for your system. Here, we are instead going to use a pre-defined configuration that we created for the STM32MP157-DK2 platform. There is a `BR2_EXTERNAL` repository for Buildroot, with a number of defconfigs that allow to quickly build embedded Linux systems for the STM32MP1 Discovery Kit platforms.
+Starting a Buildroot configuration is then typically done by running `make menuconfig`, and then selecting all the relevant options for your system. Here, we are instead going to use a pre-defined configuration that offered for the STM32MP157-DK2 platform. There is a `BR2_EXTERNAL` repository for Buildroot, with a number of defconfigs that allow to quickly build embedded Linux systems for the STM32MP1 Discovery Kit platforms.
 
 ```
 git clone -b st/2023.02.10 https://github.com/bootlin/buildroot-external-st.git
