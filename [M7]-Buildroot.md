@@ -1,9 +1,3 @@
-# Building a Linux system for the STM32MP1: basic system - Bootlin's blog
-
-
----
-As we announced [recently](https://bootlin.com/blog/stm32mp1-system-on-chip-bootlin-member-of-st-partners-program/), we are going to publish a series of blost post that describes how to build an embedded Linux device based on the STM32MP1 platform, using the [Buildroot](http://www.buildroot.org/) build system. In this first article, we are going to see how to create a basic Linux system, with minimal functionality. The hardware platform used in these articles is the [STM32MP157-DK2](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html).
-
 ## What is Buildroot?
 
 A Linux system is composed of a potentially large number of software components coming from different sources:
