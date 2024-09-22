@@ -39,19 +39,21 @@ make BR2_EXTERNAL=../buildroot-external-st
 st_stm32mp157f_dk2_demo_defconfig
 ```
 
-then run the build by
-
-```
-make
-```
-
-We could start the build right away, as this configuration works fine, but to illustrate how to modify the configuration (and speed up the build!) we will adjust one aspect of the system configuration. To do so, let’s run Buildroot’s menuconfig. People who have already configured the Linux kernel should be familiar with the tool, as it is the exact same configuration utility.
+We could start the build right away, as this configuration works fine, but to illustrate how to modify the configuration (and speed up the build!) we will adjust one aspect of the system configuration. To do so, let’s run Buildroot’s menuconfig.
 
 ```
 make menuconfig
 ```
 
-At this point, if the command fails due to the _ncurses_ library being missing, make sure to install the _libcnurses-dev_ or _ncurses-devel_ package on your Linux distribution (the exact package name depends on the distribution you’re using).
+Once in _menuconfig_, go to the `Toolchain` sub-menu. By default the `Toolchain type` is `Buildroot toolchain`. Change it to `External toolchain` by pressing the _Enter_ key. When _Buildroot toolchain_ is selected, Buildroot builds its own cross-compiler, which takes quite some time. Selecting _External toolchain_ tells Buildroot to use a pre-existing cross-compiler, which in our case is the one provided by ARM for the ARMv7 architecture.
+
+![](Building%20a%20Linux%20system%20for%20the%20STM32MP1%20basic%20system%20-%20Bootlin's%20blog/buildroot-toolchain-config-1024x157.png)
+
+Exit _menuconfig_ and save the configuration. It is now time to start the build by running `make`
+
+```
+make
+```
 
 The build process took some time. All the build output is conveniently grouped in the sub-directory named `output/`, in which the most important results are in `output/images/`:
 
