@@ -1,5 +1,7 @@
 _Build crosstool-NG cross-compiling toolchain_
 
+The **cross-compiling toolchain** runs on our ${\color{blue}host \space machine}$ but generates code for our ${\color{green}target}$ (the STM32MP157C-DK2).
+
 
 ## Set up
 
@@ -8,18 +10,20 @@ Go to `$HOME/STM32MPU_workspace/manual` directory.
 cd $HOME/STM32MPU_workspace/manual
 ```
 
-Create directory `toolchain`.
+Create directory `toolchain`, we will build our toolchain in here.
 ```
 mkdir toolchain
 ```
 
-Go to...
+Locate to directory `toolchain`.
 ```
 cd toolchain
 ```
 
+
 ## Install necessary packages to build crosstool-NG tool
 
+Type in this command to install necessary packages for our ${\color{blue}host \space machine}$.
 ```
 sudo apt install build-essential git autoconf bison flex texinfo help2man gawk libtool-bin libncurses5-dev unzip
 ```
@@ -27,26 +31,27 @@ sudo apt install build-essential git autoconf bison flex texinfo help2man gawk l
 
 ## Get crosstool-NG from its source repository
 
+We will use release `1.26.0`, which at the time is the latest release.
 ```
 git clone https://github.com/crosstool-ng/crosstool-ng
 cd crosstool-ng/
-git checkout c5a17024
+git checkout crosstool-ng-1.26.0
 ```
 
 
 ## Install crosstool-NG
 
-https://crosstool-ng.github.io/docs/install/
+[crosstool-NG installation guide](https://crosstool-ng.github.io/docs/install/) suggests 2 ways to obtain the crosstool-NG sources: download a released tarball, and cloning a repository. We will do the 2nd method, cloning the repository.
 
-Run this to generate configure script
+According to [crosstool-NG installation guide](https://crosstool-ng.github.io/docs/install/), run this command to generate configure script:
 ```
 ./bootstrap
 ```
 
-Install crosstool-NG locally in the current directory
+Install crosstool-NG locally in the current directory.
 ```
 ./configure --enable-local
-make -j8
+make
 ```
 
 Test by running
@@ -57,7 +62,7 @@ Test by running
 
 ## Configure crosstool-NG
 
-https://crosstool-ng.github.io/docs/configuration/
+According to [crosstool-NG configuring guide]( https://crosstool-ng.github.io/docs/configuration/), crosstool-NG ships with several sample configurations (pre-configured toolchains that are known to build and work).
 
 Run this command to list available configuration files for multiple setups. crosstool-NG calls them _samples_.
 ```
