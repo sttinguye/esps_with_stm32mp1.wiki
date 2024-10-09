@@ -23,10 +23,7 @@ This project uses the **STM32MP157C-DK2 Discovery kit** in our project. The foll
 
 The **STM32MP157C-DK2 Discovery kit** is part of ST's [STM32MP157x-DKx Discovery kits series](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits), which include STM32MP157A-DK1, STM32MP157D-DK1, **STM32MP157C-DK2**, and STM32MP157F-DK2.
 
-**STM32MP157C-DK2 Discovery kit** key features:
-* Cortex A7 dual-core @650MHz
-* Vivante GPU
-* Cortex M4 coprocessor @209 MHz
+Key feature of the **STM32MP157C-DK2 Discovery kit** is the **STM32MPU**, which includes an Cortex A7 dual-core (@650MHz), an Cortex M4 coprocessor (@209 MHz), and a Vivante GPU on the same chip.
 
 To learn more about the **STM32MP157C-DK2 Discovery kits** and find documents about it, please refer to [STM32MP15 Discovery kits wiki](https://wiki.st.com/stm32mpu/wiki/Category:STM32MP15_Discovery_kits).
 
@@ -44,7 +41,7 @@ To learn more about the **STM32MP157 microprocessor** and find documents about i
 
 ### 1.2.1. Hardware execution contexts
 
-ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds (Normal World and Secure World) for their ARMv7 and ARMv8 processors.
+ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds (Normal World and Secure World) for their _ARMv7_ and _ARMv8_ processors.
 
 Hence, we have the concept of **Hardware execution context**, which is composed of a **core** and a **security mode (World)**.
 
