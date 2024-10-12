@@ -219,26 +219,28 @@ Confim it has correctly been compiled for the ARM architecture:
 file hello
 ```
 
-If this is your first time running the above command, the terminal will likely display error `hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped`. Basically, it means our binary `arm-linux-gcc` depends on the shared library loader `ld-musl-armhf.so.1` but the library loader is missing. Type the following command to find the missing library.
-```
-find $HOME/x-tools -name ld-musl-armhf.so.1
-```
+The result should be `hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped`.
 
-Install the QEMU user emulator, which just emulates target instruction sets, not an entire system with devices:
+We can use the QEMU User Emulator to emulate our ${\color{green}target}$ instruction sets and test our executable on it. Type the following command to install QEMU User Emulator.
 ```
 sudo apt install qemu-user
 ```
 
-Now, try to run QEMU ARM user emulator:
+Now, try to run QEMU ARM User Emulator:
 ```
 qemu-arm hello
 ```
 
-Terminal will the PATH to it: `/home/tin/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
-
-We can now use the `-L` option of `qemu-arm` to let it know where shared libraries are:
+If this is your first time running the above command, the terminal will likely display error `qemu-arm: Could not open '/lib/ld-musl-armhf.so.1': No such file or directory`. Basically, it means our binary `arm-linux-gcc` depends on the shared library loader `ld-musl-armhf.so.1` but the library loader is missing. Type the following command to find the missing library.
 ```
-qemu-arm -L /home/tin/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot hello
+find $HOME/x-tools -name ld-musl-armhf.so.1
 ```
 
-The result will be `Hello world!`.
+The terminal will display the location of our shared library loader `ld-musl-armhf.so.1`, which is `/home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
+
+Type the following command to use qemu-arm properly:
+```
+qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ hello
+```
+
+The result should be `hello world!` on our Terminal.
