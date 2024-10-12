@@ -1,6 +1,8 @@
-_Build crosstool-NG cross-compiling toolchain_
-
 The **cross-compiling toolchain** runs on our ${\color{blue}host \space machine}$ but generates code for our ${\color{green}target}$ (the STM32MP157C-DK2).
+
+There are 2 ways to build a cross-compiling toolchain: build toolchain manually, and use toolchain building utilities to build toolchain.
+
+This page shows how to use _crosstool-NG_ toolchain generator to build cross-compiling toolchain.
 
 
 ## Set up
@@ -51,6 +53,10 @@ According to [crosstool-NG installation guide](https://crosstool-ng.github.io/do
 Install crosstool-NG locally in the current directory.
 ```
 ./configure --enable-local
+```
+
+Type the `make` command to build the `ct-ng` executable of the _crosstool-NG_ toolchain generator. Note that this command itself does not build a ny toolchain.
+```
 make
 ```
 
@@ -69,7 +75,7 @@ Run this command to list available configuration files for multiple setups. cros
 ./ct-ng list-samples
 ```
 
-We wish to load a _Cortex A7 sample_ because the STM32MP157C-DK2 has Cortex A7. However, as of April 2024, there is no Cortex A7 sample. So we will use the _Cortex A5 sample_ and configure it further.
+We wish to load a _Cortex A7 sample_ because the STM32MP157C-DK2 has Cortex A7. However, at the time, there is no Cortex A7 sample. So we will use the _Cortex A5 sample_ and configure it further.
 
 One of the samples listed by the command above should display the `arm-cortexa5-linux-uclibcgnueabihf`. We will load this one. 
 ```
