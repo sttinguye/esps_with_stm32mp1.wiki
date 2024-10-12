@@ -92,69 +92,79 @@ The menuconfig will be displayed like the following image
 
 Now we will go to into some submenus to configure our toolchain.
 
-In `Paths and misc options` submenu:
+Enter `Paths and misc options` submenu:
 * ${\color{green}Enable}$ `Try features marked as EXPERIMENTAL`
-* In `Prefix directory` option, modify it to be `${CT_PREFIX:-${HOME}/STM32MPU_workspace/STM32MPU-Tools}/${CT_HOST:+HOST-${CT_HOST}/}${CT_TARGET}`. 
 
-However, for some reasons, on the authors' host machine, when copying `${CT_PREFIX:-${HOME}/STM32MPU_workspace/manual/toolchain}/${CT_HOST:+HOST-${CT_HOST}/}${CT_TARGET}` into the menuconfig, it gets corrupted. So, please check carefully on your case. Manually typing could be necessary.
+The following figure shows a sample.
+![toggle try feature marked as experimental](https://github.com/user-attachments/assets/059560fb-1707-4954-807d-e8964d531d9d)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
-In `Target options` submenu:
+At main menuconfig, enter `Target options` submenu:
 * look for `Emit assembly for CPU` option, press Enter and modify it to be `cortex-a7`.
 * look for `Use specific FPU` option, press Enter and modify it to be `vfpv4`.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/ff37ee58-89e9-49e5-ad9b-7b5e5a21436a)
+The following figure shows a sample.
+![toggle cortexa7 and vfpv4](https://github.com/user-attachments/assets/c2c6b159-b62c-4fae-ab2b-33de66361bd1)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
-In `Toolchain options` submenu:
+At main menuconfig, enter `Toolchain options` submenu:
 * look for `Tuple's vendor string` option, modify it to be `esps`.
 * look for `Tuple's alias` option, modify it to be `arm-linux`.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/d4ce7637-4bf0-4020-95e7-f63ca7c04b40)
+The following figure shows a sample.
+![tuple string](https://github.com/user-attachments/assets/ae270783-e22d-4aed-ae7f-702d30c18e2e)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
-In `Operating System` submenu:
-* look for `Version of linux` option, choose version `6.6.x`
+At main menuconfig, enter `Operating System` submenu:
+* look for `Version of linux` option, choose a version of Linux that is older than `6.6` but as close to it as possible. For example, author's machine shows version `6.4` as the version that is older than `6.6` and closest to `6.6`.
 
-_This image describe the above step_ 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/1d20b637-5d70-4ca2-b0cc-5ceb28efe979)
+The following figure shows a sample.
+![linux version 6.4](https://github.com/user-attachments/assets/16ce40fd-6c91-45ec-b337-258a1e126291)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
-In `C-library`
+At main menuconfig, enter `C-library`.
 * set `C library` to `musl`. Keep the default options.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/0f175ae9-515f-4eae-bc26-234c73196b96)
+The following figure shows a sample.
+![musl](https://github.com/user-attachments/assets/fa5ea231-d4ab-4e5e-a4e9-4416b451e9be)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
-In `C compiler` submenu:
-* look for `Version of gcc`, modify it to be `13.2.0`.
+At main menuconfig, enter `C compiler` submenu:
+* look for `Version of gcc`, make sure it is version `13.2.0`.
 * look for `C++`, make sure it is ${\color{green}enabled}$.
+
+The following figure shows a sample.
+![image](https://github.com/user-attachments/assets/9091c473-2727-4ada-bc4a-689bb85a9e3d)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
 In `Debug facilities`
-* ${\color{red}Disable}$ all
+* ${\color{red}Disable}$ all by pressing the `[N]` key for each option.
 
 Exit to the main menu.
 
 Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
+![saving menuconfig](https://github.com/user-attachments/assets/7df69fda-a2da-4686-b33f-cbf76248805f)
+
+The terminal should display the following
+![terminal display](https://github.com/user-attachments/assets/46723574-dcb3-4f8f-b13d-600c3a796b77)
 
 
 ## Build crosstool-NG
 
-https://crosstool-ng.github.io/docs/build/
-
-Run this command to build
+Run this command to build our toolchain based on our configuration.
 ```
 ./ct-ng build
 ```
 
-crosstool-NG toolchain will be installed into `$HOME/STM32MPU_workspace/STM32MPU-Tools`. You can change this in the menuconfig too. However, this document will refer to this path only.
+If tis is your first time building, it will take some time to build. In the author's case, it took 20 minutes.
+
+crosstool-NG toolchain will be installed by default in `$HOME/x-tools/`. You can change this in the menuconfig too. However, this document will refer to this path only.
 
 
 ## Test crosstool-NG
