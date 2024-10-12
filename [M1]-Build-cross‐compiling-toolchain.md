@@ -202,7 +202,14 @@ int main (void)
 }
 ```
 
-Compile our simple `hello.c` file with `arm-linux-gcc`:
+Press the keyboard combination`[Ctrl]+[x]`. Terminal will ask yer or no, type "y" and press enter.
+
+Check our file by printing it out
+```
+cat hello.c
+```
+
+Compile our simple `hello.c` file with our toolchain binary `arm-linux-gcc`:
 ```
 arm-linux-gcc -o hello hello.c
 ```
@@ -210,6 +217,11 @@ arm-linux-gcc -o hello hello.c
 Confim it has correctly been compiled for the ARM architecture:
 ```
 file hello
+```
+
+If this is your first time running the above command, the terminal will likely display error `hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped`. Basically, it means our binary `arm-linux-gcc` depends on the shared library loader `ld-musl-armhf.so.1` but the library loader is missing. Type the following command to find the missing library.
+```
+find $HOME/x-tools -name ld-musl-armhf.so.1
 ```
 
 Install the QEMU user emulator, which just emulates target instruction sets, not an entire system with devices:
@@ -220,13 +232,6 @@ sudo apt install qemu-user
 Now, try to run QEMU ARM user emulator:
 ```
 qemu-arm hello
-```
-
-The terminal will display `qemu-arm: Could not open '/lib/ld-musl-armhf.so.1': No such file or directory`.
-
-What’s happening is that `qemu-arm` is missing the shared library loader (compiled for ARM) that this binary relies on. Let’s find it in our newly compiled toolchain:
-```
-find $HOME/STM32MPU_workspace/STM32MPU-Tools/ -name ld-musl-armhf.so.1
 ```
 
 Terminal will the PATH to it: `/home/tin/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
