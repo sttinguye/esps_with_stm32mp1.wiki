@@ -162,39 +162,47 @@ Run this command to build our toolchain based on our configuration.
 ./ct-ng build
 ```
 
-If tis is your first time building, it will take some time to build. In the author's case, it took 20 minutes.
+If this is your first time building, it will take some time to build. In the author's case, it took 25 minutes.
 
-crosstool-NG toolchain will be installed by default in `$HOME/x-tools/`. You can change this in the menuconfig too. However, this document will refer to this path only.
+Alternatively, if you have a Quad-core ${\color{blue}host \space machine}$, you can try `make -j8` to build faster.
+
+Our toolchain will be installed by default in `$HOME/x-tools/`. You can change this in the menuconfig too. However, this document will refer to this path only.
+
+As a result,
+* `$HOME/x-tools/arm-esps-linux-musleabihf/bin` directory contains our cross-compiling toolchain binaries.
+* `$HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/` directory contains compiled library.
 
 
 ## Test crosstool-NG
 
-Add `$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin` to your PATH environment variable.
+Add `$HOME/x-tools/arm-esps-linux-musleabihf/bin` to your PATH environment variable.
 ```
-export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin:$PATH
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-Go to directory `$HOME/embedded-linux-labs/toolchain` where there is a `hello.c` program.
+Locate to directory `$HOME/STM32MPU_workspace/tmp`.
 ```
 cd $HOME/STM32MPU_workspace/tmp
 ```
 
+We create a simple C file here to test.
 ```
 sudo nano hello.c
 ```
 
+Copy the following code snippet to your `hello.c` file.
 ```
 #include <stdlib.h>
 #include <stdio.h>
 
 int main (void)
 {
-   printf( "Hello world!\n" );
-   return EXIT_SUCCESS;
+   printf("hello world!\n");
+   return 0;
 }
 ```
 
-Compile the simple `hello.c` program with `arm-linux-gcc`:
+Compile our simple `hello.c` file with `arm-linux-gcc`:
 ```
 arm-linux-gcc -o hello hello.c
 ```
