@@ -240,7 +240,7 @@ The terminal will display the location of our shared library loader `ld-musl-arm
 
 Type the following command to use qemu-arm properly:
 ```
-qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ hello
+qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello
 ```
 
 The result should be `hello world!` on our Terminal.
