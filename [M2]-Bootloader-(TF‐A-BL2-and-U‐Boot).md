@@ -1,8 +1,11 @@
-_add something here_
+Recall from [earlier section about STM32MPU bootchain overview](https://github.com/sttinguye/esps_with_stm32mp1/wiki#123-modern-bootchain-and-trusted-firware-a), we know the trusted bootchain where FSBL is **TF-A BL2** and SSBL is **U-Boot**.
+
+This page shows how to compile and install TF-A BL2 and U-Boot.
+
 
 ## Set up
 
-Go to `$HOME/STM32MPU_workspace/manual` directory
+On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory
 ```
 cd $HOME/STM32MPU_workspace/manual
 ```
@@ -12,13 +15,19 @@ Create directory `bootloader`.
 mkdir bootloader
 ```
 
-
-## Set up serial communication with the board
-
-Plug the micro USB Type-B to USB Type-A cable to the board's USB port, named CN11 or ST-LINK.
-Run this command. You should see `/dev/ttyACM0` appears
+Locate to directory `bootloader`.
+```
+cd bootloader
 ```
 
+
+## Set up communication through serial port
+
+Plug the **micro USB Type-B to USB Type-A** cable from the ${\color{blue}host \space machine}$ to the the ${\color{green}target}$'s port named `CN11`/`ST-LINK`.
+
+Run this command. You should see `[ 1301.854501] cdc_acm 3-1:1.1: ttyACM0: USB ACM device` message appear. Our port is `/dev/ttyACM0`.
+```
+sudo dmesg | grep tty
 ```
 
 Run this command to install picocom, a program that communicates with the board through serial port.
@@ -46,12 +55,7 @@ picocom -b 115200 /dev/ttyACM0
 You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 
-## TF-A and U-Boot relationship
-
-... to be continued ...
-
-
-## U-Boot Setup
+## Get U-Boot from its source repository
 
 Download U-Boot. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
 ```
@@ -61,43 +65,55 @@ cd u-boot
 git checkout v2024.04
 ```
 
-Remember that we built our cross-compiling toolchain, the crosstool-NG, in directory `$HOME/STM32MPU_workspace/STM32MPU-Tools`.
 
-So in our case, the cross compilation tool binaries is in directory `$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin`.
+## Install necessary packages to build U-Boot
 
-Therefore, before doing anything, we need to add the binaries to our $PATH to use the toolchain easily.
+Run this command to install necessary packages to build U-Boot.
 ```
-export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin:$PATH
+sudo apt install libssl-dev device-tree-compiler swig python3-distutils python3-dev python3-setuptools
 ```
 
-Specify the cross-compiler prefix of the toolchain we built earlier.
+
+## U-Boot configuration
+
+Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+
+Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+```
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
+```
+
+Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
 
-Run this command to show the available configurations for the STM32MP15.
+Run this command to show the pre-defined configurations for the STM32MP15.
 ```
 ls -l configs | grep stm32mp15
 ```
 
-We will use the standard one: `stm32mp15_defconfig`. A `.config` file will be generated.
+We will load the pre-defined configuration `stm32mp15_defconfig`. 
 ```
 make stm32mp15_defconfig
 ```
 
-Run this command to further configure our configuration file.
+An `.config` configuration file based on this pre-defined configuration will be generated.
+
+Run this command to further configure our `.config` configuration file.
 ```
 make menuconfig
 ```
 
-The menuconfig will be displayed like the following image.
+The _menuconfig_ will be displayed like the following image.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/62f16cc6-03b9-48b8-ba4f-9714d0d91bdd)
+XXXXXXXXXXXX
 
 Now we will go to into some submenus to configure our toolchain.
 
 In `Environment` submenu, we will configure U-Boot so that it stores its environment inside a file called `uboot.env` in an ext4 filesystem:
-* ${\color{red}disable}$ `Environment is not stored`. We want changes to variables to be persistent across reboots.
+
+* ${\color{red}disable}$ `Environment is not stored`. We want changes to variables to be saved.
   
 * ${\color{green}enable}$ `Environment is in a EXT4 filesystem`.
   
@@ -115,36 +131,40 @@ In `Environment` submenu, we will configure U-Boot so that it stores its environ
 Exit to the main menu.
 
 In `Device Drivers` submenu:
-* In `Watchdog Timer Support` submenu, ${\color{red}disable}$ `IWDG watchdog driver for STM32 MP's family`, so that U-Boot doesn’t start the watchdog.
+* In `Watchdog Timer Support` submenu, ${\color{red}disable}$ `IWDG watchdog driver for STM32 MP's family`.
 
 Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
 
-Run this command to install necessary packages to build U-Boot.
-```
-sudo apt install libssl-dev device-tree-compiler swig python3-distutils python3-dev python3-setuptools
-```
+
+## U-Boot compilation
 
 Run this command to build U-Boot.
 ```
 make DEVICE_TREE=stm32mp157c-dk2 -j8
 ```
 
+The important result is an `u-boot.bin` file, which is the U-Boot image.
 
-## TF-A setup
 
+## Get TF-A BL2 from its source repository
+
+Download TF-A BL2. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
 ```
-cd ..
+cd $HOME/STM32MPU_workspace/manual/bootloader
 git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git
 cd trusted-firmware-a/
 git checkout v2.9.0
 ```
 
+
+## 
+
 Add the cross-compilation binaries to our $PATH to use the cross-compiling toolchain easily.
 ```
-export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/arm-esps-linux-musleabihf/bin:$PATH
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-Build TF-A with these parameters.
+Build TF-A BL2 with these parameters.
 ```
 make CROSS_COMPILE=arm-linux- ARM_ARCH_MAJOR=7 ARCH=aarch32 PLAT=stm32mp1 \
 AARCH32_SP=sp_min DTB_FILE_NAME=stm32mp157c-dk2.dtb BL33=../u-boot/u-boot-nodtb.bin \
@@ -152,8 +172,8 @@ BL33_CFG=../u-boot/u-boot.dtb STM32MP_SDMMC=1 fip all -j8
 ```
 
 Build results in `build/stm32mp1/release`. The important files are:
-* The first stage bootloader, which is TF-A (TF-A BL2): `tf-a-stm32mp157c-dk2.stm32`
-* The second stage bootloader, which is the FIP image, which includes U-Boot: `fip.bin`
+* The first stage bootloader, which is TF-A BL2: `tf-a-stm32mp157c-dk2.stm32`
+* The second stage bootloader, which is U-Boot, is the FIP image: `fip.bin`
 
 Run this command to see the FIP image contents
 ```
