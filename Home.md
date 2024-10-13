@@ -131,16 +131,24 @@ There are 3 ways to build embedded Linux system on STM32MP157C-DK2 Discovery kit
 3. Cross-compile manually from cross-compiling toolchain.
 
 In our project we will go through all 3 methods:
-1. For ST's solution: we use the **Starter Package**, and **Developer Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+1. _Cross-compile manually_: build crosstool-NG cross-compiling toolchain, cross-compile TF-A BL2 and U-Boot bootloader, cross-compile Linux kernel, setup BusyBox, etc.
 2. For _embedded Linux build system_: we use **Buildroot**.
-3. Cross-compile manually: build crosstool-NG cross-compiling toolchain, compile U-Boot bootloader, cross-compile Linux kernel, setup BusyBox, etc..
+3. For ST's solution: we use the **Starter Package**, and **Developer Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
 We have Wiki pages on how to setup for all 3 methods.
 
-We assume the readers are already familiar with _embedded Linux build system_ and Cross-compiling everything manually. The interesting thing is ST's solution. So in the following sub-sections, we give an introduction to the **STM32MPU Embedded Software distribution**.
+
+## 2.1. Cross-compile manually
+
+We used the crosstool-NG cross-compiling toolchain generator to build our cross-compiling toolchain. Then we used it to cross-compile U-Boot, TF-A BL2, Linux kernel. We also setup BusyBox. Please refer to section 3 of this page where we will guide you on how to read this Wiki to replicate our work.
 
 
-## 2.1. What is ST's solution: STM32MPU Embedded Software distribution?
+## 2.2. Buildroot
+
+We used Buildroot to build everything.
+
+
+## 2.3. STM32MPU Embedded Software distribution
 
 The firmwares that are executed at **boot time** and **run time** contexts are mentioned in section 1.2.2 and 1.2.3 above.
 
@@ -158,8 +166,7 @@ STM32MPU Embedded Software comes with 3 Packages: Starter Package, Developer Pac
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/d08a1459-3ad3-4bcb-9d69-538b91c5b91b)
 
-
-## 2.2. Starter Package
+### 2.3.1. Starter Package
 
 * To quickly and easily start with any STM32MP microprocessor device.
 * This Package is generated from the Distribution Package.
@@ -169,8 +176,7 @@ STM32MPU Embedded Software comes with 3 Packages: Starter Package, Developer Pac
 Starter Package contains:
 * ST flashable images (Yocto based images).
 
-
-## 2.3. Developer Package
+### 2.3.2. Developer Package
 
 * To add your own developments on top of the STM32MPU Embedded Software distribution, or to replace the Starter Package pre-built binaries.
 * This Package is generated from the Distribution Package.
@@ -182,8 +188,7 @@ Developer Package contains:
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6bf5c10a-c785-49e8-8a68-526bf58a794d)
 
-
-## 2.4. Distribution Package
+### 2.3.3. Distribution Package
 
 To create your own Linux® distribution, your own Starter Package and your own Developer Package.
 
@@ -193,8 +198,8 @@ To create your own Linux® distribution, your own Starter Package and your own D
 
 # 3. How to read this Wiki
 
-You start from the Page with in the number index (e.g., "1. Setup Workspace and Install Tools"), then if there is a page with number index "2.", read that one and so on. After that, you can choose your path:
+You start from the Page with in the number index (e.g., "1. Setup Workspace"), then if there is a page with number index "2.", read that one and so on. After that, you can choose your path:
+
+* If you want to cross-compile manually from cross-compiling toolchain, then start from the page with "[M1]" index (e.g., "[M1] Build cross‐compiling toolchain"), and follow up numbering order (e.g., after page [M1] is page [M2]).
 
 * If you want to use **STM32MPU Embedded Software distribution**, then start from the page with "ST1" index (e.g., "[ST1] Setup Starter Package for the STM32MP157C‐DK2"), and follow the numbering order (e.g., after page [ST1] is page [ST2]).
-
-* If you prefer to cross-compile everything manually from cross-compiling toolchain, then start from the page with "[M1]" index (e.g., "[M1] Build cross‐compiling toolchain"), and follow up numbering order (e.g., after page [M1] is page [M2]).
