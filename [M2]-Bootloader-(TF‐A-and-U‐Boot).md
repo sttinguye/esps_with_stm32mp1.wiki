@@ -204,8 +204,8 @@ Explanation of the parameters:
 * `fip` means Firmware Image Package (FIP), a concept specific to TF-A. Read more about it [here](https://wiki.st.com/stm32mpu/wiki/How_to_configure_TF-A_FIP).
 
 Build files are in `build/stm32mp1/release` directory. The important files are:
-* The first stage bootloader (FSBL), which is TF-A BL2: `tf-a-stm32mp157c-dk2.stm32`.
-* The second stage bootloader (SSBL), which is U-Boot, is the FIP image: `fip.bin`.
+* `tf-a-stm32mp157c-dk2.stm32` file contains TF-A BL2 code.
+* The FIP image `fip.bin` contains U-Boot and SP_MIN (BL32).
 
 Run this command to see the FIP image contents.
 ```
@@ -351,7 +351,7 @@ The `-O ^metadata_csum` option creates the filesystem but without enabling metad
 > [!NOTE]
 > If your device is `/dev/mmcblk0`, you can run `sudo mkfs.ext4 -L boot -O ^metadata_csum /dev/mmcblk0p4`
 
-Write the TF-A binary in the two newly created _fsbl1_ and _fsbl2_ partitions
+Write the TF-A BL2 binaries into the two newly created _fsbl1_ and _fsbl2_ partitions
 ```
 sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb1 bs=1M conv=fdatasync
 sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb2 bs=1M conv=fdatasync
@@ -360,7 +360,7 @@ sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb2 bs=1M 
 > [!NOTE]
 > If your device is `/dev/mmcblk0`, you can run `sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/mmcblk0p1 bs=1M conv=fdatasync` and `sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/mmcblk0p2 bs=1M conv=fdatasync`.
 
-Then write the FIP image into the `fip` partition
+Then write the FIP image `fip.bin` containing U-Boot and SP_MIN (BL32) into the `fip` partition.
 ```
 sudo dd if=build/stm32mp1/release/fip.bin of=/dev/sdb3 bs=1M conv=fdatasync
 ```
@@ -456,10 +456,21 @@ On ${\color{green}target's \space terminal}$, run this command to display U-Boot
 STM32MP> printenv
 ```
 
+On ${\color{green}target's \space terminal}$, turn off the ${\color{green}target}$ by running this command.
+```
+STM32MP> poweroff
+```
+
+Plug out the power cable of the ${\color{green}target}$ to shut it down completely.
+
 
 ## Add commands to the U-Boot Shell
 
-As mentioned above when we enter command `config` into the ${\color{green}target's \space terminal}$, an error message saying `Unknown command 'config' - try 'help'` appears. So we will add that command to our U-Boot Shell.
+As mentioned above when we enter command `config` into the ${\color{green}target's \space terminal}$, an error message saying `Unknown command 'config' - try 'help'` appears. So we will add that command to our U-Boot Shell by configuring and compiling U-Boot again.
+
+Furthermore, recall that the image file `fip.bin` containing U-Boot is generated from the compilation of TF-A. So we have to also compile TF-A again.
+
+Lastly, we have to update the _fip_ partition on the SD card again with the new `fip.bin` image.
 
 ### Configure and compile U-Boot again
 
@@ -490,6 +501,95 @@ Enter `Command line interface` submenu:
   * ${\color{green}enable}$ `config` command.
 
 The following image shows an example.
+
+![enable info command](https://github.com/user-attachments/assets/b9e72662-a0dd-42fa-8922-28a04fe80622)
+
+Save and Exit menuconfig.
+
+On ${\color{blue}host \space machine's \space terminal}$, run this command to compile U-Boot again.
+```
+make DEVICE_TREE=stm32mp157c-dk2 -j8
+```
+
+### Compile TF-A again
+
+On ${\color{blue}host \space machine's \space terminal}$, type this command to locate to `$HOME/STM32MPU_workspace/manual/bootloader/trusted-firmware-a/` directory.
+```
+cd $HOME/STM32MPU_workspace/manual/bootloader/trusted-firmware-a/
+```
+
+Recall that TF-A does not use `kconfig` for configuration like U-Boot and Linux kernel. Hence, there is no `make menuconfig` command.
+
+A re-compilation of TF-A means that we must also configure TF-A by passing the variables to the `make` command.
+```
+make CROSS_COMPILE=arm-linux- \
+     ARCH=aarch32 \
+     ARM_ARCH_MAJOR=7 \
+     PLAT=stm32mp1 \
+     AARCH32_SP=sp_min \
+     DTB_FILE_NAME=stm32mp157c-dk2.dtb \
+     BL33=$HOME/STM32MPU_workspace/manual/bootloader/u-boot/u-boot-nodtb.bin \
+     BL33_CFG=$HOME/STM32MPU_workspace/manual/bootloader/u-boot/u-boot.dtb \
+     STM32MP_SDMMC=1 \
+     fip all \
+     -j8
+```
+
+### Update the _fip_ partition on the SD card again with the new `fip.bin` image
+
+Plug in the microSD card into your ${\color{blue}host \space machine}$.
+
+On your ${\color{blue}host \space machine's \space terminal}$, run this command to show the connected drives to your computer
+```
+lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL 
+```
+
+The authors' ${\color{blue}host \space machine's \space terminal}$ displays ``.
+
+Before doing anything, we need to check if there is any partition of the microSD card is mounted on the machine.
+```
+mount
+```
+
+If the result of the command above display any partitions from the microSD card. For example `/dev/sdb6`. We run this command to un-mount all partitions.
+```
+sudo umount /dev/sdb*
+```
+
+We only need to update the _fip_ partition on the SD card again with the new `fip.bin` image.
+```
+sudo dd if=build/stm32mp1/release/fip.bin of=/dev/sdb3 bs=1M conv=fdatasync
+```
+
+Run these commands before plugging the USB card reader out
+```
+sudo sync
+sudo umount /dev/sdb*
+sudo eject /dev/sdb
+```
+
+Finally, plug out the SD card.
+
+### Test the SD card with the new command
+
+Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$.
+
+Connect a 5V-3A power supply into the `PWR_IN` port of the ${\color{green}target}$.
+
+On our ${\color{blue}host \space machine}$, run the following command again to activate ${\color{green}target's \space terminal}$.
+```
+picocom -b 115200 /dev/ttyACM0
+```
+
+On ${\color{green}target's \space terminal}$, type command `config` again to test if we successfully add it to the U-Boot shell.
+```
+STM32MP> config
+```
+
+The ${\color{green}target's \space terminal}$ should print ``.
+
+
+## Explore the U-Boot environment
 
 
 
