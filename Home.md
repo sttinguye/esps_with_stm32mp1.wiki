@@ -5,10 +5,9 @@
      1.2. STM32MPU Bootchain Overview
 
 2. **Our approach to build embedded Linux system on STM32MP157C-DK2** \
-     2.1. What is ST's solution: STM32MPU Embedded Software distribution? \
-     2.2. Starter Package \
-     2.3. Developer Package \
-     2.4. Distribution Package
+     2.1. Cross-compile from cross-compiling toolchain \
+     2.2. Buildroot \
+     2.3. STM32MPU Embedded Software distribution
 
 3. **How to read this Wiki**
 
