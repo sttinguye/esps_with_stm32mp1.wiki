@@ -180,8 +180,8 @@ make CROSS_COMPILE=arm-linux- \
      PLAT=stm32mp1 \
      AARCH32_SP=sp_min \
      DTB_FILE_NAME=stm32mp157c-dk2.dtb \
-     BL33=../u-boot/u-boot-nodtb.bin \
-     BL33_CFG=../u-boot/u-boot.dtb \
+     BL33=$HOME/STM32MPU_workspace/manual/bootloader/u-boot/u-boot-nodtb.bin \
+     BL33_CFG=$HOME/STM32MPU_workspace/manual/bootloader/u-boot/u-boot.dtb \
      STM32MP_SDMMC=1 \
      fip all \
      -j8
