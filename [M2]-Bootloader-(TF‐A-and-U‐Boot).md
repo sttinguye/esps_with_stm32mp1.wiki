@@ -248,7 +248,7 @@ Before doing anything, we need to check if there is any partition of the microSD
 mount
 ```
 
-If the result of the command above display any partitions from the microSD card. For example `/dev/sdb6`.
+If the result of the command above display any partitions from the microSD card. For example `/dev/sdb4`.
 
 We run this command to un-mount all partitions.
 ```
@@ -463,6 +463,8 @@ STM32MP> poweroff
 
 Plug out the power cable of the ${\color{green}target}$ to shut it down completely.
 
+Finally, plug out the SD card.
+
 
 ## Add commands to the U-Boot Shell
 
@@ -544,14 +546,16 @@ On your ${\color{blue}host \space machine's \space terminal}$, run this command 
 lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL 
 ```
 
-The authors' ${\color{blue}host \space machine's \space terminal}$ displays ``.
+The authors' ${\color{blue}host \space machine's \space terminal}$ displays like the following image.
+
+![example boot partition image](https://github.com/user-attachments/assets/ad5fd456-e6ec-4f2a-bd82-8947976d286b)
 
 Before doing anything, we need to check if there is any partition of the microSD card is mounted on the machine.
 ```
 mount
 ```
 
-If the result of the command above display any partitions from the microSD card. For example `/dev/sdb6`. We run this command to un-mount all partitions.
+If the result of the command above display any partitions from the microSD card. For example `/dev/sdb4`. We run this command to un-mount all partitions.
 ```
 sudo umount /dev/sdb*
 ```
@@ -586,12 +590,58 @@ On ${\color{green}target's \space terminal}$, type command `config` again to tes
 STM32MP> config
 ```
 
-The ${\color{green}target's \space terminal}$ should print ``.
+The ${\color{green}target's \space terminal}$ should print configuration settings that our U-Boot was compiled from.
+
+![output of config command](https://github.com/user-attachments/assets/61c98ea8-9d9b-4b6d-9633-114d4a2da6d9)
 
 
 ## Explore the U-Boot environment
 
+Now we can explore some commands of the U-Boot Shell.
 
+On ${\color{green}target's \space terminal}$, type:
+```
+STM32MP> setenv foo 0
+```
+
+On ${\color{green}target's \space terminal}$, type:
+```
+printenv foo
+```
+
+The ${\color{green}target's \space terminal}$ should print `foo=0`
+
+**Now, press the RESET button of the ${\color{green}target}$.**
+
+On ${\color{green}target's \space terminal}$, try:
+```
+STM32MP> printenv foo
+```
+
+The ${\color{green}target's \space terminal}$ should print `## Error: "foo" not defined`.
+
+The reason is that we have not saved it. We must save it after setting it.
+
+On ${\color{green}target's \space terminal}$, type:
+```
+STM32MP> setenv foo 0
+STM32MP> saveenv
+```
+
+**Now, press the RESET button of the ${\color{green}target}$.**
+
+On ${\color{green}target's \space terminal}$, try:
+```
+STM32MP> printenv foo
+```
+
+The ${\color{green}target's \space terminal}$ should print `foo=0`
+
+Now, reset everything to default.
+```
+STM32MP> env default -a
+STM32MP> saveenv
+```
 
 
 ## Setting up Network on U-Boot Environment
