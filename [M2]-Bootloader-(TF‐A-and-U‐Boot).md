@@ -1,6 +1,10 @@
-Recall from [earlier section about STM32MPU bootchain overview](https://github.com/sttinguye/esps_with_stm32mp1/wiki#123-modern-bootchain-and-trusted-firware-a), we know the trusted bootchain where FSBL is **TF-A BL2** and SSBL is **U-Boot**.
+Recall from [earlier section about STM32MPU bootchain overview](https://github.com/sttinguye/esps_with_stm32mp1/wiki#123-modern-bootchain-and-trusted-firware-a), we know the 2-stage boot sequence comprising of the **First Stage Boot Loader (FSBL)** and **Second Stage Boot Loader (SSBL)**.
 
-This page shows how to compile and install TF-A BL2 and U-Boot.
+Furthermore, since the birth of TF-A, ARM also have their own terms, the 4 bootloader stages (for `AArch32` processor): **BL1**, **BL2**, **BL32**, and **BL33**.
+
+In this page, we use the term **FSBL** and **TF-A BL2** interchangeably. Also, the term **SSBL**, **U-Boot**, and **BL33** are used interchangeably.
+
+We will configure and install **TF-A**, which includes TF-A BL2 and BL32 (SP_MIN), and **U-Boot** in this page.
 
 
 ## Set up
@@ -209,24 +213,43 @@ Run this command to see the FIP image contents.
 ```
 
 
-### Flash the bootloader
+## Partition the SD card
 
-Plug in the microSD card into your computer.
+Our goal is to partition the SD card into 4 partitions: _fsbl1_, _fsbl2_, _fip_, and _bootfs_.
+
+Our FSBL, which is TF-A BL2, will be stored in partition _fsbl1_. The reason is that the ROM code of STM32MP15 is programmed to find FSBL in partition _fsbl1_ (Source: [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping)).
+
+We will also make a copy of our FSBL and put it into partition _fsbl2_ because the [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping) explains that _fsbl2_ acts as a backup partition for fail safe support.
+
+Partition _fip_ stores our SSBL, which is U-Boot, and SP_MIN (BL32).
+
+Finally, we will **temporarily** use partition _bootfs_ to store our U-Boot Environment Variables. We will change this in the following pages.
+
+Plug in the microSD card into your ${\color{blue}host \space machine}$.
+
 Run this command to show the connected drives to your computer
 ```
 lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL 
 ```
-If your computer has a microSD card port/slot, it should display something like `mmcblk0`. If you don't have a microSD card port/slot, you can put a microSD card into a USB card reader and plug it into your USB port, it will display `sdb`.
+
+If your computer has a microSD card port/slot, it should display something like `mmcblk0`.
+
+If you don't have a microSD card port/slot, you can put a microSD card into a USB card reader and plug it into your USB port, it will display `sdb`.
 
 In Linux terms, the `sdb` is called device `/dev/sdb` and `mmcblk0` is called device `/dev/mmcblk0`.
+
 The authors used a USB card reader, so the device on the authors' machine is `/dev/sdb`.
-From now, this document will refer to device `/dev/sdb`, if you have `/dev/mmcblk0`, then make the change accordingly.
+
+> [!NOTE]
+> From now, this page will refer to device `/dev/sdb` only. If you have `/dev/mmcblk0`, make the change accordingly.
 
 Before doing anything, we need to check if there is any partition of the microSD card is mounted on the machine
 ```
 mount
 ```
+
 If the result of the command above display any partitions from the microSD card. For example `/dev/sdb6`.
+
 We run this command to un-mount all partitions.
 ```
 sudo umount /dev/sdb*
@@ -258,10 +281,15 @@ Using /dev/sdb
 Welcome to GNU Parted! Type 'help' to view a list of commands.
 (parted) 
 ```
-Next we create a GPT partition table. Please don't copy the "(parted) " string into the terminal, we put it here for readability and demonstrate that we are using the `parted` program, not the terminal.
+
+Next we create a GPT partition table.
+
+> [!IMPORTANT]
+> Please don't copy the "(parted) " string into the terminal, we put it here for readability and demonstrate that we are using the `parted` program, not the terminal.
 ```
 (parted) mklabel gpt
 ```
+
 Create the 4 partitions.
 ```
 (parted) mkpart fsbl1 0% 4095s
@@ -269,11 +297,13 @@ Create the 4 partitions.
 (parted) mkpart fip 6144s 10239s
 (parted) mkpart bootfs 10240s 131071s
 ```
+
 We verify by running
 ```
 (parted) print
 ```
-On the authors's machine, the `parted` program display the following in the terminal
+
+On the authors' machine, the `parted` program display the following on the terminal.
 ```
 Model: Mass Storage Device (scsi)
 Disk /dev/sdb: 31,9GB
@@ -289,28 +319,33 @@ Number  Start   End     Size    File system  Name    Flags
 
 (parted)  
 ```
+
 Run this to quit `parted`
 ```
 (parted) quit
 ```
 
-Next, in the terminal, we format the 4th partition of our microSD card as an ext4 filesystem. This is where U-Boot environment `u-boot.env` is stored.
+Next, in the terminal, we format the 4th partition of our microSD card as an `ext4` filesystem. This is where U-Boot environment `u-boot.env` is stored.
 ```
 sudo mkfs.ext4 -L boot -O ^metadata_csum /dev/sdb4
 ```
 
+The `-O ^metadata_csum` option creates the filesystem but without enabling metadata checksum.
+
 > [!NOTE]
 > If your device is `/dev/mmcblk0`, you can run `sudo mkfs.ext4 -L boot -O ^metadata_csum /dev/mmcblk0p4`
 
-Write the TF-A binary in the two newly created `fsbl` partitions
+Write the TF-A binary in the two newly created _fsbl1_ and _fsbl2_ partitions
 ```
 sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb1 bs=1M conv=fdatasync
 sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb2 bs=1M conv=fdatasync
 ```
+
 Then write the FIP into the `fip` partition
 ```
 sudo dd if=build/stm32mp1/release/fip.bin of=/dev/sdb3 bs=1M conv=fdatasync
 ```
+
 Finally, run these commands before plugging the USB card reader out
 ```
 sudo sync
@@ -318,7 +353,8 @@ sudo umount /dev/sdb*
 sudo eject /dev/sdb
 ```
 
-### Testing the bootloader
+
+## Test the bootloader
 
 Insert our newly flashed microSD card into the microSD card of the board.
 Connect a 5V-3A power supply into the `PWR_IN` of the board.
