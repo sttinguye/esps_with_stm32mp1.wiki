@@ -703,6 +703,10 @@ Install TFTP server on our ${\color{blue}host \space machine}$.
 sudo apt install tftpd-hpa
 ```
 
+TFTP client is already integrated into U-Boot itself so we do not need to set up TFTP client.
+
+### Test TFTP
+
 On our ${\color{blue}host \space machine}$, all files in `/srv/tftp/` directory can be downloaded to the client through TFTP.
 
 On your ${\color{blue}host \space machine's \space terminal}$, create a simple text file `HelloWorld.txt`.
@@ -716,8 +720,6 @@ hello world!
 ```
 
 Press the keyboard combination `[Ctrl] + [x]`. Terminal will ask yer or no, type "y" and press enter.
-
-TFTP client is already integrated into U-Boot itself so we do not need to set up TFTP client.
 
 On your ${\color{green}target's \space terminal}$, type:
 ```
