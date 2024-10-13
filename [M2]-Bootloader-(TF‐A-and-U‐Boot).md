@@ -468,6 +468,29 @@ On ${\color{blue}host \space machine's \space terminal}$, type this command to l
 cd $HOME/STM32MPU_workspace/manual/bootloader/u-boot
 ```
 
+Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+
+Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+```
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
+```
+
+Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+```
+export CROSS_COMPILE=arm-linux-
+```
+
+Run this command to configure our `.config` configuration file again.
+```
+make menuconfig
+```
+
+Enter `Command line interface` submenu:
+* Enter option `Info commands`:
+  * ${\color{green}enable}$ `config` command.
+
+The following image shows an example.
+
 
 
 
