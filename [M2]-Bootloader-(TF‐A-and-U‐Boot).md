@@ -436,20 +436,24 @@ mmc0 is current device
 STM32MP> 
 ```
 
-Type this command to see available commands
+> [!NOTE]
+> From this step, you will see that the commands for ${\color{green}target's \space terminal}$ will have the prompt `STM32MP>`. Please do not copy the prompt "STM32MP> " to the ${\color{green}target's \space terminal}$.
+
+On ${\color{green}target's \space terminal}$, type this command to see available commands
 ```
 STM32MP> help
 ```
 
-Run this command to see the configuration settings that our U-Boot was compiled from
+On ${\color{green}target's \space terminal}$, run this command to see the configuration settings that our U-Boot was compiled from
 ```
 STM32MP> config
 ```
 
-Run this command to display U-Boot Environment 
+On ${\color{green}target's \space terminal}$, run this command to display U-Boot Environment 
 ```
 STM32MP> printenv
 ```
+
 
 ## Setting up Network on U-Boot Environment
 
