@@ -644,40 +644,80 @@ STM32MP> saveenv
 ```
 
 
-## Setting up Network on U-Boot Environment
+## Set up Trivial File Transfer Protocol Protocol (TFTP) to download files from host machine to target
 
-`STM32MP>` is a prompt in Serial Communication to the board via picocom.
+> [!IMPORTANT]
+> This section involves local IP address, which means do not copy the exact local IP address shown here into your command. Please read carefully.
 
+As we can see, plugging out SD card, plugging it into the ${\color{blue}host \space machine}$, flashing it again, and plugging it back to the ${\color{green}target}$ are no fun and very prone to errors.
+
+Hence, we will use TFTP protocols to download files from ${\color{blue}host \space machine}$ to ${\color{green}target}$.
+
+Before we begin, please make sure that your setup is similar to the setup mentioned in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+
+### Obtain local IP addresses
+
+On ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> dhcp
 ```
 
+Next, on ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> printenv ipaddr
 ```
 
+The authors' ${\color{green}target's \space terminal}$ prints `ipaddr=192.168.0.103`.
+
+Your ${\color{green}target's \space terminal}$ will print **differently**.
+
+For the simplicity, we will assume you will also obtain `ipaddr=192.168.0.103` on your ${\color{green}target's \space terminal}$. Please make the change accordingly.
+
+Now, on your ${\color{blue}host \space machine's \space terminal}$, type this command to find your local IP address.
+```
+ip a
+```
+
+The authors' ${\color{blue}host \space machine's \space terminal}$ prints address `192.168.0.102`.
+
+Your ${\color{blue}host \space machine's \space terminal}$ will print **differently**.
+
+For the simplicity, we will assume you will also obtain `192.168.0.102` on your ${\color{blue}host \space machine's \space terminal}$. Please make the change accordingly.
+
+On ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> setenv serverip 192.168.0.102
 ```
 
+This command make our ${\color{blue}host \space machine}$ the TFTP server.
+
+Finally, always remember to save it.
 ```
 STM32MP> saveenv
 ```
 
-### Set up TFTP server
+### Set up TFTP server and TFTP client
 
+Install TFTP server on our ${\color{blue}host \space machine}$.
 ```
 sudo apt install tftpd-hpa
 ```
 
+On our ${\color{blue}host \space machine}$, all files in `/srv/tftp/` directory can be downloaded to the client through TFTP.
+
+On your ${\color{blue}host \space machine's \space terminal}$, create a simple text file `HelloWorld.txt`.
 ```
 sudo nano /srv/tftp/HelloWorld.txt
 ```
 
+On your ${\color{green}target's \space terminal}$, type:
 ```
 STM32MP> tftp 0xc2000000 HelloWorld.txt
 ```
 
+This command download the text file `HelloWorld.txt` from directory `/srv/tftp/` of our ${\color{blue}host \space machine}$ to ${\color{green}target}$'s memory at location `0xc2000000`.
+
+Finally, we can test by printing the values of memory cells from address `0xc2000000` by running this command on ${\color{green}target's \space terminal}$.
 ```
 STM32MP> md 0xc2000000
 ```
