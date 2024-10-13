@@ -227,7 +227,7 @@ Finally, we will **temporarily** use partition _bootfs_ to store our U-Boot Envi
 
 Plug in the microSD card into your ${\color{blue}host \space machine}$.
 
-Run this command to show the connected drives to your computer
+On your ${\color{blue}host \space machine}$, run this command to show the connected drives to your computer
 ```
 lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL 
 ```
@@ -282,13 +282,21 @@ Welcome to GNU Parted! Type 'help' to view a list of commands.
 (parted) 
 ```
 
+The following image shows an example output.
+
+![parted program](https://github.com/user-attachments/assets/20f5e9f9-0d8f-4ade-bffa-ea6016cac8a3)
+
 Next we create a GPT partition table.
 
 > [!IMPORTANT]
-> Please don't copy the "(parted) " string into the terminal, we put it here for readability and demonstrate that we are using the `parted` program, not the terminal.
+> Please don't copy the "(parted) " string into the terminal, we put it here for readability and demonstrate that we are using the `parted` program on the terminal.
 ```
 (parted) mklabel gpt
 ```
+
+The following image shows an example output.
+
+![mklabel gpt](https://github.com/user-attachments/assets/089bdfa5-b24b-4e94-bab6-9d68aea8d81d)
 
 Create the 4 partitions.
 ```
@@ -297,6 +305,10 @@ Create the 4 partitions.
 (parted) mkpart fip 6144s 10239s
 (parted) mkpart bootfs 10240s 131071s
 ```
+
+The following image shows an example output.
+
+![mkpart 4 partitions](https://github.com/user-attachments/assets/56a28799-540a-4fa6-b2db-c42b7bee035d)
 
 We verify by running
 ```
@@ -320,12 +332,16 @@ Number  Start   End     Size    File system  Name    Flags
 (parted)  
 ```
 
-Run this to quit `parted`
+The following image shows an example output.
+
+![print parted](https://github.com/user-attachments/assets/2f6e5823-c0a6-4e22-8221-bacc1a878e1e)
+
+Run this to quit `parted` program.
 ```
 (parted) quit
 ```
 
-Next, in the terminal, we format the 4th partition of our microSD card as an `ext4` filesystem. This is where U-Boot environment `u-boot.env` is stored.
+Next, on the terminal of our ${\color{blue}host \space machine}$, we format the 4th partition of our microSD card as an `ext4` filesystem. This is where we store U-Boot environment variables `u-boot.env`.
 ```
 sudo mkfs.ext4 -L boot -O ^metadata_csum /dev/sdb4
 ```
@@ -341,24 +357,34 @@ sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb1 bs=1M 
 sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/sdb2 bs=1M conv=fdatasync
 ```
 
-Then write the FIP into the `fip` partition
+> [!NOTE]
+> If your device is `/dev/mmcblk0`, you can run `sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/mmcblk0p1 bs=1M conv=fdatasync` and `sudo dd if=build/stm32mp1/release/tf-a-stm32mp157c-dk2.stm32 of=/dev/mmcblk0p2 bs=1M conv=fdatasync`.
+
+Then write the FIP image into the `fip` partition
 ```
 sudo dd if=build/stm32mp1/release/fip.bin of=/dev/sdb3 bs=1M conv=fdatasync
 ```
 
-Finally, run these commands before plugging the USB card reader out
+> [!NOTE]
+> If your device is `/dev/mmcblk0`, you can run `sudo dd if=build/stm32mp1/release/fip.bin of=/dev/mmcblk0p3 bs=1M conv=fdatasync`.
+
+Run these commands before plugging the USB card reader out
 ```
 sudo sync
 sudo umount /dev/sdb*
 sudo eject /dev/sdb
 ```
 
+Finally, plug out the SD card.
 
-## Test the bootloader
 
-Insert our newly flashed microSD card into the microSD card of the board.
-Connect a 5V-3A power supply into the `PWR_IN` of the board.
-Run the following command to see things via serial console.
+## Test the SD card
+
+Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$ (STM32MP157C-DK2 board).
+
+Connect a 5V-3A power supply into the `PWR_IN` port of the ${\color{green}target}$.
+
+On our ${\color{blue}host \space machine}$, run the following command to see things via serial console.
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
@@ -367,7 +393,10 @@ picocom -b 115200 /dev/ttyACM0
 > You can open a new terminal session/window to run the `picocom` command, so that you can develop on your host machine on the first terminal session/window and watch the output on the second terminal/window session. The following image demonstrates the concept.
 ![two terminal sessions](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09c1d44d-a619-41bc-8ca1-636124e551c9)
 
-The output on the terminal should have the following after plugging in the microSD card and power supply
+> [!IMPORTANT]
+> From now, we will type commands on a terminal session for our ${\color{green}target}$. Please watch out, as we will make very clear on which terminal session we will type commands on: the ${\color{blue}host \space machine's \space terminal}$ terminal or ${\color{green}target's \space terminal}$.
+
+The output on ${\color{green}target's \space terminal}$ should have the following printout after plugging in the microSD card and power supply
 ```
 NOTICE:  CPU: STM32MP157CAC Rev.B
 NOTICE:  Model: STMicroelectronics STM32MP157C-DK2 Discovery Board
@@ -411,16 +440,18 @@ Type this command to see available commands
 ```
 STM32MP> help
 ```
+
 Run this command to see the configuration settings that our U-Boot was compiled from
 ```
 STM32MP> config
 ```
+
 Run this command to display U-Boot Environment 
 ```
 STM32MP> printenv
 ```
 
-### Setting up Network on U-Boot Environment
+## Setting up Network on U-Boot Environment
 
 `STM32MP>` is a prompt in Serial Communication to the board via picocom.
 
