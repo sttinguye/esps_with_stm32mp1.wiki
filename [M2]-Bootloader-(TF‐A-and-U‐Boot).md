@@ -710,6 +710,15 @@ On your ${\color{blue}host \space machine's \space terminal}$, create a simple t
 sudo nano /srv/tftp/HelloWorld.txt
 ```
 
+Type in a simple text.
+```
+hello world!
+```
+
+Press the keyboard combination `[Ctrl] + [x]`. Terminal will ask yer or no, type "y" and press enter.
+
+TFTP client is already integrated into U-Boot itself so we do not need to set up TFTP client.
+
 On your ${\color{green}target's \space terminal}$, type:
 ```
 STM32MP> tftp 0xc2000000 HelloWorld.txt
@@ -721,3 +730,7 @@ Finally, we can test by printing the values of memory cells from address `0xc200
 ```
 STM32MP> md 0xc2000000
 ```
+
+The following image shows an example output.
+
+![example output tftp](https://github.com/user-attachments/assets/5f18b1b6-0493-432f-b748-4d2feded573c)
