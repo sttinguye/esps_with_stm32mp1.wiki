@@ -7,6 +7,7 @@ In this page, we use the term **FSBL** and **TF-A BL2** interchangeably. Also, t
 We will configure and install **TF-A**, which includes TF-A BL2 and BL32 (SP_MIN), and **U-Boot** in this page.
 
 
+
 ## Set up
 
 On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory
@@ -23,6 +24,7 @@ Locate to directory `bootloader`.
 ```
 cd bootloader
 ```
+
 
 
 ## Set up communication through serial port
@@ -59,7 +61,11 @@ picocom -b 115200 /dev/ttyACM0
 You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 
-## Get U-Boot from its source repository
+
+## U-Boot
+
+
+### Get U-Boot from its source repository
 
 Download U-Boot. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
 ```
@@ -70,7 +76,7 @@ git checkout v2024.04
 ```
 
 
-## Install necessary packages to build U-Boot
+### Install necessary packages to build U-Boot
 
 Run this command to install necessary packages to build U-Boot.
 ```
@@ -78,7 +84,7 @@ sudo apt install libssl-dev device-tree-compiler swig python3-distutils python3-
 ```
 
 
-## U-Boot configuration
+### U-Boot configuration
 
 Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 
@@ -146,7 +152,7 @@ In `Device Drivers` submenu:
 Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
 
 
-## U-Boot compilation
+### U-Boot compilation
 
 Run this command to build U-Boot.
 ```
@@ -154,6 +160,10 @@ make DEVICE_TREE=stm32mp157c-dk2 -j8
 ```
 
 The important file is an `u-boot.bin` file, which is the U-Boot image.
+
+
+
+## TF-A
 
 
 ## Get TF-A from its source repository
@@ -211,6 +221,7 @@ Run this command to see the FIP image contents.
 ```
 ./tools/fiptool/fiptool info build/stm32mp1/release/fip.bin
 ```
+
 
 
 ## Partition the SD card
@@ -378,6 +389,7 @@ sudo eject /dev/sdb
 Finally, plug out the SD card.
 
 
+
 ## Test the SD card on the target
 
 Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$ (STM32MP157C-DK2 board).
@@ -466,6 +478,7 @@ Plug out the power cable of the ${\color{green}target}$ to shut it down complete
 Finally, plug out the SD card.
 
 
+
 ## Add commands to the U-Boot Shell
 
 As mentioned above when we enter command `config` into the ${\color{green}target's \space terminal}$, an error message saying `Unknown command 'config' - try 'help'` appears. So we will add that command to our U-Boot Shell by configuring and compiling U-Boot again.
@@ -473,6 +486,7 @@ As mentioned above when we enter command `config` into the ${\color{green}target
 Furthermore, recall that the image file `fip.bin` containing U-Boot is generated from the compilation of TF-A. So we have to also compile TF-A again.
 
 Lastly, we have to update the _fip_ partition on the SD card again with the new `fip.bin` image.
+
 
 ### Configure and compile U-Boot again
 
@@ -513,6 +527,7 @@ On ${\color{blue}host \space machine's \space terminal}$, run this command to co
 make DEVICE_TREE=stm32mp157c-dk2 -j8
 ```
 
+
 ### Compile TF-A again
 
 On ${\color{blue}host \space machine's \space terminal}$, type this command to locate to `$HOME/STM32MPU_workspace/manual/bootloader/trusted-firmware-a/` directory.
@@ -536,6 +551,7 @@ make CROSS_COMPILE=arm-linux- \
      fip all \
      -j8
 ```
+
 
 ### Update the _fip_ partition on the SD card again with the new `fip.bin` image
 
@@ -574,6 +590,7 @@ sudo eject /dev/sdb
 
 Finally, plug out the SD card.
 
+
 ### Test the SD card with the new command
 
 Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$.
@@ -593,6 +610,7 @@ STM32MP> config
 The ${\color{green}target's \space terminal}$ should print configuration settings that our U-Boot was compiled from.
 
 ![output of config command](https://github.com/user-attachments/assets/61c98ea8-9d9b-4b6d-9633-114d4a2da6d9)
+
 
 
 ## Explore the U-Boot environment
@@ -644,6 +662,7 @@ STM32MP> saveenv
 ```
 
 
+
 ## Set up Trivial File Transfer Protocol Protocol (TFTP) to download files from host machine to target
 
 > [!IMPORTANT]
@@ -654,6 +673,7 @@ As we can see, plugging out SD card, plugging it into the ${\color{blue}host \sp
 Hence, we will use TFTP protocols to download files from ${\color{blue}host \space machine}$ to ${\color{green}target}$.
 
 Before we begin, please make sure that your setup is similar to the setup mentioned in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+
 
 ### Obtain local IP addresses
 
@@ -696,6 +716,7 @@ Finally, always remember to save it.
 STM32MP> saveenv
 ```
 
+
 ### Set up TFTP server and TFTP client
 
 Install TFTP server on our ${\color{blue}host \space machine}$.
@@ -704,6 +725,7 @@ sudo apt install tftpd-hpa
 ```
 
 TFTP client is already integrated into U-Boot itself so we do not need to set up TFTP client.
+
 
 ### Test TFTP
 
