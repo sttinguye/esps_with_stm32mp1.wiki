@@ -378,7 +378,7 @@ sudo eject /dev/sdb
 Finally, plug out the SD card.
 
 
-## Test the SD card
+## Test the SD card on the target
 
 Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$ (STM32MP157C-DK2 board).
 
@@ -439,20 +439,36 @@ STM32MP>
 > [!NOTE]
 > From this step, you will see that the commands for ${\color{green}target's \space terminal}$ will have the prompt `STM32MP>`. Please do not copy the prompt "STM32MP> " to the ${\color{green}target's \space terminal}$.
 
-On ${\color{green}target's \space terminal}$, type this command to see available commands
+On ${\color{green}target's \space terminal}$, type this command to see available commands.
 ```
 STM32MP> help
 ```
 
-On ${\color{green}target's \space terminal}$, run this command to see the configuration settings that our U-Boot was compiled from
+On ${\color{green}target's \space terminal}$, run this command to see the configuration settings that our U-Boot was compiled from.
 ```
 STM32MP> config
 ```
 
-On ${\color{green}target's \space terminal}$, run this command to display U-Boot Environment 
+${\color{green}target's \space terminal}$ should display `Unknown command 'config' - try 'help'`.
+
+On ${\color{green}target's \space terminal}$, run this command to display U-Boot Environment.
 ```
 STM32MP> printenv
 ```
+
+
+## Add commands to the U-Boot Shell
+
+As mentioned above when we enter command `config` into the ${\color{green}target's \space terminal}$, an error message saying `Unknown command 'config' - try 'help'` appears. So we will add that command to our U-Boot Shell.
+
+### Configure and compile U-Boot again
+
+On ${\color{blue}host \space machine's \space terminal}$, type this command to locate to `$HOME/STM32MPU_workspace/manual/bootloader/u-boot` directory.
+```
+cd $HOME/STM32MPU_workspace/manual/bootloader/u-boot
+```
+
+
 
 
 ## Setting up Network on U-Boot Environment
