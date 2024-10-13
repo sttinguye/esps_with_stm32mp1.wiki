@@ -2,8 +2,7 @@
 
 1. **Introduction** \
      1.1. The STM32 MPU \
-     1.2. Multi-core architecture concepts \
-     1.3. STM32MPU Bootchain Overview
+     1.2. STM32MPU Bootchain Overview
 
 2. **Our approach to build embedded Linux system on STM32MP157C-DK2** \
      2.1. What is ST's solution: STM32MPU Embedded Software distribution? \
@@ -35,69 +34,92 @@ The STM32 MPU family is very cool, it embeds a STM32 MCU inside itself. The foll
 
 ![STM32 MPU](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/4a0f89a7-0c7f-4e88-b6e0-0714760f7766)
 
-To learn more about the **STM32MP157 microprocessor** and find documents about it, please refer to [STM32MP15 microprocessor wiki](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor).
+To learn more about the **STM32MP15 microprocessor** and find documents about it, please refer to [STM32MP15 microprocessor wiki](https://wiki.st.com/stm32mpu/wiki/STM32MP15_microprocessor).
 
-## 1.2. Multi-core architecture concepts
 
-### 1.2.1. Hardware execution contexts
+## 1.2. STM32MPU Bootchain Overview
 
-ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds (Normal World and Secure World) for their _ARMv7_ and _ARMv8_ processors.
+### 1.2.1. Traditional bootchain
 
-Hence, we have the concept of **Hardware execution context**, which is composed of a **core** and a **security mode (World)**.
+Traditionally, on Linux embedded systems, we only need a bootloader during the boot process. The bootloader loads the OS, and let the OS take control. 
+
+![Boot_chains_overview](https://github.com/user-attachments/assets/6eb80458-6ec5-443f-ae33-2f13b2f67ce8)
+
+We generally have a concept called **2-stage booting sequence**.
+
+![image](https://github.com/user-attachments/assets/60441f76-21a4-44c5-bba4-072e6d09206e)
+
+However, modern SoCs offer advanced security mechanisms that require additional firmware called _trusted firmware_. These trusted firmware are part of the bootchain and run parallel with the OS after the OS has taken control.
+
+Generally, trusted firmware provides some services to the OS, which the OS cannot perform directly.
+
+### 1.2.2. Hardware execution context
+
+Our STM32MP15 is a _ARMv7_ processor.
+
+ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds for their _ARMv7_ and _ARMv8_ processors:
+* 4 Exception Levels (Privilege Levels):
+  * EL0: Applications. E.g., Linux user space applications.
+  * EL1: OS kernel. E.g., Linux kernel
+  * EL2: Hypervisor
+  * EL3: Secure Firmware, Secure Monitor
+
+* 2 Worlds:
+  * Normal World (Non Secure World): OS related stuffs e.g. Linux
+  * Secure World: stuffs independent of the OS. E.g., Secure Monitor (SP_MIN or OP_TEE).
+
+Think of the concept like a 2D Matrix/Array. The following image shows an example. Source: https://www.embien.com/blog/arm-architecture-registers-exception-model
+![arm-exception-level-usage](https://github.com/user-attachments/assets/a19bca8c-11ae-4afa-8c54-454f2e4fd1a6)
+
+Hence, we have the concept of **Hardware execution context**, which is composed of a **core**, and a **security mode (World)**.
 
 Our **STM32MP157C-DK2 Discovery kits** has 3 hardware execution contexts:
 * ${\color{red}Arm \space Cortex-A \space secure \space (TrustZone)}$ 
 * ${\color{blue}Arm \space Cortex-A \space non-secure}$ 
 * ${\color{purple}Arm \space Cortex-M \space non-secure}$ 
 
-Depending on the **boot time** context or **run time** context, **Hardware execution context** execute different firmwares.
+Additionally, depending on the **boot time context** or **run time context**, the **Hardware execution context** execute different firmware.
 
 Thus, a firmware is executed on a context.
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/e9d03f94-637a-4481-bccb-ae7514d4ae12)
 
-We can: 
-* manually build the firmwares from source ourselves.
-* use build systems such as Buildroot and Yocto to configure and build the firmwares.
-* or use ST's pre-built firmwares from ST's [STM32MPU Embedded Software](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview) and then further configure those to our needs.
+### 1.2.3. Modern Bootchain and Trusted Firware-A
 
-### 1.2.2. Firmwares executed in the boot time contexts
+ST provided a comprehensive article on the [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview). So we will just summarize it here. For more information, please read the article.
 
-* [ROM code](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ROM_code_overview) and [TF-A BL2](https://wiki.st.com/stm32mpu/wiki/TF-A_BL2_overview) are executed in ${\color{red}Arm \space Cortex-A \space secure \space (TrustZone)}$  context.
-* [U-Boot](https://wiki.st.com/stm32mpu/wiki/U-Boot_overview) is executed in ${\color{blue}Arm \space Cortex-A \space non-secure}$ context.
+The STM32MP15 has the following bootchain which is extended from the traditional 2-stage booting sequence mentioned above. The dotted line means that the `coprocessor` firmware, which is executed on the ${\color{purple}Arm \space Cortex-M \space non-secure}$ context, can be started by the second stage bootloader (SSBL) or Linux kernel. 
 
-### 1.2.3. Firmwares executed in the run time contexts
+![STM32MP15_boot_chain](https://github.com/user-attachments/assets/e0862965-75fd-40ef-b2f9-b3207ab7e6a8)
 
-* [OP-TEE](https://wiki.st.com/stm32mpu/wiki/OP-TEE_overview) is executed in ${\color{red}Arm \space Cortex-A \space secure \space (TrustZone)}$ context
-* Linux is executed in ${\color{blue}Arm \space Cortex-A \space non-secure}$ context.
-* Coprocessor firmware [STM32Cube](https://wiki.st.com/stm32mpu/index.php?title=STM32CubeMP15_Package_architecture&sfr=stm32mpu) is executed in ${\color{purple}Arm \space Cortex-M \space non-secure}$ context.
+Furthermore, the bootchain is also called a trusted boot because of the involvement of Trusted Firmware-A (TF-A).
 
+Generally, TF-A is used as a Fisrt Stage Boot Loader (FSBL) and Secure Monitor in the above image. To learn more about TF-A, you can read [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
 
-## 1.3. STM32MPU Bootchain Overview
+For 32-bit Arm processors (`AArch32`) like our STM32MP15, the trusted boot is actually divided into four stages (in order of execution):
+* Boot loader stage 1 (BL1): trusted ROM Code
+* Boot loader stage 2 (BL2): trusted boot firmware. E.g., TF-A BL2
+* Boot loader stage 3-2 (BL32): trusted runtime firmware. E.g., SP_MIN or OP_TEE.
+* Boot loader stage 3-3 (BL33) non-trusted firmware. E.g., U-Boot
 
-The following image shows a typical bootchain of the STM32MPU regardless of what method you use to build (manually build, Buildroot, Yocto):
+Yes, there is no BL31 for `AArch32` (but it does exist in `AArch64`).
 
-![Boot_chains_overview](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/17d02c65-026b-4be1-84dc-3854708c0d9b)
+Briefly, our trusted bootchain is showed on the following image.
 
-Specifically, the STM32MP15 has additional services at startup.
+![Boot_ATF](https://github.com/user-attachments/assets/9fde9f71-328c-4654-9724-4adf0d616882)
 
-* The ${\color{red}secure \space monitor}$, supported by the ${\color{red}Arm \space Cortex-A \space secure \space (TrustZone)}$ context. Examples of use of a secure monitor are: user authentication, key storage, and tampering management.
+TF-A loading steps:
+1. ROM code loads and calls BL2
+2. BL2 loads BL32
+3. BL2 loads BL33
+4. BL2 calls BL32
+5. BL32 calls BL33
 
-* The ${\color{purple}coprocessor}$ firmware, running on the ${\color{purple}Arm \space Cortex-M \space non-secure}$. This can be used to offload real-time or low-power services.
+Therefore, the following is the full bootchain overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it.
 
-The dotted lines in the diagram mean that the ${\color{purple}coprocessor}$ can be started by the second stage bootloader (SSBL), known as “early boot”, or Linux kernel (by default).
+![STM32MP13_boot_chain](https://github.com/user-attachments/assets/a9a0cd59-6483-4809-b618-e764f7ed62fb)
 
-![STM32MP_boot_chain-1](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/d7f573c0-8fb2-42cc-8cc1-09fcd13f5dc4)
-
-The following is the full bootchain using ST's [STM32MPU Embedded Software](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview):
-
-![Trusted_boot_chain](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/10ceb406-c355-447f-a6b7-09e807822fac)
-
-![Boot_chains_legend](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/0e1b4b44-b080-4874-9961-15b95d9ce645)
-
-The STM32MP15 coprocessor can be started at the SSBL level by the [U-Boot early boot](https://wiki.st.com/stm32mpu/wiki/U-Boot_overview) feature or, later, by the [Linux remoteproc framework](https://wiki.st.com/stm32mpu/wiki/Linux_remoteproc_framework_overview), depending on the application startup time-targets.
-
-For more info, you can go to ST's [Bootchain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview)
+![Boot_chains_legend](https://github.com/user-attachments/assets/af4ace7f-7cee-44c5-b975-13520cf7fe3c)
 
 
 
@@ -127,18 +149,6 @@ The STM32MPU Embedded Software distribution comprises all of those firmwares men
 However, most of the firmwares from ST's STM32MPU Embedded Software are patched by ST.
 
 ![STM32MPU_Embedded_Software_distribution](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/8f0da30d-d855-41bb-bfac-1e5fcba566ee)
-
-The following diagram shows a more detail view, you can see which firmware is executed on which context and which core.
-
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/28a61aff-e285-4d76-8527-ebc1d3e11591)
-
-This following diagram shows more detail about the components.
-
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/8af7d461-a117-4322-aaec-cfa45df52ee5)
-
-This diagram shows the libraries available.
-
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c93efadf-b931-4b30-bda0-43e77a14b809)
 
 To learn the exact details, you can dive deep into these 2 articles:
 * [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
