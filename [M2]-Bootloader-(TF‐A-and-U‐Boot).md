@@ -166,7 +166,7 @@ The important file is an `u-boot.bin` file, which is the U-Boot image.
 ## TF-A
 
 
-## Get TF-A from its source repository
+### Get TF-A from its source repository
 
 Download TF-A. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
 ```
@@ -177,7 +177,7 @@ git checkout v2.9.0
 ```
 
 
-## TF-A configuration and compilation
+### TF-A configuration and compilation
 
 Add the cross-compilation binaries to our $PATH to use the cross-compiling toolchain easily.
 ```
