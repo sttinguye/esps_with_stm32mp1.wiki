@@ -40,14 +40,14 @@ Run this command to see who can read the serial console. You should see that onl
 ls -l /dev/ttyACM0
 ```
 
-Therefore, you need to run this command to add yourself to the group `dialout`
+Therefore, you need to run this command to add yourself to the group `dialout`.
 ```
 sudo adduser $USER dialout
 ```
 
 You may have to reboot the host machine to have everything up to date.
 
-Start the serial communication with this command
+Start the serial communication with this command.
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
@@ -107,7 +107,7 @@ make menuconfig
 
 The _menuconfig_ will be displayed like the following image.
 
-XXXXXXXXXXXX
+![U-Boot menuconfig](https://github.com/user-attachments/assets/3efbc937-5452-4c00-8b4b-7546bde4ba7f)
 
 Now we will go to into some submenus to configure our toolchain.
 
@@ -121,13 +121,19 @@ In `Environment` submenu, we will configure U-Boot so that it stores its environ
   * `Environment is in an MMC device`
   * `Environment is in SPI flash`
   * `Environment in a UBI volume`.
-  
+
+The following image shows example.
+![sample 1](https://github.com/user-attachments/assets/b05a845d-6c54-4f46-8e33-68f05257d5e8)
+
 * look for option `Name of the block device for the environment`, modify it to be `mmc`.
   
 * look for option `Device and partition for where to store the environment in EXT4`, modify it to be `0:4`.
   
 * look for option `Name of the EXT4 file to use for the environment`, modify it to be `/uboot.env`. In the author's case, it already has that name but your case may or may not the same.
-  
+
+The following image shows example.
+![sample 2](https://github.com/user-attachments/assets/3e860ac9-ca9f-4c41-9e60-98386135f30c)
+
 Exit to the main menu.
 
 In `Device Drivers` submenu:
@@ -143,12 +149,12 @@ Run this command to build U-Boot.
 make DEVICE_TREE=stm32mp157c-dk2 -j8
 ```
 
-The important result is an `u-boot.bin` file, which is the U-Boot image.
+The important file is an `u-boot.bin` file, which is the U-Boot image.
 
 
-## Get TF-A BL2 from its source repository
+## Get TF-A from its source repository
 
-Download TF-A BL2. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
+Download TF-A. Make sure your are in `$HOME/STM32MPU_workspace/manual/bootloader` directory.
 ```
 cd $HOME/STM32MPU_workspace/manual/bootloader
 git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git
@@ -157,25 +163,47 @@ git checkout v2.9.0
 ```
 
 
-## 
+## TF-A configuration and compilation
 
 Add the cross-compilation binaries to our $PATH to use the cross-compiling toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-Build TF-A BL2 with these parameters.
+TF-A does not use `kconfig` for configuration like U-Boot and Linux kernel. Hence, there is no `make menuconfig` command. We configure TF-A by passing the variables to the `make` command.
+
+Compile TF-A BL2 with these parameters.
 ```
-make CROSS_COMPILE=arm-linux- ARM_ARCH_MAJOR=7 ARCH=aarch32 PLAT=stm32mp1 \
-AARCH32_SP=sp_min DTB_FILE_NAME=stm32mp157c-dk2.dtb BL33=../u-boot/u-boot-nodtb.bin \
-BL33_CFG=../u-boot/u-boot.dtb STM32MP_SDMMC=1 fip all -j8
+make CROSS_COMPILE=arm-linux- \
+     ARCH=aarch32 \
+     ARM_ARCH_MAJOR=7 \
+     PLAT=stm32mp1 \
+     AARCH32_SP=sp_min \
+     DTB_FILE_NAME=stm32mp157c-dk2.dtb \
+     BL33=../u-boot/u-boot-nodtb.bin \
+     BL33_CFG=../u-boot/u-boot.dtb \
+     STM32MP_SDMMC=1 \
+     fip all \
+     -j8
 ```
 
-Build results in `build/stm32mp1/release`. The important files are:
-* The first stage bootloader, which is TF-A BL2: `tf-a-stm32mp157c-dk2.stm32`
-* The second stage bootloader, which is U-Boot, is the FIP image: `fip.bin`
+Explanation of the parameters:
+* `CROSS_COMPILE`: cross-compiler prefix.
+* `ARCH`: CPU architecture, `aarch32` for 32-bit CPU.
+* `ARM_ARCH_MAJOR`: `7` for _ARMv7_.
+* `PLAT`: SoC family.
+* `AARCH32_SP`: Secure Payload, specific to ARMv7. `sp_min` means a built-in SP-MIN provided by TF-A.
+* `DTB_FILE_NAME`: path to the Device Tree of our board.
+* `BL33`: path to the SSBL, which is U-Boot.
+* `BL33_CFG`: path to the U-Boot Device Tree.
+* `STM32MP_SDMMC=1`, enable support for SD card in TF-A.
+* `fip` means Firmware Image Package (FIP), a concept specific to TF-A. Read more about it [here](https://wiki.st.com/stm32mpu/wiki/How_to_configure_TF-A_FIP).
 
-Run this command to see the FIP image contents
+Build files are in `build/stm32mp1/release` directory. The important files are:
+* The first stage bootloader (FSBL), which is TF-A BL2: `tf-a-stm32mp157c-dk2.stm32`.
+* The second stage bootloader (SSBL), which is U-Boot, is the FIP image: `fip.bin`.
+
+Run this command to see the FIP image contents.
 ```
 ./tools/fiptool/fiptool info build/stm32mp1/release/fip.bin
 ```
