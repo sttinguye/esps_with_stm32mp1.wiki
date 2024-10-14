@@ -207,54 +207,80 @@ make -j8
 
 Important compilation files
 * `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/zImage`: compressed kernel image for ARM.
-* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`: compiled Device Tre Blobs.
+* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`: compiled Device Tre Blob.
 
 
 
-## Load and boot the kernel using U-Boot
+## Use U-Boot to boot the Linux kernel
 
+A typical boot process is as follow:
+1. Load the compressed kernel image file `zImage` at address X in memory.
+2. Load the compiled Device Tre Blob `stm32mp157c-dk2.dtb` at address Y in memory.
+3. Start the kernel by the command `bootz X - Y`. The `-` means that we do not use `initramfs`.
 
+In addition to the `.config` file we configure for the kernel, we can change some important behaviors of the kernel using the **kernel command line**.
+
+For example, `root=` determines the root filesystem, and `console=` determines where the kernel messages are printed on.
+
+To make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use `bootargs` environment variable of U-Boot. So we use the typical syntax `setenv` to set the `bootargs` environment variable: `setenv bootargs console=...`.
+
+Open another ${\color{blue}host \space machine's \space terminal}$ session, run this command to set serial communication to the ${\color{green}target}$:
 ```
-sudo cp $HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/zImage /srv/tftp/
+picocom -b 115200 /dev/ttyACM0
 ```
 
+Power on the ${\color{green}target}$ and we obtain a ${\color{green}target's \space terminal}$.
 
-```
-sudo cp $HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb /srv/tftp/
-```
-
-
-```
-ls -l /srv/tftp/
-```
-
-
+On your ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> setenv bootargs console=ttySTM0,115200
 STM32MP> saveenv
 ```
 
+The above command is a **kernel command line** telling the kernel to print kernel messages on the serial communication, which is our ${\color{green}target's \space terminal}$.
 
+Next, we use the TFTP we set up in [the previous section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#set-up-trivial-file-transfer-protocol-protocol-tftp-to-download-files-from-host-machine-to-target) to download the compressed kernel image file `zImage` and the compiled Device Tre Blob `stm32mp157c-dk2.dtb` to our ${\color{green}target}$.
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter this command to copy `zImage` to directory `/srv/tftp/`:
+```
+sudo cp $HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/zImage /srv/tftp/
+```
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter this command to copy `stm32mp157c-dk2.dtb` to directory `/srv/tftp/`:
+```
+sudo cp $HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb /srv/tftp/
+```
+
+On your ${\color{blue}host \space machine's \space terminal}$, list the content of directory `/srv/tftp/` to check the files:
+```
+ls -l /srv/tftp/
+```
+
+Your ${\color{blue}host \space machine's \space terminal}$ should return ``
+
+On your ${\color{green}target's \space terminal}$, enter this command to download `zImage` from directory `/srv/tftp/` into the RAM of our ${\color{green}target}$ at address `0xc2000000`:
 ```
 STM32MP> tftp 0xc2000000 zImage
 ```
 
-
+On your ${\color{green}target's \space terminal}$, enter this command to download `stm32mp157c-dk2.dtb` from directory `/srv/tftp/` into the RAM of our ${\color{green}target}$ at address `0xc4000000`:
 ```
 STM32MP> tftp 0xc4000000 stm32mp157c-dk2.dtb
 ```
 
-
+Now boot the kernel:
 ```
 STM32MP> bootz 0xc2000000 - 0xc4000000
 ```
 
+Your ${\color{green}target's \space terminal}$ should print the booting messages and end up panicking because we have not set up a root filesystem yet.
 
+Now, press RESET button on your ${\color{green}target}$.
+
+Finally, we need to automate the loading steps by entering this command on your ${\color{green}target's \space terminal}$.
 ```
 STM32MP> setenv bootcmd 'tftp 0xc2000000 zImage; tftp 0xc4000000 stm32mp157c-dk2.dtb; bootz 0xc2000000 - 0xc4000000'
-```
-
-
-```
 STM32MP> saveenv
 ```
+
+Press RESET button on your ${\color{green}target}$ to check.
