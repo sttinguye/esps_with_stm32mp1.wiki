@@ -1,4 +1,10 @@
-This page shows how to get linux kernel source from official Linux source tree, then from the stable Linux releases, and compile it for our ${\color{green}target}$.
+This page shows how to get Linux kernel from official Linux sources from the official kernel sources and compile our Linux kernel.
+
+There are 2 official kernel sources:
+* The mainline versions maintained by Linus Torvalds: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+* The stable versions maintained by Greg Kroah-Hartman, Sasha Levin, and the community: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+
+Additionally, chip vendors also have their own version of Linux kernel for their products. For example, ST has a Linux kernel for our STM32MP15C-DK2 board at [STM32MP15 Linux kernel overview](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Linux_kernel_overview).
 
 
 
@@ -21,7 +27,7 @@ cd kernel
 
 
 
-## Clone the official Linux source tree
+## Clone the mainline Linux source tree
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -37,7 +43,7 @@ cd linux
 
 
 
-## Add stable releases
+## Add access stable Linux kernel releases repository
 
 We need to obtain the stable versions of the Linux kernel.
 
@@ -52,73 +58,71 @@ Check the branches:
 git branch -a
 ```
 
-
-
-## 
-
+Press `q` key to quit.
 
 
 
+## Choose a stable Linux kernel version
 
-# Kernel - Cross-compiling
+According to [Active Kernel Releases](https://www.kernel.org/category/releases.html), kernel version `6.6` is the latest and receive LTS. So we will choose this one.
 
-
-## Setup
-
-
+First, on your ${\color{blue}host \space machine's \space terminal}$, locate to directory `$HOME/STM32MPU_workspace/manual/kernel/linux/`.
 ```
-cd $HOME/embedded-linux-labs/kernel
+cd $HOME/STM32MPU_workspace/manual/kernel/linux/
 ```
 
-
-## Choose a particular stable version o Linux
-
-`linux-6.6.x`
-
-
+On your ${\color{blue}host \space machine's \space terminal}$, enter this command to know which branch of kernel version we are using:
 ```
-cd linux
+make kernelversion
 ```
 
-`remotes/stable/linux-6.6.y`
+The authors' ${\color{blue}host \space machine's \space terminal}$ returns `6.12.0-rc3`. Your ${\color{blue}host \space machine's \space terminal}$ will return **differently**.
 
+The point here is that we are not on the branch kernel version `6.6.x`. We need to switch to it.
 
+On your ${\color{blue}host \space machine's \space terminal}$, execute this command to list all branches:
 ```
 git branch -a
 ```
 
+Press `[arrow-down]` key on your keyboard to find a branch that has a name something like `6.6`.
 
-```
-make kernelversion
-```
+You will find the branch `remotes/stable/linux-6.6.y`. This is the branch we need to switch to.
 
+Press `[q]` key on your keyboard to exit.
+
+On your ${\color{blue}host \space machine's \space terminal}$, execute this command to switch to branch `remotes/stable/linux-6.6.y`.
 ```
 git checkout stable/linux-6.6.y
 ```
 
-
+Check again, make sure your ${\color{blue}host \space machine's \space terminal}$ returns `6.6.x`.
 ```
 make kernelversion
 ```
 
 
-## Cross-compiling environment setup
 
+## Configure Linux kernel
 
+Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+
+Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
-export PATH=$HOME/x-tools/arm-training-linux-musleabihf/bin:$PATH
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-
+Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
-export ARCH=arm
 export CROSS_COMPILE=arm-linux-
 ```
 
+Additionally, we need to specify which architecture the kernel will build for:
+```
+export ARCH=arm
+```
 
-## Linux kernel configuration
-
-
+Similarly to U-Boot, we also have some default configuration files for certain boards. So we will find the one suit best for our ${\color{green}target}$.
 ```
 make help
 ```
