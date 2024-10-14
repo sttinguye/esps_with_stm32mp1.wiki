@@ -27,7 +27,10 @@ cd kernel
 
 
 
-## Clone the mainline Linux source tree
+## Get Linux kernel sources
+
+
+### Get the mainline Linux versions
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -42,8 +45,7 @@ cd linux
 ```
 
 
-
-## Add access stable Linux kernel releases repository
+### Get the stable Linux kernel versions
 
 We need to obtain the stable versions of the Linux kernel.
 
@@ -61,8 +63,7 @@ git branch -a
 Press `q` key to quit.
 
 
-
-## Choose a stable Linux kernel version
+### Choose a stable Linux kernel version
 
 According to [Active Kernel Releases](https://www.kernel.org/category/releases.html), kernel version `6.6` is the latest and receive LTS. So we will choose this one.
 
@@ -131,7 +132,7 @@ On your ${\color{blue}host \space machine's \space terminal}$, enter:
 make help | grep multi_v7_defconfig
 ```
 
-Your ${\color{blue}host \space machine's \space terminal}$ should return ``.
+Your ${\color{blue}host \space machine's \space terminal}$ should return `multi_v7_defconfig          - Build for multi_v7`.
 
 So we apply this `multi_v7_defconfig` configuration:
 ```
@@ -143,37 +144,34 @@ However, as the name suggests, `multi_v7_defconfig` is a big kernel and supports
 make menuconfig
 ```
 
-The menuconfig will be displayed like the following image.
+The _menuconfig_ will be displayed like the following image.
 
-
+![image](https://github.com/user-attachments/assets/bffc5abe-73df-4c39-a51c-d00d08f34ee2)
 
 Now we will go to into some submenus to configure our kernel.
 
 In `General architecture-dependent options` submenu:
-* ${\color{red}disable}$ `GCC plugins` if it is set. This will skip building special gcc plugins, which would requireextra dependencies for the build.
+* ${\color{red}disable}$ `GCC plugins` option if it is set. This will skip building additional gcc plugins, which we do not need right now.
 
-Exit to the main menu.
+Exit to the _menuconfig_.
 
 In `System Type` submenu:
-
 * ${\color{red}disable}$ all SoC support options, except the `STMicroelectronics STM32MP157` options.
-* ${\color{red}disable}$ all TI options hidden in the `TI OMAP/AM/DM/DRA Family` submenu.
+* Remember to ${\color{red}disable}$ all TI options hidden in the `TI OMAP/AM/DM/DRA Family` submenu too.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/00fafe19-744d-4764-8597-7f7b84703385)
+XXXXXXXXXXXXXX
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/3a671b58-15d7-40a7-9a9d-38eb11447128)
+Exit to the _menuconfig_.
 
-![image](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/c45d2a6a-e8a8-4260-a6f0-fc6ee52694b7)
+Go to `Device Driver` submenu:
+* Enter `Graphics support` submenu:
+  * ${\color{red}disable}$ `Direct Rendering Manager` because we do not need any thing related to graphics right now.
 
-Exit to the main menu.
-
-Go to `Device Driver` submenu -> `Graphics support` submenu:
-* ${\color{red}disable}$ `Direct Rendering Manager`.
-
-Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
+Save our configuration, it will display to confirm if you want to save into `.config` file. Choose OK.
 
 
-## Cross-compiling
+
+## Compile Linux kernel
 
 
 ```
@@ -183,6 +181,7 @@ make -j8
 
 * `$HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/zImage`
 * `$HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`
+
 
 
 ## Load and boot the kernel using U-Boot
