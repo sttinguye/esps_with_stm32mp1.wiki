@@ -183,6 +183,10 @@ Save our configuration, it will display to confirm if you want to save into `.co
 
 Exit.
 
+
+
+## Tips regarding menuconfig
+
 > [!TIP]
 > You can tweak it more by running `make menuconfig` again. However, your configurations will not be saved by Git because you overwrite to `.config` file. So you need to run these commands.
 > ```
