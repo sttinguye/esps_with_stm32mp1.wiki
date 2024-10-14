@@ -236,11 +236,16 @@ If this is your first time running the above command, the terminal will likely d
 find $HOME/x-tools -name ld-musl-armhf.so.1
 ```
 
-The terminal will display the location of our shared library loader `ld-musl-armhf.so.1`, which is `/home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
+The terminal will display the location of our shared library loader `ld-musl-armhf.so.1`, which is `/home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1` on the authors' ${\color{blue}host \space machine's \space terminal}$.
+
+> [!IMPORTANT]
+> Your ${\color{blue}host \space machine's \space terminal}$ will return slightly different result because your ${\color{blue}host \space machine}$'s username will likely not `tin` like us. For example if your ${\color{blue}host \space machine}$'s username is `bob`, your ${\color{blue}host \space machine's \space terminal}$ will return `/home/bob/x-tools/...`.
 
 Type the following command to use qemu-arm properly:
 ```
 qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello
 ```
+
+Remember to replace `tin` by your username.
 
 The result should be `hello world!` on our Terminal.
