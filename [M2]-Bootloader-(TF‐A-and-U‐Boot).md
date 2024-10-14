@@ -133,6 +133,7 @@ In `Environment` submenu, we will configure U-Boot so that it stores its environ
   * `Environment in a UBI volume`.
 
 The following image shows example.
+
 ![sample 1](https://github.com/user-attachments/assets/b05a845d-6c54-4f46-8e33-68f05257d5e8)
 
 * look for option `Name of the block device for the environment`, modify it to be `mmc`.
@@ -142,6 +143,7 @@ The following image shows example.
 * look for option `Name of the EXT4 file to use for the environment`, modify it to be `/uboot.env`. In the author's case, it already has that name but your case may or may not the same.
 
 The following image shows example.
+
 ![sample 2](https://github.com/user-attachments/assets/3e860ac9-ca9f-4c41-9e60-98386135f30c)
 
 Exit to the main menu.
@@ -402,8 +404,9 @@ picocom -b 115200 /dev/ttyACM0
 ```
 
 > [!TIP]
-> You can open a new terminal session/window to run the `picocom` command, so that you can develop on your host machine on the first terminal session/window and watch the output on the second terminal/window session. The following image demonstrates the concept.
-![two terminal sessions](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09c1d44d-a619-41bc-8ca1-636124e551c9)
+> You can open a second terminal window to run the `picocom -b 115200 /dev/ttyACM0` command, so that you use the first terminal window as a ${\color{blue}host \space machine's \space terminal}$ and use the second terminal/window session as a ${\color{green}target's \space terminal}$. The following image demonstrates the concept.
+>![open a 2nd terminal window](https://github.com/user-attachments/assets/6b577471-4bae-4fdd-92f5-4aed7bde1b20)
+>![two terminal sessions](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09c1d44d-a619-41bc-8ca1-636124e551c9)
 
 > [!IMPORTANT]
 > From now, we will type commands on a terminal session for our ${\color{green}target}$. Please watch out, as we will make very clear on which terminal session we will type commands on: the ${\color{blue}host \space machine's \space terminal}$ terminal or ${\color{green}target's \space terminal}$.
