@@ -153,13 +153,25 @@ Now we will go to into some submenus to configure our kernel.
 In `General architecture-dependent options` submenu:
 * ${\color{red}disable}$ `GCC plugins` option if it is set. This will skip building additional gcc plugins, which we do not need right now.
 
+The following image shows an example.
+
+![disable GCC plugin](https://github.com/user-attachments/assets/f428435f-d68e-4b9f-85ff-6ca5a853431b)
+
 Exit to the _menuconfig_.
 
 In `System Type` submenu:
 * ${\color{red}disable}$ all SoC support options, except the `STMicroelectronics STM32MP157` options.
 * Remember to ${\color{red}disable}$ all TI options hidden in the `TI OMAP/AM/DM/DRA Family` submenu too.
 
-XXXXXXXXXXXXXX
+The following images shows example outputs.
+
+![disable SoC-1](https://github.com/user-attachments/assets/c11693fd-8f75-44d6-a7ac-9a09d521f4c5)
+
+![disable hidden TI](https://github.com/user-attachments/assets/662f3208-f37e-4137-9424-50b7ae221b1d)
+
+![only leave STM32MP15](https://github.com/user-attachments/assets/55c0b2b4-36a9-4fc0-bd45-459985fff4f5)
+
+![disable the rest](https://github.com/user-attachments/assets/56d478fc-328c-4781-96cb-2541108a2ec7)
 
 Exit to the _menuconfig_.
 
@@ -169,18 +181,33 @@ Go to `Device Driver` submenu:
 
 Save our configuration, it will display to confirm if you want to save into `.config` file. Choose OK.
 
+Exit.
+
+> [!TIP]
+> You can tweak it more by running `make menuconfig` again. However, your configurations will not be saved by Git because you overwrite to `.config` file. So you need to run these commands.
+> ```
+> make savedefconfig
+> mv defconfig arch/arm/configs/my_cool_defconfig
+> ```
+
+> [!TIP]
+> If your `.config` file is from a previous kernel version, type `make oldconfig` to update it. Also, if you edit `.config` file by hand, run `make oldconfig` is a good practice.
+
+> [!TIP]
+> If you want to undo your configuration, you can type `cp .config.old .config` to go back to the previous configuration.
+
 
 
 ## Compile Linux kernel
 
-
+On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 make -j8
 ```
 
-
-* `$HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/zImage`
-* `$HOME/embedded-linux-labs/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`
+Important compilation files
+* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/zImage`: compressed kernel image for ARM.
+* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`: compiled Device Tre Blobs.
 
 
 
