@@ -253,10 +253,10 @@ sudo cp $HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32m
 
 On your ${\color{blue}host \space machine's \space terminal}$, list the content of directory `/srv/tftp/` to check the files:
 ```
-ls -l /srv/tftp/
+ls /srv/tftp/
 ```
 
-Your ${\color{blue}host \space machine's \space terminal}$ should return ``
+Your ${\color{blue}host \space machine's \space terminal}$ should return `HelloWorld.txt  stm32mp157c-dk2.dtb  zImage`.
 
 On your ${\color{green}target's \space terminal}$, enter this command to download `zImage` from directory `/srv/tftp/` into the RAM of our ${\color{green}target}$ at address `0xc2000000`:
 ```
@@ -273,7 +273,7 @@ Now boot the kernel:
 STM32MP> bootz 0xc2000000 - 0xc4000000
 ```
 
-Your ${\color{green}target's \space terminal}$ should print the booting messages and end up panicking because we have not set up a root filesystem yet.
+Your ${\color{green}target's \space terminal}$ should print the booting messages and end up panicking `[    2.658979] ---[ end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---` because we have not set up a root filesystem yet.
 
 Now, press RESET button on your ${\color{green}target}$.
 
@@ -283,4 +283,4 @@ STM32MP> setenv bootcmd 'tftp 0xc2000000 zImage; tftp 0xc4000000 stm32mp157c-dk2
 STM32MP> saveenv
 ```
 
-Press RESET button on your ${\color{green}target}$ to check.
+Press RESET button on your ${\color{green}target}$ to check if everything is automated.
