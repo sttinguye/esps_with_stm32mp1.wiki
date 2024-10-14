@@ -116,7 +116,31 @@ The following image shows an example.
 
 XXXXXXXXXXXXX
 
-
+> [!NOTE]
+> In the authors' case, we did not have to change anything because the required configurations are set by default. 
+>
+> However, if you make any changes, save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
+> 
+> Then compile the kernel:
+> ```
+> make -j8
+> ```
+> 
+> First remove the old compressed kernel image file `zImage` and compiled Device Tree Blob `stm32mp157c-dk2.dtb`.
+> ```
+> sudo rm /srv/tftp/zImage /srv/tftp/stm32mp157c-dk2.dtb
+> ```
+>
+> Now update the new `zImage` and `stm32mp157c-dk2.dtb` to directory `/srv/tftp/`.
+> ```
+> sudo cp $HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/zImage /srv/tftp/
+> sudo cp $HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb /srv/tftp/
+> ```
+>
+> List the content of directory `/srv/tftp/` to check the files:
+> ```
+> ls -l /srv/tftp/
+> ```
 
 ## Boot the kernel with our rootfs
 
@@ -145,7 +169,7 @@ When the ${\color{green}target}$ is booting, spam the combination `[Ctrl + [C]` 
 > [!IMPORTANT]
 > When you see the path `/home/tin/...`, remember not copy it 100% because your ${\color{blue}host \space machine}$'s username will likely not `tin` like us. For example, if your ${\color{blue}host \space machine}$'s username is `bob`, you need to modify the path to be `/home/bob/...`.
 
-Recall that to make U-Boot pass the **kernel command line** (e.g., root= and console=) to the kernel, we use _U-Boot environment variable_ `bootargs`.
+Recall that to make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use _U-Boot environment variable_ `bootargs`.
 
 On your ${\color{green}target's \space terminal}$, add 1 line to our _U-Boot environment variable_ `bootargs`:
 ```
@@ -154,7 +178,7 @@ STM32MP> setenv bootargs ${bootargs} root=/dev/nfs ip=<target's IP address> nfsr
 
 So for the authors' case, we will enter `STM32MP> setenv bootargs ${bootargs} root=/dev/nfs ip=192.168.0.103 nfsroot=192.168.0.102:/home/tin/STM32MPU_workspace/manual/nfsroot,nfsvers=3,tcp rw`.
 
-Always remember to save the _U-Boot environment variables_
+Always remember to save the _U-Boot environment variables_.
 ```
 STM32MP> saveenv
 ```
