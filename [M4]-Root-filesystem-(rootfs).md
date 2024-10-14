@@ -214,7 +214,9 @@ mkdir /home/tin/STM32MPU_workspace/manual/nfsroot/dev/
 
 Press the RESET button of the ${\color{green}target}$.
 
-Now, you should see the error `devtmpfs: error mounting -2` disappears. However the kernel still panic because of `Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/admin-guide/init.rst for guidance.`.
+Now, you should see the message `devtmpfs: mounted`.
+
+However the kernel still panic because of `Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/admin-guide/init.rst for guidance.`.
 
 To explain this error, we need to know that Linux needs 3 components to work:
 * an `init` _application_, which starts all user applications and services.
