@@ -207,16 +207,16 @@ make -j8
 
 Important compilation files
 * `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/zImage`: compressed kernel image for ARM.
-* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`: compiled Device Tre Blob.
+* `$HOME/STM32MPU_workspace/manual/kernel/linux/arch/arm/boot/dts/st/stm32mp157c-dk2.dtb`: compiled Device Tree Blob.
 
 
 
-## Use U-Boot to boot the Linux kernel
+## Boot the Linux kernel
 
-A typical boot process is as follow:
-1. Load the compressed kernel image file `zImage` at address X in memory.
-2. Load the compiled Device Tre Blob `stm32mp157c-dk2.dtb` at address Y in memory.
-3. Start the kernel by the command `bootz X - Y`. The `-` means that we do not use `initramfs`.
+A typical boot process using U-Boot is as follow:
+1. U-Boot load the compressed kernel image file `zImage` at address X in memory.
+2. U-Boot load the compiled Device Tree Blob `stm32mp157c-dk2.dtb` at address Y in memory.
+3. U-Boot start the kernel by the command `bootz X - Y`. The `-` means that we do not use `initramfs`.
 
 In addition to the `.config` file we configure for the kernel, we can change some important behaviors of the kernel using the **kernel command line**.
 
