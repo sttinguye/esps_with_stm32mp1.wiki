@@ -57,7 +57,13 @@ Copy and paste this line into your `/etc/exports` file.
 /home/<username>/STM32MPU_workspace/manual/nfsroot <target's IP address>(rw,no_root_squash,no_subtree_check)
 ```
 
+To save and exit, press the keyboard combination `[Ctrl] + [x]`. Terminal will ask yer or no, type "y" and press `[Enter]`.
+
 So for the authors' case, we will enter `/home/tin/STM32MPU_workspace/manual/nfsroot 192.168.0.103(rw,no_root_squash,no_subtree_check)`.
+
+The following image shows an example.
+
+![edit /etc/exports file](https://github.com/user-attachments/assets/3906b765-a116-4511-86c0-6b66db569090)
 
 On your ${\color{blue}host \space machine's \space terminal}$, run this command to reload the file `/etc/exports` to reset the NFS server.
 ```
@@ -100,9 +106,11 @@ make menuconfig
 In `File systems` submenu:
 * ensure that `Network File Systems` option is ${\color{green}enabled}$.
 
+This means that the kernel already has NFS client for our ${\color{green}target}$.
+
 The following image shows an example.
 
-XXXXXXXXXXXXX
+![image](https://github.com/user-attachments/assets/e06e14fd-8a08-4239-8756-c3c61c19ffdc)
 
 Exit to _menuconfig_.
 
@@ -114,10 +122,10 @@ In the next section, you will understand why we need to also mount _devtmpfs_ fi
 
 The following image shows an example.
 
-XXXXXXXXXXXXX
+![enable to automount devtmpfs](https://github.com/user-attachments/assets/56522de1-c996-464f-b23b-b9ab0683dd22)
 
 > [!NOTE]
-> In the authors' case, we did not have to change anything because the required configurations are set by default. 
+> In the authors' case, we did not have to do any changes to _menuconfig_ because the required configurations are already set by default. 
 >
 > However, if you make any changes, save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
 > 
@@ -176,6 +184,10 @@ On your ${\color{green}target's \space terminal}$, add 1 line to our _U-Boot env
 STM32MP> setenv bootargs ${bootargs} root=/dev/nfs ip=<target's IP address> nfsroot=<host's IP address>:/home/<user>/STM32MPU_workspace/manual/nfsroot,nfsvers=3,tcp rw
 ```
 
+To avoid errors when copying long command, please lengthen your ${\color{green}target's \space terminal}$ in horizontal direction then copy the long command like the following image.
+
+![long command in long terminal](https://github.com/user-attachments/assets/303ec273-b422-45d5-b99e-7f41a6abd1a2)
+
 So for the authors' case, we will enter `STM32MP> setenv bootargs ${bootargs} root=/dev/nfs ip=192.168.0.103 nfsroot=192.168.0.102:/home/tin/STM32MPU_workspace/manual/nfsroot,nfsvers=3,tcp rw`.
 
 Always remember to save the _U-Boot environment variables_.
@@ -185,3 +197,28 @@ STM32MP> saveenv
 
 You will wonder what is `/dev/nfs` in **kernel command line** `root=/dev/nfs`. Basically, _block storage devices_ are represented as files in directory `/dev/`. So NFS is `/dev/nfs`.
 
+Now, press the RESET button of the ${\color{green}target}$.
+
+Our kernel is now able to be booted and does not panic because of `Unable to mount root fs` anymore. The ${\color{green}target's \space terminal}$ will print `VFS: Mounted root (nfs filesystem) on device 0:15`.
+
+However, the kernel also gives the error `devtmpfs: error mounting -2`. The following image shows an example.
+
+![devtmpfs error mounting](https://github.com/user-attachments/assets/067aefa9-fd65-4a27-ac04-408fab1b7c8f)
+
+This error means that our kernel tried to mount the _devtmpfs_ filesystem in directory `/dev/` in root filesystem. Directory `/dev/` in root filesystem is directory `/dev/` under directory `/home/tin/STM32MPU_workspace/manual/nfsroot/`. We have not created any directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory yet. _devtmpfs_ filesystem is an essential element of Linux and we must have it mounted on `/dev/`.
+
+So to fix this problem, we created a `dev` directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory. On your ${\color{blue}host \space machine's \space terminal}$, enter:
+```
+mkdir /home/tin/STM32MPU_workspace/manual/nfsroot/dev/
+```
+
+Press the RESET button of the ${\color{green}target}$.
+
+Now, you should see the error `devtmpfs: error mounting -2` disappears. However the kernel still panic because of `Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/admin-guide/init.rst for guidance.`.
+
+To explain this error, we need to know that Linux needs 3 components to work:
+* an `init` _application_, which starts all user applications and services.
+* a Shell for user to enter commands.
+* Basic _UNIX executables_ such as `cp`, `mv`, `mkdir`, etc.
+
+Based on the error message, we lack the `init` _application_, which will be discussed in our next page about _BusyBox_.
