@@ -123,20 +123,29 @@ export ARCH=arm
 ```
 
 Similarly to U-Boot, we also have some default configuration files for certain boards. So we will find the one suit best for our ${\color{green}target}$.
+
+The [Linux Kernel Documentation for STM32 ARM](https://docs.kernel.org/arch/arm/stm32/overview.html) recommends `multi_v7_defconfig` configuration.
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-make help
+make help | grep multi_v7_defconfig
 ```
 
-`multi_v7_defconfig`
+Your ${\color{blue}host \space machine's \space terminal}$ should return ``.
 
+So we apply this `multi_v7_defconfig` configuration:
+```
+make multi_v7_defconfig
+```
 
+However, as the name suggests, `multi_v7_defconfig` is a big kernel and supports multiple boards. So we need to further configure this to shrink it down to support our ${\color{green}target}$ only.
 ```
 make menuconfig
 ```
 
 The menuconfig will be displayed like the following image.
 
-![kernel menuconfig](https://github.com/sttinguye/STM32MP1_bootlin_homework_solution/assets/131980841/8374a23e-7afe-4919-80ca-41cb99cff764)
+
 
 Now we will go to into some submenus to configure our kernel.
 
