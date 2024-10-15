@@ -81,7 +81,7 @@ On your ${\color{blue}host \space machine's \space terminal}$, locate to directo
 cd $HOME/STM32MPU_workspace/manual/kernel/linux/
 ```
 
-Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 
 Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
