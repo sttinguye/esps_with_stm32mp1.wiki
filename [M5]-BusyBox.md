@@ -51,31 +51,39 @@ Then modify it using this command:
 make menuconfig
 ```
 
-
-
-
-
-
-
-
-
-
-
+Now we will surf through `menuconfig` submenus and options to modify our BusyBox.
 
 In `Settings` submenu:
-* In `Build static binary (no shared libs)` option, make sure it is ${\color{green}enabled}$.
-* In `Cross compiler prefix` option, make sure that is is `arm-linux-`.
-* In `Destination path for 'make install'` option, make sure it is `../nfsroot`.
+* Under `Build Options` submenu:
+  * Find option `Build static binary (no shared libs)`, make sure it is ${\color{green}enabled}$. The reason is that static build means no dependencies on libraries. Hence setup will be easier. Later, we will compile using shared libraries and you will see that BusyBox binaries become smaller.
+  * Find `Cross compiler prefix` option, make sure that is is `arm-linux-`.
 
-Compile BusyBox:
+    The following image shows an example.
+
+    ![image](https://github.com/user-attachments/assets/4e59d249-7b76-4186-b6ec-4a3d6e814a71)
+
+* Under `Installation Options ("make install" behavior)` submenu:
+  * Find `Destination path for 'make install'` option, modify it to be `../nfsroot`.
+
+    The following image shows an example.
+
+    ![image](https://github.com/user-attachments/assets/4030f760-1b22-47bc-9bb4-c1b36b47d1f5)
+
+
+
+## Compile and install BusyBox
+
+${\color{blue}host \space machine's \space terminal}$, compile BusyBox:
 ```
-make -j8
+make
 ```
 
-Install it (this creates a UNIX directory structure with symbolic links to the `busybox` executable):
+Install BusyBox:
 ```
 make install
 ```
+
+(this creates a UNIX directory structure with symbolic links to the `busybox` executable):
 
 `350K`.
 ```
