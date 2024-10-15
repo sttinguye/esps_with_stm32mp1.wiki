@@ -30,13 +30,11 @@ git checkout 1_36_stable
 Similarly to the Linux kernel configuration, we load a default configuration `make defconfig` then modify it by `make menuconfig`. The result is a `.config` file telling BusyBox how to build and what features to include.
 
 Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
-
-Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
-
-Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
@@ -114,65 +112,75 @@ The authors' terminal returns `1,2M`, which is quite high. We can further shrink
 
 We start the ${\color{green}target}$:
 1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port.
-
 2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
-
 3. Now, we obtain a ${\color{green}target's \space terminal}$.
+4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port.
 
-4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
+You should see the kernel booting runs and then stops at the message `Please press Enter to activate this console.`. Press `[Enter]` and you see the prompt `~ #`. We have successfully booted the kernel on our ${\color{green}target}$! We still have an error message `can't run '/etc/init.d/rcS': No such file or directory`, we will solve it in the next section.
 
-You should reach a command line prompt
+Recall that a Linux need 3 components: `init` _application_, Shell, and basic utilities (e.g., `mv`, `cp`, etc.). With BusyBox we have fulfilled those 3 components. BusyBox has provided us an `init` _application_, we can see it in the boot log `Run /sbin/init as init process`.
 
+![first successful kernel boot](https://github.com/user-attachments/assets/7fb61587-b2a0-4a30-ab86-513511855eed)
 
+Now run the command `ls` on both ${\color{blue}host \space machine's \space terminal}$ and ${\color{green}target's \space terminal}$. You should see that both terminals return the same result like the following image.
 
-## Virtual flesystems
+![both terminal executing ls](https://github.com/user-attachments/assets/66735118-44da-4e2a-b2b9-11049a638d93)
 
-`ps`.
+On your ${\color{green}target's \space terminal}$, enter:
 ```
-# ps
-  PID USER       VSZ STAT COMMAND
-ps: can't open '/proc': No such file or directory    
-```
-
-
-```
-cd $HOME/embedded-linux-labs/tinysystem/nfsroot
+~ # ps
 ```
 
+Your ${\color{green}target's \space terminal}$ should return `ps: can't open '/proc': No such file or directory`.
 
+`ps` command uses _proc_ pseudo/virtual filesystem to get information about the kernel. The _proc_ filesystem provides information about the system’ processes and kernel's information. _proc_ filesystem is expected to be mounted on directory `/proc/`.
+
+The same goes for _sysfs_ pseudo/virtual filesystem, _sysfs_ filesystem shows a representation of the physical devices in the machine. _sysfs_ is expected to be mounted on directory `/sys/`.
+
+Therefore, on your ${\color{blue}host \space machine's \space terminal}$, create directory `proc/` and `sys/` under directory `$HOME/STM32MPU_workspace/manual/nfsroot`
 ```
-mkdir proc sys etc
-```
-
-**Reset Board**.
-
-
-```
-# ps
-```
-
-
-```
-# mount -t proc nodev /proc
+cd $HOME/STM32MPU_workspace/manual/nfsroot/
+mkdir proc sys
 ```
 
+Now we need to mount _proc_ and _sysfs_ on directory `/proc/` and `/sys/` of our ${\color{green}target}$.
 
+On your ${\color{green}target's \space terminal}$, mount _proc_ on directory `/proc/`.
 ```
-# ps
+~ # mount -t proc nodev /proc/
 ```
 
+On your ${\color{green}target's \space terminal}$, mount _sysfs_ on directory `/sys/`.
 ```
-# halt
+~ # mount -t sysfs nodev /sys/
 ```
+
+Now wait for about 10 seconds.
+
+On your ${\color{green}target's \space terminal}$, run `ps` command again. This time the terminal should return ``
+```
+~ # ps
+```
+
+We can use the `halt` command now because _proc_ filesystem has been mounted. `halt` stops all running processes and shutdowns system.
+```
+~ # halt
+```
+
+
 
 ## System confguration and startup
 
 
 ```
-cd $HOME/embedded-linux-labs/tinysystem/nfsroot
+cd $HOME/STM32MPU_workspace/manual/nfsroot/
+```
+
+```
+mkdir etc
 ```
 
 `/etc/inittab` file.
@@ -218,8 +226,8 @@ sudo nano etc/init.d/rcS
 
 ```
 #!/bin/sh
-mount -t proc nodev /proc
-mount -t sysfs nodev /sys
+mount -t proc nodev /proc/
+mount -t sysfs nodev /sys/
 ```
 
 
