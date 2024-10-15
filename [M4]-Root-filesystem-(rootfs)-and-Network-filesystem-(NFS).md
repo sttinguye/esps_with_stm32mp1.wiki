@@ -156,14 +156,18 @@ Recall that we have automated the booting steps by setting the _U-Boot environme
 
 Now we will boot the kernel again but this time we specify the **kernel command line** `root=...` to use our NFS root filesystem in directory `/home/tin/STM32MPU_workspace/manual/nfsroot`.
 
-Open another ${\color{blue}host \space machine's \space terminal}$ session, run this command to set serial communication to the ${\color{green}target}$:
+Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port.
+
+Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
 
-Power on the ${\color{green}target}$ and we obtain a ${\color{green}target's \space terminal}$.
+Now, we obtain a ${\color{green}target's \space terminal}$.
 
-When the ${\color{green}target}$ is booting, spam the combination `[Ctrl + [C]` immediately to stop the kernel booting until you see the prompt `STM32MP>`.
+Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port.
+
+When the ${\color{green}target}$ is booting, spam the combination `[Ctrl + [C]` immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
 
 > [!IMPORTANT]
 > Recall in [the previous section about obtaining local IP address for host machine and target](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#obtain-local-ip-addresses):
