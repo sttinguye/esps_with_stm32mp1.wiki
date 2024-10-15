@@ -207,7 +207,9 @@ sudo nano etc/inittab
 
 Each line in `/etc/inittab` has a form `<id>::<action>:<process>`.
 
-We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.com/busybox/1.36.1/source/examples/inittab), so we will use it. However, we will make one small modification to that example. In the line `::askfirst:-/bin/sh`, we will modify it to be `ttySTM0::askfirst:/bin/sh`. The reason is that we are communicating to the ${\color{green}target}$ through serial communication and the ${\color{green}target}$ is printing messages on serial terminal. So use `ttySTM0` will avoid some potential errors. ${\color{blue}host \space machine's \space terminal}$, copy the following to the file `/etc/inittab:
+We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.com/busybox/1.36.1/source/examples/inittab), so we will use it.
+
+However, we will make one small modification to that example. In the line `::askfirst:-/bin/sh`, we will modify it to be `ttySTM0::askfirst:/bin/sh`. The reason is that we are communicating to the ${\color{green}target}$ through serial communication and the ${\color{green}target}$ is printing messages on serial terminal. If you look carefully at the kernel boot messages, it will print `[    0.297656] printk: console [ttySTM0] enabled`. So using `ttySTM0` will avoid some potential errors. ${\color{blue}host \space machine's \space terminal}$, copy the following to the file `/etc/inittab:
 ```
 # /etc/inittab init(8) configuration for BusyBox
 #
@@ -334,52 +336,6 @@ Now, press the RESET button of the ${\color{green}target}$.
 
 
 
-## Starting the shell in a proper terminal
-
-Before the shell prompt, you probably noticed the below warning message:
-```
--/bin/sh: can't access tty; job control turned off
-```
-
-This happens because the shell specified in the `/etc/inittab` file in started by default in `/dev/console`: `::askfirst:/bin/sh`.
-
-When nothing is specified before the leading `::`, `/dev/console` is used. However, while this device is fine for a simple shell, it is not elaborate enough to support things such as job control (`[Ctrl][c]` and `[Ctrl][z]`),
-allowing to interrupt and suspend jobs.
-
-So, to get rid of the warning message, we need init to run `/bin/sh` in a real terminal device: `ttySTM0::askfirst:/bin/sh`.
-
-
-```
-sudo nano etc/inittab
-```
-
-```
-# Boot-time system configuration/initialization script.
-# This is run first except when booting in single-user mode.
-::sysinit:/etc/init.d/rcS
-
-# /bin/sh invocations on selected ttys
-#
-# Note below that we prefix the shell commands with a "-" to indicate to the
-# shell that it is supposed to be a login shell.  Normally this is handled by
-# login, but since we are bypassing login in this case, BusyBox lets you do
-# this yourself...
-#
-# Start an "askfirst" shell on the console (whatever that may be)
-ttySTM0::askfirst:-/bin/sh
-
-# Stuff to do when restarting the init process
-::restart:/sbin/init
-
-# Stuff to do before rebooting
-::ctrlaltdel:/sbin/reboot
-::shutdown:/bin/umount -a -r
-::shutdown:/sbin/swapoff -a
-```
-
-Reboot the system and the message will be gone!
-
-
 ## Switching to shared libraries
 
 ### Finding the shared libraries
@@ -493,39 +449,4 @@ make install
 `215K`.
 ```
 ls -lh ../nfsroot/bin/busybox
-```
-
-
-
-## Implement a web interface for your device
-
-Replicate `data/www/` to the `/www` directory in your target root filesystem.
-```
-cd $HOME/embedded-linux-labs/tinysystem/data/
-cp -r www ../nfsroot/
-```
-
-Now, run the BusyBox http server from the target command line:
-```
-# /usr/sbin/httpd -h /www/
-```
-
-It will automatically background itself.
-
-If you use a proxy, configure your host browser so that it doesn't go through the proxy to connect to the target IP address, or simply disable proxy usage.
-
-Now, test that your web interface works well by opening `http://192.168.0.105/index.html` on the host.
-
-Finish by adding the command that starts the web server to your startup script, so that it is always started on your target.
-```
-cd $HOME/embedded-linux-labs/tinysystem/nfsroot/
-sudo nano etc/init.d/rcS
-```
-
-`/usr/sbin/httpd -h /www/`.
-```
-#!/bin/sh
-mount -t proc nodev /proc
-mount -t sysfs nodev /sys
-/usr/sbin/httpd -h /www/
 ```
