@@ -187,7 +187,7 @@ BusyBox's version of `init` _application_ is called _BusyBox init_. Traditional 
 _BusyBox init_ starts by reading the configuration file `/etc/inittab`. _BusyBox init_ works fine without an `/etc/inittab`. If no `/etc/inittab` is found, it has the following default behavior (do not copy the following to terminal):
 ```
 ::sysinit:/etc/init.d/rcS
-::askfirst:-/bin/sh
+::askfirst:/bin/sh
 ```
 
 The first line, `::sysinit:/etc/init.d/rcS`, runs the shell script named  `/etc/init.d/rcS` when _BusyBox init_ is started. That is the reason your ${\color{green}target's \space terminal}$ complain about `can't run '/etc/init.d/rcS': No such file or directory`.
@@ -207,7 +207,7 @@ sudo nano etc/inittab
 
 Each line in `/etc/inittab` has a form `<id>::<action>:<process>`.
 
-We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.com/busybox/1.36.1/source/examples/inittab), so we will use it.
+We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.com/busybox/1.36.1/source/examples/inittab), so we will use it. However, we will make one small modification to that example. In the line `::askfirst:-/bin/sh`, we will modify it to be `ttySTM0::askfirst:/bin/sh`. The reason is that we are communicating to the ${\color{green}target}$ through serial communication and the ${\color{green}target}$ is printing messages on serial terminal. So use `ttySTM0` will avoid some potential errors. ${\color{blue}host \space machine's \space terminal}$, copy the following to the file `/etc/inittab:
 ```
 # /etc/inittab init(8) configuration for BusyBox
 #
@@ -281,7 +281,7 @@ We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.c
 # this yourself...
 #
 # Start an "askfirst" shell on the console (whatever that may be)
-::askfirst:-/bin/sh
+ttySTM0::askfirst:/bin/sh
 # Start an "askfirst" shell on /dev/tty2-4
 tty2::askfirst:-/bin/sh
 tty3::askfirst:-/bin/sh
@@ -328,6 +328,9 @@ To avoid potential error like `can't run '/etc/init.d/rcS': Permission denied`. 
 ```
 sudo chmod +x etc/init.d/rcS
 ```
+
+Now, press the RESET button of the ${\color{green}target}$.
+
 
 
 
