@@ -1,47 +1,66 @@
+In [the previous section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM4%5D-Root-filesystem-(rootfs)-and-Network-filesystem-(NFS)#boot-the-kernel-with-our-rootfs), we have successfully mounted _rootfs_. However, we still lack an `init` _application_ and hence we still cannot boot the kernel.
+
+Furthermore, we Linux kernel needs 3 components to work:
+* an `init` _application_, which starts all user applications and services.
+* a Shell for user to enter commands.
+* Basic _UNIX executables_ such as `cp`, `mv`, `mkdir`, etc.
+
+This page will show how to use _BusyBox_ to setup those 3 components.
+
+
+
 ## Setup
 
-
-
-## Root flesystem with BusyBox
-
-
+On your ${\color{blue}host \space machine's \space terminal}$, locate to directory `$HOME/STM32MPU_workspace/manual/`.
 ```
-cd $HOME/embedded-linux-labs/tinysystem/
+cd $HOME/STM32MPU_workspace/manual/
+```
+
+We will get BusyBox sources.
+```
 git clone https://git.busybox.net/busybox
 cd busybox/
 git checkout 1_36_stable
 ```
 
 
+
+## Configure BusyBox
+
+Similarly to the Linux kernel configuration, we load a default configuration `make defconfig` then modify it by `make menuconfig`. The result is a `.config` file telling BusyBox how to build and what features to include.
+
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+
+Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
-cd $HOME/embedded-linux-labs/tinysystem/data 
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-`ls`
+Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
-tin@w530:~/embedded-linux-labs/tinysystem/data$ ls
-busybox-1.36.config  hello.c  www
-```
-
-
-```
-cp busybox-1.36.config $HOME/embedded-linux-labs/tinysystem/busybox/.config
+export CROSS_COMPILE=arm-linux-
 ```
 
-
+Now we can load the default configuration on our ${\color{blue}host \space machine's \space terminal}$:
 ```
-cd $HOME/embedded-linux-labs/tinysystem/busybox/
-```
-
-Add the cross-compiler path to the PATH environment variable:
-```
-export PATH=$HOME/x-tools/arm-training-linux-musleabihf/bin:$PATH
+make defconfig
 ```
 
-
+Then modify it using this command:
 ```
 make menuconfig
 ```
+
+
+
+
+
+
+
+
+
+
+
 
 In `Settings` submenu:
 * In `Build static binary (no shared libs)` option, make sure it is ${\color{green}enabled}$.
