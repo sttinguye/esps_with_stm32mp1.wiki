@@ -209,9 +209,11 @@ However, the kernel also gives the error `devtmpfs: error mounting -2`. The foll
 
 ![devtmpfs error mounting](https://github.com/user-attachments/assets/067aefa9-fd65-4a27-ac04-408fab1b7c8f)
 
-This error means that our kernel tried to mount the _devtmpfs_ filesystem in directory `/dev/` in root filesystem. Directory `/dev/` in root filesystem is directory `/dev/` under directory `/home/tin/STM32MPU_workspace/manual/nfsroot/`. We have not created any directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory yet. _devtmpfs_ filesystem is an essential element of Linux and we must have it mounted on `/dev/`.
+This error means that our kernel tried to mount the _devtmpfs_ filesystem in directory `/dev/` in root filesystem. Directory `/dev/` in root filesystem is the directory `dev/` under directory `/home/tin/STM32MPU_workspace/manual/nfsroot/`. We have not created any directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory yet.
 
-So to fix this problem, we created a `dev` directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory. On your ${\color{blue}host \space machine's \space terminal}$, enter:
+_devtmpfs_ filesystem is an essential element of Linux, it includes things like `/dev/tty#` and `/dev/ttyS#`. _devtmpfs_ indicates devices as they are connected.
+
+In order to fix this problem, we created a `dev/` directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory. On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 mkdir /home/tin/STM32MPU_workspace/manual/nfsroot/dev/
 ```
