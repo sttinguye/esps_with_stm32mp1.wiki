@@ -69,6 +69,8 @@ In `Settings` submenu:
 
     ![image](https://github.com/user-attachments/assets/4030f760-1b22-47bc-9bb4-c1b36b47d1f5)
 
+Save and exit _menuconfig_.
+
 
 
 ## Compile and install BusyBox
@@ -78,22 +80,52 @@ ${\color{blue}host \space machine's \space terminal}$, compile BusyBox:
 make
 ```
 
-Install BusyBox:
+We now install BusyBox to the destination path `../nfsroot/` we set in the `.config` file:
 ```
 make install
 ```
 
+Recall that we set the installation path to directory `../nfsroot/`. So we locate to it to check.
+```
+cd ../nfsroot/
+```
+
+On your ${\color{blue}host \space machine's \space terminal}$, type this command:
+```
+tree
+```
+
+You should see that we only have a single BusyBox executable `busybox`. All basic applications/utilities (e.g., `mv`, `cp`, etc.) are compiled into BusyBox executable and have symbolic links to `/bin/busybox` executable.
+
+![single busby box executable](https://github.com/user-attachments/assets/e4303ae1-345c-422c-a5a7-dac41f8665ee)
+
 (this creates a UNIX directory structure with symbolic links to the `busybox` executable):
 
-`350K`.
+On your ${\color{blue}host \space machine's \space terminal}$, type the following command to see the size of `busybox` executable.
 ```
-ls -lh ../nfsroot/bin/busybox
+ls -lh bin/busybox
 ```
 
+The authors' terminal returns `1,2M`, which is quite high. We can further shrink it down by turning off features in `.config` file and compiling using shared libraries.
 
+
+
+## Boot the kernel with sufficient basic components
+
+We start the ${\color{green}target}$:
+1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port.
+
+2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
+
+3. Now, we obtain a ${\color{green}target's \space terminal}$.
+
+4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
+
+You should reach a command line prompt
+
 
 
 ## Virtual flesystems
