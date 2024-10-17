@@ -219,7 +219,7 @@ Confim it has correctly been compiled for the ARM architecture:
 file hello
 ```
 
-The result should be `hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped`.
+The result should be `hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped`. The message means that our `hello.c` program is compiled with shared libraries and it needs the dynamic linker `/lib/ld-musl-armhf.so.1`.
 
 We can use the QEMU User Emulator to emulate our ${\color{green}target}$ instruction sets and test our executable on it. Type the following command to install QEMU User Emulator.
 ```
@@ -231,7 +231,7 @@ Now, try to run QEMU ARM User Emulator:
 qemu-arm hello
 ```
 
-If this is your first time running the above command, the terminal will likely display error `qemu-arm: Could not open '/lib/ld-musl-armhf.so.1': No such file or directory`. Basically, it means our binary `arm-linux-gcc` depends on the shared library loader `ld-musl-armhf.so.1` but the library loader is missing. Type the following command to find the missing library.
+If this is your first time running the above command, the terminal will likely display error `qemu-arm: Could not open '/lib/ld-musl-armhf.so.1': No such file or directory`. Basically, it means our binary `arm-linux-gcc` needs the dynamic linker `/lib/ld-musl-armhf.so.1` but it is missing. Type the following command to find i.
 ```
 find $HOME/x-tools -name ld-musl-armhf.so.1
 ```
@@ -239,13 +239,13 @@ find $HOME/x-tools -name ld-musl-armhf.so.1
 The terminal will display the location of our shared library loader `ld-musl-armhf.so.1`, which is `/home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1` on the authors' ${\color{blue}host \space machine's \space terminal}$.
 
 > [!IMPORTANT]
-> Your ${\color{blue}host \space machine's \space terminal}$ will return slightly different result because your ${\color{blue}host \space machine}$'s username will likely not `tin` like us. For example if your ${\color{blue}host \space machine}$'s username is `bob`, your ${\color{blue}host \space machine's \space terminal}$ will return `/home/bob/x-tools/...`.
+> Your ${\color{blue}host \space machine's \space terminal}$ will return slightly different result because your ${\color{blue}host \space machine}$'s username will likely not `tin` like us. For example if your ${\color{blue}host \space machine}$'s username is `bob`, your ${\color{blue}host \space machine's \space terminal}$ will return `/home/bob/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
 
 Type the following command to use qemu-arm properly:
 ```
-qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello
+qemu-arm -L /home/<user>/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello
 ```
 
-Remember to replace `tin` by your username.
+Remember to replace `tin` by your username. So for the authors' case, we type `qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello`.
 
-The result should be `hello world!` on our Terminal.
+The result should be `hello world!` on our ${\color{blue}host \space machine's \space terminal}$.
