@@ -331,86 +331,61 @@ To avoid potential error like `can't run '/etc/init.d/rcS': Permission denied`. 
 sudo chmod +x etc/init.d/rcS
 ```
 
-Now, press the RESET button of the ${\color{green}target}$.
+Now, press the RESET button of the ${\color{green}target}$. Our embedded Linux system is quite complete now.
 
 
 
 
-## Switching to shared libraries
+## Execute the first program on the ${\color{green}target}$
 
-### Finding the shared libraries
+Recall in [the previous section where we test our cross-compiling toolchain by cross-compiling a simple `hello.c` program](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM1%5D-Cross%E2%80%90compiling-toolchain#test-crosstool-ng), the executable `hello` is in `$HOME/STM32MPU_workspace/tmp` directory. We will copy this executable `hello` into our  ${\color{green}target}$ and execute it there.
 
-Go to directory `$HOME/embedded-linux-labs/tinysystem/data` where there is a `hello.c` program.
+So, on your ${\color{blue}host \space machine's \space terminal}$, copy the executable `$HOME/STM32MPU_workspace/tmp/hello` into the ${\color{green}target}$'s root filesystem, which is directoy `$HOME/STM32MPU_workspace/manual/nfsroot/`.
 ```
-cd $HOME/embedded-linux-labs/tinysystem/data 
-```
-
-Add `$HOME/x-tools/arm-training-linux-musleabihf/bin/` to your PATH environment variable.
-```
-export PATH=$HOME/x-tools/arm-training-linux-musleabihf/bin:$PATH
+cp $HOME/STM32MPU_workspace/tmp/hello $HOME/STM32MPU_workspace/manual/nfsroot/
 ```
 
-Compile the simple `hello.c` program with our `arm-linux-gcc` toolchain:
+Wait for about 10 seconds.
+
+On your ${\color{green}target's \space terminal}$, enter:
 ```
-arm-linux-gcc -o hello hello.c
+~ # ls
 ```
 
-Confim it has correctly been compiled for the ARM architecture:
+you should see the executable `hello`. Now, on your ${\color{green}target's \space terminal}$, execute it:
 ```
-file hello
-```
-
-
-```
-cp hello $HOME/embedded-linux-labs/tinysystem/nfsroot/
+~ # ./hello
 ```
 
+You will encounter a very misleading `-/bin/sh: ./hello: not found` error after executing the above command on the ${\color{green}target}$. This is not because the `hello` executable is not found, but because something else was not found while trying to execute this executable.
 
-```
-picocom -b 115200 /dev/ttyACM0
-```
+Recall in [the previous section where we test our cross-compiling toolchain by cross-compiling a simple `hello.c` program](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM1%5D-Cross%E2%80%90compiling-toolchain#test-crosstool-ng), we encountered the problem of missing the dynamic linker `/lib/ld-musl-armhf.so.1`. The location of dynamic linker `/lib/ld-musl-armhf.so.1` is `/home/<user>/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1`.
 
+So, the actual missing piece is the `/lib/ld-musl-armhf.so.1` dynamic linker, which is the dynamic linker required to execute any program compiled with shared libraries. Additionally, in _musl_ C library, the dynamic linker also contains the C library. So we only need to copy the dynamic linker `ld-musl-armhf.so.1`, we do not need to copy other shared libraries.
 
+We have not created `/lib` directory for our ${\color{green}target}$'s root filesystem yet. So, on your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-# ./hello
-```
-
-You will encounter a very misleading `-/bin/sh: ./hello: not found` error after executing the above command on the target, which is not because the `hello` executable is not found, but because something else was not found while trying to execute this executable.
-
-Remember that after executing the `file hello` on the host, we got:
-```
-tin@w530:~/embedded-linux-labs/tinysystem/data$ file hello
-hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped
-```
-
-So, what's missing is the `/lib/ld-musl-armhf.so.1` executable, which is the dynamic linker required to execute any program compiled with shared libraries. Using the find command, look for this file in the toolchain install directory:
-```
-find ~/x-tools -name ld-musl-armhf.so.1
-```
-
-`tin` user.
-```
-/home/tin/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 
-```
-
-Then copy the dynamic linker to the `lib/` directory on the target. However, we have not created a `lib` directory yet, so we will make it and then copy the dynamic linker into it.
-```
-cd $HOME/embedded-linux-labs/tinysystem/nfsroot
+cd $HOME/STM32MPU_workspace/manual/nfsroot/
 mkdir lib
 ```
 
-Finally, we can copy the dynamic linker in to directory `lib` of the target.
+On your ${\color{blue}host \space machine's \space terminal}$, type:
 ```
-cp $HOME/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 $HOME/embedded-linux-labs/tinysystem/nfsroot/lib/
+cp %HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 $HOME/STM32MPU_workspace/manual/nfsroot/lib/
 ```
 
-Then, running the executable again and see that the loader executes and finds out which shared libraries are missing.
+Wait for about 10 seconds.
 
-In our case with the Musl C library, the dynamic linker also contains the C library, so the program should execute fine, as no further shared libraries are required.
+Now, on your ${\color{green}target's \space terminal}$, try again:
+```
+~ # ./hello
+```
 
-If you still get the same error message, just try again a few seconds later. Such a delay can be needed because the NFS client can take a little time (at most 30-60 seconds) before seeing the changes made on the NFS server.
+It should work by now.
 
-### Re-compile Busybox with shared libraries
+
+
+## Compile BusyBox with shared libraries
 
 In the above section we know that the small test program works, we are going to recompile BusyBox without the static compilation option, so that BusyBox takes advantage of the shared libraries that are now present on the target.
 
