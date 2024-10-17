@@ -418,7 +418,8 @@ make menuconfig
 ```
 
 In `Settings` submenu:
-* ${\color{red}Disable}$ `Build static binary (no shared libs)` option.
+* Under `Build Options` submenu:
+  * ${\color{red}Disable}$ `Build static binary (no shared libs)` option.
 
 Save and exit.
 
@@ -442,4 +443,4 @@ Finally, on your ${\color{blue}host \space machine's \space terminal}$, type the
 ls -lh bin/busybox
 ```
 
-The authors' terminal return ``, which is .
+The authors' terminal return `1023K`, which is about 15% smaller.
