@@ -40,6 +40,10 @@ export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 export CROSS_COMPILE=arm-linux-
 ```
+3. Additionally, we need to specify which architecture to build for:
+```
+export ARCH=arm
+```
 
 Now we can load the default configuration on our ${\color{blue}host \space machine's \space terminal}$:
 ```
@@ -336,7 +340,7 @@ Now, press the RESET button of the ${\color{green}target}$. Our embedded Linux s
 
 
 
-## Execute the first program on the ${\color{green}target}$
+## Execute the first program on the target
 
 Recall in [the previous section where we test our cross-compiling toolchain by cross-compiling a simple `hello.c` program](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM1%5D-Cross%E2%80%90compiling-toolchain#test-crosstool-ng), the executable `hello` is in `$HOME/STM32MPU_workspace/tmp` directory. We will copy this executable `hello` into our  ${\color{green}target}$ and execute it there.
 
@@ -371,7 +375,7 @@ mkdir lib
 
 On your ${\color{blue}host \space machine's \space terminal}$, type:
 ```
-cp %HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 $HOME/STM32MPU_workspace/manual/nfsroot/lib/
+cp $HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 $HOME/STM32MPU_workspace/manual/nfsroot/lib/
 ```
 
 Wait for about 10 seconds.
@@ -387,23 +391,28 @@ It should work by now.
 
 ## Compile BusyBox with shared libraries
 
-In the above section we know that the small test program works, we are going to recompile BusyBox without the static compilation option, so that BusyBox takes advantage of the shared libraries that are now present on the target.
+Recall in the above section, we compile _BusyBox_ statically, so the _BusyBox_ executable is quite big, 1,2M. We will now take advantage of the shared libraries that are included in the `ld-musl-armhf.so.1` dynamic linker, which is on our ${\color{green}target}$.
 
-Before doing that, let's measure the size of the busybox executable.
-
-
+On your ${\color{blue}host \space machine's \space terminal}$, locate to directory `$HOME/STM32MPU_workspace/manual/busybox/`.
 ```
-cd $HOME/embedded-linux-labs/tinysystem/busybox/
+cd $HOME/STM32MPU_workspace/manual/busybox/
 ```
 
-`350K`.
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
-ls -lh ../nfsroot/bin/busybox
+export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
+```
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+```
+export CROSS_COMPILE=arm-linux-
+```
+3. Additionally, we need to specify which architecture to build for:
+```
+export ARCH=arm
 ```
 
-Then, build BusyBox with shared libraries, and install it again on the target filesystem. Make sure that the system still boots and see how much smaller the busybox executable got.
-
-
+Now we can configure our _BusyBox_ on our ${\color{blue}host \space machine's \space terminal}$:
 ```
 make menuconfig
 ```
@@ -411,17 +420,26 @@ make menuconfig
 In `Settings` submenu:
 * ${\color{red}Disable}$ `Build static binary (no shared libs)` option.
 
-Save it.
+Save and exit.
 
+${\color{blue}host \space machine's \space terminal}$, compile BusyBox:
 ```
-make -j8
+make
 ```
 
+We now install BusyBox to the destination path `../nfsroot/` we set in the `.config` file:
 ```
 make install
 ```
 
-`215K`.
+Recall that we set the installation path to directory `../nfsroot/`. So we locate to it to check.
 ```
-ls -lh ../nfsroot/bin/busybox
+cd ../nfsroot/
 ```
+
+Finally, on your ${\color{blue}host \space machine's \space terminal}$, type the following command to see the size of `busybox` executable.
+```
+ls -lh bin/busybox
+```
+
+The authors' terminal return ``, which is .
