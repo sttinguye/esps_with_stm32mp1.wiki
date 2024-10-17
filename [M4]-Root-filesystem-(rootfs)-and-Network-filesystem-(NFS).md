@@ -124,10 +124,10 @@ The following image shows an example.
 
 ![enable to automount devtmpfs](https://github.com/user-attachments/assets/56522de1-c996-464f-b23b-b9ab0683dd22)
 
+In the authors' case, we did not have to do any changes to _menuconfig_ because the required configurations are already set by default. 
+
 > [!NOTE]
-> In the authors' case, we did not have to do any changes to _menuconfig_ because the required configurations are already set by default. 
->
-> However, if you make any changes, save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
+> However, if that is not the case for you (i.e., you make any changes), save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
 > 
 > Then compile the kernel:
 > ```
