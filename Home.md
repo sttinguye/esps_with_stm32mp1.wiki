@@ -5,7 +5,7 @@
      1.2. STM32MPU Bootchain Overview
 
 2. **Our approach to build embedded Linux system on STM32MP157C-DK2** \
-     2.1. Cross-compile from cross-compiling toolchain \
+     2.1. Cross-compile elements from cross-compiling toolchain \
      2.2. Buildroot \
      2.3. STM32MPU Embedded Software distribution
 
@@ -125,21 +125,28 @@ Therefore, the following is the full bootchain overview. We used the bootchain d
 # 2. Our approach to build embedded Linux system on STM32MP157C-DK2
 
 There are 3 ways to build embedded Linux system on STM32MP157C-DK2 Discovery kit:
-1. Use ST's solution: The [STM32MPU Embedded Software distributions for STM32MP157x-DKx](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions).
+1. Cross-compile elements from cross-compiling toolchain.
 2. Use an _embedded Linux build system_. For example, Buildroot, Yocto/OpenEmbedded, OpenWrt, etc.
-3. Cross-compile manually from cross-compiling toolchain.
+3. Use ST's solution: The [STM32MPU Embedded Software distributions for STM32MP157x-DKx](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions).
 
 In our project we will go through all 3 methods:
-1. _Cross-compile manually_: build crosstool-NG cross-compiling toolchain, cross-compile TF-A BL2 and U-Boot bootloader, cross-compile Linux kernel, setup BusyBox, etc.
+1. _Cross-compile elements from cross-compiling toolchain_: build a cross-compiling toolchain, then use it to cross-compile a bootloader, then Linux kernel, cross-compile BusyBox executable to setup Root filesystem.
 2. For _embedded Linux build system_: we use **Buildroot**.
 3. For ST's solution: we use the **Starter Package**, and **Developer Package** of the **STM32MP157x-DKx - software distributions** with the release [**STM32MPU-Ecosystem-v5.0.0**](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
 
 We have Wiki pages on how to setup for all 3 methods.
 
 
-## 2.1. Cross-compile manually
+## 2.1. Cross-compile elements from cross-compiling toolchain
 
-We used the crosstool-NG cross-compiling toolchain generator to build our cross-compiling toolchain. Then we used it to cross-compile U-Boot, TF-A BL2, Linux kernel. We also setup BusyBox. Please refer to section 3 of this page where we will guide you on how to read this Wiki to replicate our work.
+We used the _crosstool-NG_ cross-compiling toolchain generator to build our cross-compiling toolchain. Then we used it to cross-compile U-Boot, TF-A BL2, Linux kernel, and _BusyBox_ executable.
+
+Additionally, we used Trivial File Transfer Protocol (TFTP) to download the compressed kernel image file and compiled Device Tre Blob to the board. Thereby minimizing plugging the SD card in and out. We also used Network File System (NFS) as an initial _root_ filesystem (_rootfs_) so that we could easily add components to the board only by simply adding the same components on the host machine. We minimize plugging the SD card in and out to avoid errors and reduce development efforts. Finally, we .
+
+This method is greatly inspired by bootlin's [Embedded Linux training](https://bootlin.com/training/embedded-linux/) and the book [Mastering Embedded Linux Programming](https://www.amazon.de/-/en/Mastering-Embedded-Linux-Programming-Simmonds/dp/1784392537) by Frank Vasquez and Chris Simmonds.
+
+Please refer to section 3 of this page where we will guide you on how to read this Wiki to replicate our work.
+
 
 
 ## 2.2. Buildroot
