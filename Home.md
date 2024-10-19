@@ -151,7 +151,9 @@ Please refer to section 3 of this page where we will guide you on how to read th
 
 ## 2.2. Buildroot
 
-We used Buildroot to build everything.
+Buildroot is a set of Makefiles and script that automates the process of download the source code of the different software components, extract them, configure them, build them and install them. It ultimately generates a system image that is ready to be flashed, and which typically contains the bootloader, the Linux kernel image and the root filesystem. It is important to understand that Buildroot itself does not contain the source code for Linux, U-Boot or any other component: it is only a set of scripts/recipes that describes where to download the source code from, and how to build it.
+
+In this guide outlines how to customize and streamline the Buildroot process for building and deploying a Linux system on embedded hardware like STM32MP157-DK2. Here will explain about what Buildroot is, where and which repository is needed to start and then discuss about how to build, configure and flash the system image on to SD card. The build process and important output files will also be mentioned here to give you a good understanding about working with Buildroot.
 
 
 ## 2.3. STM32MPU Embedded Software distribution
