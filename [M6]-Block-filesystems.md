@@ -231,17 +231,23 @@ On your ${\color{green}target}$, check the partitions:
 ~# cat /proc/partitions
 ```
 
+Your ${\color{green}target's \space terminal}$ should return result like the following image.
+
+![6 partitions](https://github.com/user-attachments/assets/17d6383a-a5f6-4ced-817e-fd25e394044d)
+
 You should see 6 partitions of device `mmcblk0`. Again, you may find it confusing that you remember earlier when we partitioned the SD card, we partitioned the device `/dev/sdb` not `/dev/mmcblk0`. Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so they used SD card reader. Hence, on the authors' ${\color{blue}host \space machine}$, the SD card device is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device will **likely** be `/dev/mmcblk0`.
 
-On your ${\color{green}target's \space terminal}$, create a `files` directory:
+Next, we will create a `data` directory on our ${\color{green}target}$ and mount the 6th partition of SD card (partition _data_) on this directory.
+
+On your ${\color{green}target's \space terminal}$, create a `data` directory:
 ```
 ~# cd
-~# mkdir files
+~# mkdir data
 ```
 
 We will mount the 6th partition of device `mmcblk0`, which is partition _data_, on _mount point_ `/files`.
 ```
-~# mount -t ext4 /dev/mmcblk0p6 /files
+~# mount -t ext4 /dev/mmcblk0p6 /data
 ```
 
 Check if the partition is mounted by executing this command:
@@ -250,15 +256,15 @@ Check if the partition is mounted by executing this command:
 ```
 Your ${\color{green}target's \space terminal}$ should return a line `/dev/mmcblk0p6 on /files type ext4 (rw,relatime)`.
 
-Check the contents of `/files`:
+Check the contents of `/data`:
 ```
-~# ls /files
+~# ls /data
 ```
 You should see there are a `lost+found` directory and a text file `textfile.txt`.
 
 Execute this command to see the content of text file `textfile.txt`.
 ```
-~# cat /files/textfile.txt
+~# cat /data/textfile.txt
 ```
 
 Unmount the 6th partition.
@@ -269,8 +275,11 @@ Unmount the 6th partition.
 ```
 
 
+## Mix read-only and read-write filesystems
 
-## Add
+## Store rootfs in a SquashFS image
+
+
 
 ```
 sudo apt install squashfs-tools
