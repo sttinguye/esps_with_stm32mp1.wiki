@@ -267,22 +267,23 @@ Execute this command to see the content of text file `textfile.txt`.
 ~# cat /data/textfile.txt
 ```
 
-Unmount the 6th partition of SD card (partition _data_).
+To unmount the 6th partition of SD card (partition _data_), we can execute these commands:
 ```
 ~# cd
 ~# umount /dev/mmcblk0p6
 ~# sync
 ```
 
+We would like the target to auto-mount `/dev/mmcblk0p6` on directory `/data`. To do this, simply add the line `mount -t ext4 /dev/mmcblk0p6 /data` to `$HOME/STM32MPU_workspace/manual/nfsroot/etc/init.d` file.
+
 
 
 ## Mix read-only and read-write filesystems
 
-It is wise to divide your block storage into:
+It is a good idea to divide your block storage into:
 * A compressed, **read-only** partition such as _SquashFS_ is commonly used for the root filesystem (including binaries and the kernel). The compression helps save space, while the read-only access protects your system against errors and data corruption.
 * A **read-write** partition with a journaled filesystem, such as ext4, is utilized for storing user or configuration data. The journaling feature ensures the integrity of the filesystem following power outages or crashes.
 * RAM storage for temporary files such as _tmpfs_.
-
 
 The following image illustrates the concept. Image source: [bootlin Embedded Linux training](https://bootlin.com/training/embedded-linux/).
 
