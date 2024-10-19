@@ -135,6 +135,12 @@ Now run the command `ls` on both ${\color{blue}host \space machine's \space term
 
 ![both terminal executing ls](https://github.com/user-attachments/assets/66735118-44da-4e2a-b2b9-11049a638d93)
 
+
+
+## Virtual filesystems
+
+Virtual filesystems such as _proc_ and _sysfs_ have existed since the beginning of Linux. We will explain why they are essential elements of Linux in this section.
+
 On your ${\color{green}target's \space terminal}$, enter:
 ```
 ~ # ps
@@ -142,9 +148,11 @@ On your ${\color{green}target's \space terminal}$, enter:
 
 Your ${\color{green}target's \space terminal}$ should return `ps: can't open '/proc': No such file or directory`.
 
-`ps` command uses _proc_ pseudo/virtual filesystem to get information about the running processes within the system. The _proc_ filesystem provides information about the system’ processes, kernel's information, and more. _proc_ filesystem is expected to be mounted on directory `/proc`.
+`ps` command uses _proc_ virtual filesystem to get information about the running processes within the system. The _proc_ filesystem provides information about the system’ processes, kernel's information, and more. _proc_ filesystem is expected to be mounted on directory `/proc`.
 
-The same goes for _sysfs_ pseudo/virtual filesystem, _sysfs_ filesystem shows a representation of the physical devices in the machine. _sysfs_ is expected to be mounted on directory `/sys`.
+The same goes for _sysfs_ virtual filesystem, _sysfs_ filesystem shows a representation of the physical devices in the system. All devices are visible in _sysfs_ filesystem. _sysfs_ is expected to be mounted on directory `/sys`.
+
+Additionally, we need _debugfs_ because it contains debugging information of devices such as `/sys/kernel/debug/pinctrl` for pin-muxing, `/sys/kernel/debug/gpio` for GPIO debugging, and `/sys/kernel/debug/pwm` for PWM debugging. _debugfs_ is expected to be mounted on directory `/sys/kernel/debug`. However, BusyBox has alread created directory `/sys/kernel/debug` for us; we only need to mount _debugfs_ on it.
 
 Therefore, on your ${\color{blue}host \space machine's \space terminal}$, create directory `proc/` and `sys/` under directory `$HOME/STM32MPU_workspace/manual/nfsroot`
 ```
@@ -164,6 +172,11 @@ On your ${\color{green}target's \space terminal}$, mount _sysfs_ on directory `/
 ~ # mount -t sysfs nodev /sys
 ```
 
+On your ${\color{green}target's \space terminal}$, mount _debugfs_ on directory `/sys/kernel/debug`.
+```
+~ # mount -t debugfs debugfs /sys/kernel/debug/
+```
+
 Now wait for about 10 seconds.
 
 On your ${\color{green}target's \space terminal}$, run `ps` command again.
@@ -171,7 +184,7 @@ On your ${\color{green}target's \space terminal}$, run `ps` command again.
 ~ # ps
 ```
 
- This time the terminal should return the running processes like the following image.
+This time the terminal should return the running processes like the following image.
 
 ![ps command result](https://github.com/user-attachments/assets/7ec891c7-1001-4303-8d92-1a49fbf34306)
 
@@ -326,6 +339,7 @@ Our startup script is a good place to put initialization commands, for example, 
 #!/bin/sh
 mount -t proc nodev /proc
 mount -t sysfs nodev /sys
+mount -t debugfs debugfs /sys/kernel/debug/
 ```
 
 To save and exit, press the keyboard combination `[Ctrl] + [x]`. Terminal will ask yer or no, type "y" and press `[Enter]`.
