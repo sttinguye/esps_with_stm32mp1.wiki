@@ -309,44 +309,58 @@ sudo mksquashfs nfsroot/ nfsroot.sqfs -noappend
 ```
 Option `-noappend` makes `mksquashfs` create the image from scratch rather than appending to it.
 
-We can mount the _SquashFS_ filesystem image on our ${\color{blue}host \space machine}$ to have a look at it.
+We can mount the _SquashFS_ filesystem image on our ${\color{blue}host \space machine}$ to have a look at it. Note that we have to use the absolute path to `nfsroot.sqfs`.
 ```
-mount -o loop nfsroot.sqfs /mnt
+sudo mount -o loop /home/<user>/STM32MPU_workspace/manual/nfsroot.sqfs /mnt
+```
+Replace `<user>` by your ${\color{blue}host \space machine}$'s username. In the authors' case, we typed `sudo mount -o loop /home/tin/STM32MPU_workspace/manual/nfsroot.sqfs /mnt`
+
+Go to _mount point_ `/mnt` to check.
+```
+cd /mnt
+ls
 ```
 
+You should see the terminal displays contents just like our original `nfsroot` directory.
 
+Now, we un-mount the_SquashFS_ filesystem image.
 ```
-
+sudo umount /home/<user>/STM32MPU_workspace/manual/nfsroot.sqfs
 ```
+Replace `<user>` by your ${\color{blue}host \space machine}$'s username. In the authors' case, we typedn `sudo umount /home/tin/STM32MPU_workspace/manual/nfsroot.sqfs`
 
+**Shutdown your ${\color{green}target}$, use `halt` command. Plug the SD card out of your ${\color{green}target}$, then plug the SD card into your ${\color{blue}host \space machine}$**.
+
+On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device `/dev/sdb`:
 ```
 sudo umount /dev/sdb*
 ```
 
+Write the `nfsroot.sqfs` _SquashFS_ image file into the 5th partition of the SD card (partition _rootfs_).
 ```
+cd $HOME/STM32MPU_workspace/manual/
 sudo dd if=nfsroot.sqfs of=/dev/sdb5 bs=1M conv=fdatasync
 ```
 
+Run these commands before plugging the SD card out.
 ```
 sudo sync
 sudo umount /dev/sdb*
 sudo eject /dev/sdb
 ```
 
+**Plug the SD card out of your ${\color{blue}host \space machine}$, then plug the SD card into your ${\color{green}target}$**.
+
+
+### Use the SquashFS partition as root filesystem
+
+Power on your ${\color{green}target}$. However, when the U-Boot starts up, spam the combination `[Ctrl + [C]` immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
+
+Recall that to make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use U-Boot environment variable `bootargs`. Our **kernel command line** to specify NFS to be our root filesystem is `root=/dev/nfs`.
+
+We can confirm this by entering: (on your ${\color{green}target's \space terminal}$)
 ```
-sudo mount -t ext4 /dev/sdb6 /mnt/usbkey
-ls /mnt/usbkey/
-```
-
-
-### Store rootfs in a SquashFS image
-
-
-
-```
-```
-
-```
+STM32MP> printenv bootargs
 ```
 
 ```
