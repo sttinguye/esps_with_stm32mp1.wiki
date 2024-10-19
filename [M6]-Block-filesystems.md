@@ -326,11 +326,12 @@ You should see the terminal displays contents just like our original `nfsroot` d
 
 Now, we un-mount the_SquashFS_ filesystem image.
 ```
-sudo umount /home/<user>/STM32MPU_workspace/manual/nfsroot.sqfs
+cd
+sudo umount /home/tin/STM32MPU_workspace/manual/nfsroot.sqfs
 ```
-Replace `<user>` by your ${\color{blue}host \space machine}$'s username. In the authors' case, we typedn `sudo umount /home/tin/STM32MPU_workspace/manual/nfsroot.sqfs`
+Replace `tin` by your ${\color{blue}host \space machine}$'s username.
 
-**Shutdown your ${\color{green}target}$, use `halt` command. Plug the SD card out of your ${\color{green}target}$, then plug the SD card into your ${\color{blue}host \space machine}$**.
+**Shutdown your ${\color{green}target}$ by using `halt` command then power off. Plug the SD card out of your ${\color{green}target}$, then plug the SD card into your ${\color{blue}host \space machine}$**.
 
 On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device `/dev/sdb`:
 ```
@@ -355,7 +356,7 @@ sudo eject /dev/sdb
 
 ### Use the SquashFS partition as root filesystem
 
-Power on your ${\color{green}target}$. However, when the U-Boot starts up, spam the combination `[Ctrl + [C]` immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
+Power on your ${\color{green}target}$. However, when the U-Boot starts up, spam the combination `[Ctrl + [C]` on your ${\color{green}target's \space terminal}$ immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
 
 Recall that to make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use U-Boot environment variable `bootargs`. Our **kernel command line** to specify NFS to be our root filesystem is `root=/dev/nfs`.
 
@@ -364,13 +365,21 @@ We can confirm this by entering: (on your ${\color{green}target's \space termina
 STM32MP> printenv bootargs
 ```
 
-```
-```
-
-```
+Your ${\color{green}target's \space terminal}$ should display something like:
 ```
 
 ```
+
+Drag the window of your ${\color{green}target's \space terminal}$ to very long like the following image.
+
+
+
+```
+STM32MP> editenv bootargs
+```
+
+```
+
 ```
 
 ```
