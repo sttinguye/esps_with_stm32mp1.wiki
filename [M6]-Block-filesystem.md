@@ -4,6 +4,15 @@ So far, we have been using TFTP protocol to download Linux kernel to our ${\colo
 
 ## Setup
 
+We startup the ${\color{green}target}$:
+1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
+```
+picocom -b 115200 /dev/ttyACM0
+```
+3. We obtain a ${\color{green}target's \space terminal}$.
+4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
+
 First we make sure that _SquashFS_ and _ext4_ are enabled in our Linux kernel.
 
 There are generally 2 ways to check: check from ${\color{green}target}$, and check from ${\color{blue}host \space machine}$.
@@ -81,13 +90,22 @@ In the authors' case, we did not have to change anything because _SquashFS_ and 
 > ```
 > ls -l /srv/tftp/
 > ```
-> Finally, check the command `cat /proc/filesystem` on your ${\color{green}target}$.
+>
+> Finally, reset ${\color{green}target}$ then check the command `cat /proc/filesystem` again.
 
 
 
 ## Add partitions to our SD card
 
-Recall in [previous section where we partition our SD card for the first time](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#partition-the-sd-card), we partition our SD card into 4 partitions: fsbl1, fsbl2, fip, and bootfs.
+Recall in [previous section where we partition our SD card for the first time](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#partition-the-sd-card), we partition our SD card into 4 partitions: _fsbl1_, _fsbl2_, _fip_, and _bootfs_:
+* **TF-A BL2** (FSBL) is stored in partition _fsbl1_.
+* **TF-A BL2** is also duplicated in partition _fsbl2_. The reason for this is described in [previous section](* TF-A BL2 (FSBL) is stored in partition _fsbl1_.).
+* **U-Boot** (SSBL) and SP_MIN (BL32) are stored in partition _fip_.
+* **U-Boot** _Environment Variables_ are stored in partition _bootfs_.
+
+Now, we will add the 5th and 6th partition: _rootfs_, _data_:
+* _rootfs_, as the name suggests, stores root filesystem.
+* _data_ stores the rest.
 
 Plug the SD card out of your ${\color{green}target}$ and plug it into your ${\color{blue}host \space machine}$.
 
@@ -118,44 +136,76 @@ We verify by running
 (parted) print
 ```
 
+Your terminal should print the following:
+
+
+
 Quit `parted` program:
 ```
-(parted) print
+(parted) quit
 ```
 
-Next, on your ${\color{blue}host \space machine's \space terminal}$, create an empty _ext4_ filesystem on the sixth partition of the SD card:
+Next, on your ${\color{blue}host \space machine's \space terminal}$, create an empty _ext4_ filesystem on the sixth partition (partition _data_) of the SD card:
 ```
 sudo mkfs.ext4 -L data -E nodiscard /dev/sdb6
 ```
 * option `-L data` sets the label `data` for the filesystem.
 * option `-E nodiscard` tells `mkfs.ext4` to **not** attempt to discard blocks at _mkfs_ time. 
 
+Now, we will test our partition _data_ (_ext4_ filesystem) by copying a simple text file to it.
+
+When you want to copy a typical file, which is not a filesystem image, to a filesystem, you must mount the filesystem:
+* <ins>Step 1</ins>: create a _mount point_ on our ${\color{blue}host \space machine}$ if you have not done so.
 ```
 sudo mkdir /mnt
-sudo mkdir /mnt/usbkey/
+sudo mkdir /mnt/usbkey
+```
+* <ins>Step 2</ins>: mount our 6th partition (partition _data_) on `/mnt/usbkey/`.
+```
 sudo mount -t ext4 /dev/sdb6 /mnt/usbkey
-ls /mnt/usbkey/
 ```
 
+The contents of _mount point_ `/mnt/usbkey` reflect the contents of partition _data_ (_ext4_ filesystem).
+
+We create a simple text file on partition _data_:
 ```
 cd /mnt/usbkey
 sudo nano textfile.txt
 ```
 
+Put a simple "hello world!" text in it. 
 ```
 hello world!
 ```
+To save and exit, press the keyboard combination `[Ctrl] + [x]`. Terminal will ask yer or no, type "y" and press `[Enter]`.
 
+Check content of partition _data_.
+```
+ls /mnt/usbkey/
+cat /mnt/usbkey/textfile.txt
+```
 
+Unmount partition _data_, which is the 6th partition.
+```
+sudo umount /dev/sdb6
+```
+
+Run these commands before plugging the SD card reader out.
 ```
 sudo sync
 sudo umount /dev/sdb*
 sudo eject /dev/sdb
 ```
 
+On your ${\color{green}target}$, check the partitions:
 ```
 ~# cat /proc/partitions
 ```
+
+
+
+
+
 
 ```
 sudo apt install squashfs-tools
