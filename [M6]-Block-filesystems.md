@@ -267,7 +267,7 @@ Execute this command to see the content of text file `textfile.txt`.
 ~# cat /data/textfile.txt
 ```
 
-Unmount the 6th partition.
+Unmount the 6th partition of SD card (partition _data_).
 ```
 ~# cd
 ~# umount /dev/mmcblk0p6
@@ -275,22 +275,48 @@ Unmount the 6th partition.
 ```
 
 
+
 ## Mix read-only and read-write filesystems
 
-## Store rootfs in a SquashFS image
+It is wise to divide your block storage into:
+* A compressed, **read-only** partition such as _SquashFS_ is commonly used for the root filesystem (including binaries and the kernel). The compression helps save space, while the read-only access protects your system against errors and data corruption.
+* A **read-write** partition with a journaled filesystem, such as ext4, is utilized for storing user or configuration data. The journaling feature ensures the integrity of the filesystem following power outages or crashes.
+* RAM storage for temporary files such as _tmpfs_.
 
 
+The following image illustrates the concept. Image source: [bootlin Embedded Linux training](https://bootlin.com/training/embedded-linux/).
 
+![mix read-only and read-write filesystems](https://github.com/user-attachments/assets/9722fcff-0d5a-4110-8918-c0f965bf298d)
+
+
+### Create SquashFS filesystem
+
+First, we need to install `squashfs-tools` package. 
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 sudo apt install squashfs-tools
 ```
 
+We must create an _SquashFS_ image out of an existing directory because _SquashFS_ filesystem is read-only. Hence, creating an empty _SquashFS_ filesystem is useless.
+
+Therefore, we will store our root filesystem in a _SquashFS_ filesystem in the 5th partition of the SD card (partition _rootfs_).
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-cd $HOME/esps_ws/tinysystem/
+cd $HOME/STM32MPU_workspace/manual/
+sudo mksquashfs nfsroot/ nfsroot.sqfs -noappend
+```
+Option `-noappend` makes `mksquashfs` create the image from scratch rather than appending to it.
+
+We can mount the _SquashFS_ filesystem image on our ${\color{blue}host \space machine}$ to have a look at it.
+```
+mount -o loop nfsroot.sqfs /mnt
 ```
 
+
 ```
-sudo mksquashfs nfsroot nfsroot.sqfs
+
 ```
 
 ```
@@ -312,8 +338,10 @@ sudo mount -t ext4 /dev/sdb6 /mnt/usbkey
 ls /mnt/usbkey/
 ```
 
-```
-```
+
+### Store rootfs in a SquashFS image
+
+
 
 ```
 ```
