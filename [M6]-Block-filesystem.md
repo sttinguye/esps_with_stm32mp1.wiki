@@ -13,15 +13,18 @@ picocom -b 115200 /dev/ttyACM0
 3. We obtain a ${\color{green}target's \space terminal}$.
 4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
 
+
+
+## Check what filesystems are enabled
+
 First we make sure that _SquashFS_ and _ext4_ are enabled in our Linux kernel.
 
-There are generally 2 ways to check: check from ${\color{green}target}$, and check from ${\color{blue}host \space machine}$.
+There are generally 2 ways to check what filesystems are enabled: check from ${\color{green}target}$, and check from ${\color{blue}host \space machine}$.
 
 1. Checking from ${\color{green}target}$ is straightforward:
 ```
 ~ # cat /proc/filesystem
 ```
-
 Find `squashfs` and `ext4` in the texts the terminal returns. You can also use `cat /proc/filesystem | grep squashfs` to find faster.
 
 2. Checking from ${\color{blue}host \space machine}$ requires more steps.
@@ -99,19 +102,35 @@ In the authors' case, we did not have to change anything because _SquashFS_ and 
 
 Recall in [previous section where we partition our SD card for the first time](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#partition-the-sd-card), we partition our SD card into 4 partitions: _fsbl1_, _fsbl2_, _fip_, and _bootfs_:
 * **TF-A BL2** (FSBL) is stored in partition _fsbl1_.
-* **TF-A BL2** is also duplicated in partition _fsbl2_. The reason for this is described in [previous section](* TF-A BL2 (FSBL) is stored in partition _fsbl1_.).
+* TF-A BL2 is also duplicated in partition _fsbl2_. The reason for this is described in [previous section](* TF-A BL2 (FSBL) is stored in partition _fsbl1_.).
 * **U-Boot** (SSBL) and SP_MIN (BL32) are stored in partition _fip_.
-* **U-Boot** _Environment Variables_ are stored in partition _bootfs_.
+* _U-Boot Environment Variables_ are stored in partition _bootfs_.
+
+We can easily check this on our ${\color{green}target}$:
+```
+~# cat /proc/partitions
+```
+
+Your ${\color{green}target's \space terminal}$ should return like the following image:
+
+![image](https://github.com/user-attachments/assets/350f896a-bcfc-4740-8f14-59b1e6b50631)
+
+`mmcblk0` is the entire SD card device. `mmcblk0p1` is the first partition of `mmcblk0` and so on.
 
 Now, we will add the 5th and 6th partition: _rootfs_, _data_:
 * _rootfs_, as the name suggests, stores root filesystem.
 * _data_ stores the rest.
 
+On your ${\color{green}target's \space terminal}$, shutdown the ${\color{green}target}$:
+```
+~# halt
+```
+
 Plug the SD card out of your ${\color{green}target}$ and plug it into your ${\color{blue}host \space machine}$.
 
-Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so we used SD card reader. Hence our SD device shown on Ubuntu 22.04 is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device shown on Ubuntu 22.04 will **likely** be `/dev/mmcblk0`.
+Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so we used SD card reader. Hence our SD card device is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device will **likely** be `/dev/mmcblk0`.
 
-On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions:
+On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device is `/dev/sdb`:
 ```
 sudo umount /dev/sdb*
 ```
@@ -138,7 +157,7 @@ We verify by running
 
 Your terminal should print the following:
 
-
+![parted program print result](https://github.com/user-attachments/assets/487bb904-2942-4f80-98b7-21cf9aa293dc)
 
 Quit `parted` program:
 ```
@@ -182,11 +201,17 @@ To save and exit, press the keyboard combination `[Ctrl] + [x]`. Terminal will a
 Check content of partition _data_.
 ```
 ls /mnt/usbkey/
+```
+You should see there are `lost+found` directory and the text file `textfile.txt`.
+
+Execute this command to see the content of text file `textfile.txt`.
+```
 cat /mnt/usbkey/textfile.txt
 ```
 
 Unmount partition _data_, which is the 6th partition.
 ```
+cd
 sudo umount /dev/sdb6
 ```
 
@@ -197,15 +222,43 @@ sudo umount /dev/sdb*
 sudo eject /dev/sdb
 ```
 
+Plug the SD card out of your ${\color{blue}host \space machine}$, and plug it in your ${\color{green}target}$. Power on your ${\color{green}target}$.
+
 On your ${\color{green}target}$, check the partitions:
 ```
 ~# cat /proc/partitions
 ```
 
+You should see 6 partitions of device `mmcblk0`.
+
+On your ${\color{green}target's \space terminal}$, create a `files` directory:
+```
+~# cd
+~# mkdir files
+```
+
+We will mount the 6th partition of device `mmcblk0`, which is partition _data_, on _mount point_ `/files`.
+```
+~# mount -t ext4 /dev/mmcblk0p6 /files
+```
+
+Check the result:
+```
+~# mount
+```
+
+Check the result:
+```
+~# ls /files
+```
+
+Check the result:
+```
+~# cat /files/textfile.txt
+```
 
 
-
-
+## Add
 
 ```
 sudo apt install squashfs-tools
