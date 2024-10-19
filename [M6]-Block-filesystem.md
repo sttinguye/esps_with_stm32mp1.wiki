@@ -117,6 +117,8 @@ Your ${\color{green}target's \space terminal}$ should return like the following 
 
 `mmcblk0` is the entire SD card device. `mmcblk0p1` is the first partition of `mmcblk0` and so on.
 
+You may find it confusing that you remember earlier when we partition the SD card, we partitioned the device `/dev/sdb` not `/dev/mmcblk0`. Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so we used SD card reader. Hence, on the authors' ${\color{blue}host \space machine}$, our SD card device is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device will **likely** be `/dev/mmcblk0`.
+
 Now, we will add the 5th and 6th partition: _rootfs_, _data_:
 * _rootfs_, as the name suggests, stores root filesystem.
 * _data_ stores the rest.
@@ -229,7 +231,7 @@ On your ${\color{green}target}$, check the partitions:
 ~# cat /proc/partitions
 ```
 
-You should see 6 partitions of device `mmcblk0`.
+You should see 6 partitions of device `mmcblk0`. Again, you may find it confusing that you remember earlier when we partitioned the SD card, we partitioned the device `/dev/sdb` not `/dev/mmcblk0`. Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so they used SD card reader. Hence, on the authors' ${\color{blue}host \space machine}$, the SD card device is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device will **likely** be `/dev/mmcblk0`.
 
 On your ${\color{green}target's \space terminal}$, create a `files` directory:
 ```
@@ -242,20 +244,30 @@ We will mount the 6th partition of device `mmcblk0`, which is partition _data_, 
 ~# mount -t ext4 /dev/mmcblk0p6 /files
 ```
 
-Check the result:
+Check if the partition is mounted by executing this command:
 ```
 ~# mount
 ```
+Your ${\color{green}target's \space terminal}$ should return a line `/dev/mmcblk0p6 on /files type ext4 (rw,relatime)`.
 
-Check the result:
+Check the contents of `/files`:
 ```
 ~# ls /files
 ```
+You should see there are a `lost+found` directory and a text file `textfile.txt`.
 
-Check the result:
+Execute this command to see the content of text file `textfile.txt`.
 ```
 ~# cat /files/textfile.txt
 ```
+
+Unmount the 6th partition.
+```
+~# cd
+~# umount /dev/mmcblk0p6
+~# sync
+```
+
 
 
 ## Add
