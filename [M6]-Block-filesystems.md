@@ -479,4 +479,23 @@ STM32MP> load mmc 0:4 0xc2000000 zImage
 STM32MP> load mmc 0:4 0xc4000000 stm32mp157c-dk2.dtb
 STM32MP> bootz 0xc2000000 - 0xc4000000
 ```
+Your kernel should be booted as normal.
 
+We are now ready to boot our ${\color{green}target}$ entirely from SD card.
+
+**Press RESET button of the ${\color{green}target}$. When the U-Boot starts up, spam the combination `[Ctrl + [C]` on your ${\color{green}target's \space terminal}$ immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.**
+
+However, we need to save our `bootcmd` where we configured it to download files via TFTP because it may become handy in the future.
+```
+STM32MP> setenv bootcmdtftp ${bootcmd}
+```
+
+Now we modify our `bootcmd` _U-Boot environment variable_ to make it boot everything from SD card.
+```
+STM32MP> editenv bootcmd
+```
+
+Modify it to be like the following.
+```
+
+```
