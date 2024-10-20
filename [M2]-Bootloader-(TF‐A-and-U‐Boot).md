@@ -10,7 +10,7 @@ We will get, configure, compile, and install **TF-A**, which includes TF-A BL2 a
 
 ## Set up
 
-On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory
+On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory.
 ```
 cd $HOME/STM32MPU_workspace/manual
 ```
@@ -411,12 +411,7 @@ Finally, plug out the SD card.
 
 Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$ (STM32MP157C-DK2 board).
 
-Connect a 5V-3A power supply into the `PWR_IN` port of the ${\color{green}target}$.
-
-On our ${\color{blue}host \space machine}$, run the following command to see things via serial console.
-```
-picocom -b 115200 /dev/ttyACM0
-```
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence).
 
 > [!TIP]
 > You can open a second terminal window to run the `picocom -b 115200 /dev/ttyACM0` command, so that you use the first terminal window as a ${\color{blue}host \space machine's \space terminal}$ and use the second terminal/window session as a ${\color{green}target's \space terminal}$. The following image demonstrates the concept.
