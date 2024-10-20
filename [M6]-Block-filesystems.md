@@ -128,11 +128,11 @@ On your ${\color{green}target's \space terminal}$, shutdown the ${\color{green}t
 ~# halt
 ```
 
-Plug the SD card out of your ${\color{green}target}$ and plug it into your ${\color{blue}host \space machine}$.
+**Shutdown your ${\color{green}target}$ by using `halt` command then powering it off. Plug the SD card out of your ${\color{green}target}$ and plug the SD card into your  ${\color{blue}host \space machine}$**
 
 Recall that the authors' ${\color{blue}host \space machine}$ does not have SD card slot, so we used SD card reader. Hence our SD card device is `/dev/sdb`. If your ${\color{blue}host \space machine}$ has a SD card slot, then your SD device will **likely** be `/dev/mmcblk0`.
 
-On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device is `/dev/sdb`:
+On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device `/dev/sdb`:
 ```
 sudo umount /dev/sdb*
 ```
@@ -367,23 +367,116 @@ STM32MP> printenv bootargs
 
 Your ${\color{green}target's \space terminal}$ should display something like:
 ```
-
+bootargs=console=ttySTM0,115200 root=/dev/nfs ip=<target's IP> nfsroot=<host's IP>:/home/<user>/STM32MPU_workspace/manual/nfsroot,nfsvers=3,tcp rw
 ```
 
-Drag the window of your ${\color{green}target's \space terminal}$ to very long like the following image.
+Drag the window of your ${\color{green}target's \space terminal}$ to lengthen it in horizontal direction like the following image.
 
+![long target's terminal](https://github.com/user-attachments/assets/378cec6c-6910-430c-9c9e-2bf76f1dbb07)
 
+The reason is that we will edit _U-Boot environment variable_ `bootargs`. Since the content of `bootargs` is quite long and ${\color{green}target's \space terminal}$ will tend to behave strange when it cannot displays all content on 1 line, we need to lengthen the terminal's window in horizontal direction to avoid errors.
 
+On your ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> editenv bootargs
 ```
 
+Edit `bootargs` like the following and hit `[Enter]`:
+```
+console=ttySTM0,115200 root=/dev/mmcblk0p5 rootwait
+```
+* The option `rootwait` tells the kernel to wait for the SD card to be initialized before actually mounting the root filesystem because SD cards are detected asynchronously by the kernel and the kernel might mount root filesystem too early. 
+
+Check to confirm:
+```
+STM32MP> printenv bootargs
 ```
 
+Your ${\color{green}target's \space terminal}$ should print:
+```
+bootargs=console=ttySTM0,115200 root=/dev/mmcblk0p5 rootwait
 ```
 
+Always remember to save:
 ```
+STM32MP> saveenv
 ```
 
+**Reset the ${\color{green}target}$ by pressing the RESET button**. Check if our Linux kernel boots.
+
+On your ${\color{green}target's \space terminal}$, enter
 ```
+~ # mkdir test
 ```
+
+Your ${\color{green}target's \space terminal}$ should return `mkdir: can't create directory 'test': Read-only file system`.
+
+
+
+## Put a complete system in the SD card
+
+Recall that we use TFTP to download compressed kernel image `zImage` and ${\color{green}target}$'s Device Tree Blob (DTB) from ${\color{blue}host \space machine}$ to ${\color{green}target}$. Now we are going to put Linux kernel and DTB into the SD card and load them.
+
+
+### Copy the Linux kernel and DTB to SD card
+
+Recall [when we partitioned the SD card](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#partition-the-sd-card), we used the 4th partition (partition _bootfs_) to store _U-Boot environment variables_. So we are going to put the Linux kernel and DTB into partition _bootfs_ and load them from there.
+
+**Shutdown your ${\color{green}target}$ by using `halt` command then powering it off. Plug the SD card out of your ${\color{green}target}$ and plug the SD card into your  ${\color{blue}host \space machine}$**
+
+On your ${\color{blue}host \space machine's \space terminal}$, run this command to un-mount all partitions of SD card device `/dev/sdb`:
+```
+sudo umount /dev/sdb*
+```
+
+We are going to copy the compressed kernel image `zImage` and DTB `stm32mp157c-dk2.dtb` from `/srv/tftp` directory to the 4th partition (partition _bootfs_) of SD card.
+
+Remember to mount the partition first.
+```
+sudo mount -t ext4 /dev/sdb4 /mnt/usbkey
+```
+
+Now we copy the files.
+```
+sudo cp /srv/tftp/zImage /srv/tftp/stm32mp157c-dk2.dtb /mnt/usbkey
+```
+
+Check the contents.
+```
+ls /mnt/usbkey
+```
+You should see the files we just copied to.
+
+Unmount partition _bootfs_, which is the 4th partition.
+```
+cd
+sudo umount /dev/sdb4
+```
+
+Run these commands before plugging the SD card reader out.
+```
+sudo sync
+sudo umount /dev/sdb*
+sudo eject /dev/sdb
+```
+
+**Plug the SD card out of your ${\color{blue}host \space machine}$, then plug the SD card into your ${\color{green}target}$**.
+
+
+### Load Linux kernel and DTB from SD card
+
+Power on your ${\color{green}target}$. However, when the U-Boot starts up, spam the combination `[Ctrl + [C]` on your ${\color{green}target's \space terminal}$ immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
+
+On your ${\color{green}target's \space terminal}$, enter:
+```
+STM32MP> ls mmc 0:4
+```
+You should see the _U-Boot environment variables_ file `uboot.env`, Linux kernel compressed image file `zImage`, and DTB `stm32mp157c-dk2.dtb`.
+
+Now we will try to load kernel and DTB from our SD card.
+```
+STM32MP> load mmc 0:4 0xc2000000 zImage
+STM32MP> load mmc 0:4 0xc4000000 stm32mp157c-dk2.dtb
+STM32MP> bootz 0xc2000000 - 0xc4000000
+```
+
