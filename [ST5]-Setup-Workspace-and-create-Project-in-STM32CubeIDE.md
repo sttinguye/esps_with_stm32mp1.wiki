@@ -110,7 +110,7 @@ Click `No (Possibly later)`.
 
 
 
-# 2. 
+# 2. Setup OpenSTLinux
 
 ![Setup OpenSTLinux](https://github.com/user-attachments/assets/0ed1cd9c-83ad-416a-a5db-6c9064cd613e)
 
@@ -124,9 +124,8 @@ Click `No (Possibly later)`.
 
 ![review license](https://github.com/user-attachments/assets/ab856f35-2a4f-41c6-8f1a-7b66d80869b0)
 
-
 ![locate the package](https://github.com/user-attachments/assets/3c7698b1-ad66-42ad-9c1a-5db7f9432df4)
 
-`/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`
+Path is `/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
 Done
