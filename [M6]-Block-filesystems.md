@@ -500,4 +500,15 @@ Modify it to be like the following.
 load mmc 0:4 0xc2000000 zImage; load mmc 0:4 0xc4000000 stm32mp157c-dk2.dtb; bootz 0xc2000000 - 0xc4000000
 ```
 
+Check:
+```
+STM32MP> printenv bootcmdtftp
+STM32MP> printenv bootcmd
+```
+
+Finally, save it:
+```
+STM32MP> saveenv
+```
+
 Check one last time and we are finished!
