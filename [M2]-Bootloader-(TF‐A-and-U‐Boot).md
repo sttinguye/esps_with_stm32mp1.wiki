@@ -2,9 +2,9 @@ Recall from [earlier section about STM32MPU bootchain overview](https://github.c
 
 Furthermore, since the birth of TF-A, ARM also have their own terms, the 4 bootloader stages (for `AArch32` processor): **BL1**, **BL2**, **BL32**, and **BL33**.
 
-In this page, we use the term **FSBL** and **TF-A BL2** interchangeably. Also, the term **SSBL**, **U-Boot**, and **BL33** are used interchangeably.
+In our project, we used **TF-A BL2** as **FSBL** (a.k.a BL2). Also, We used **U-Boot** as **SSBL** (a.k.a BL33).
 
-We will configure and install **TF-A**, which includes TF-A BL2 and BL32 (SP_MIN), and **U-Boot** in this page.
+We will get, configure, compile, and install **TF-A**, which includes TF-A BL2 and SP_MIN (BL32), and **U-Boot**.
 
 
 
@@ -59,6 +59,21 @@ picocom -b 115200 /dev/ttyACM0
 ```
 
 You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
+
+
+
+## Target startup sequence 
+
+After completing the above section, we have a complete ${\color{green}target}$ startup sequence to obtain ${\color{green}target's \space terminal}$.
+
+We startup the ${\color{green}target}$ and obtain ${\color{green}target's \space terminal}$:
+1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
+```
+picocom -b 115200 /dev/ttyACM0
+```
+3. We obtain a ${\color{green}target's \space terminal}$.
+4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
 
 
 
@@ -123,9 +138,9 @@ Now we will go to into some submenus to configure our toolchain.
 
 In `Environment` submenu, we will configure U-Boot so that it stores its environment inside a file called `uboot.env` in an ext4 filesystem:
 
-* ${\color{red}disable}$ `Environment is not stored`. We want changes to variables to be saved.
+* ${\color{red}disable}$ `Environment is not stored`. We want changes to _U-Boot environment variables_ to be saved.
   
-* ${\color{green}enable}$ `Environment is in a EXT4 filesystem`.
+* ${\color{green}enable}$ `Environment is in a EXT4 filesystem`. This option means that we will store our _U-Boot environment variables_ in an EXT4 filesystem. Later when we partition our SD card, we will create one EXT4 partition and store _U-Boot environment variables_ to it.
   
 * ${\color{red}disable}$ options for other storage:
   * `Environment is in an MMC device`
@@ -136,9 +151,9 @@ The following image shows example.
 
 ![sample 1](https://github.com/user-attachments/assets/b05a845d-6c54-4f46-8e33-68f05257d5e8)
 
-* look for option `Name of the block device for the environment`, modify it to be `mmc`.
+* look for option `Name of the block device for the environment`, modify it to be `mmc`. `mmc` here means `<interface>` for SD card device. For example, `usb` would mean `<interface>` for USB device. Hence, this option means that we store _U-Boot environment variables_ in a SD card.
   
-* look for option `Device and partition for where to store the environment in EXT4`, modify it to be `0:4`.
+* look for option `Device and partition for where to store the environment in EXT4`, modify it to be `0:4`. We know that we store our _U-Boot environment variables_ in a SD card, but the question is store in which partition of which device (device 0 or device 1). `0:4` is based on the formula `<dev[:part]>`. `dev` means device number, so `0` means device number 0. `part` means partition number, so `4` means partition number 4. Hence, option `0:4` and `mmc` means that we store _U-Boot environment variables_ in the 4th partition of the first SD card device (SD card device 0). This is a foreshadow of what we will do next in the section where we partition our SD card into 4 partitions and the 4th partition is preserved for _U-Boot environment variables_.
   
 * look for option `Name of the EXT4 file to use for the environment`, modify it to be `/uboot.env`. In the author's case, it already has that name but your case may or may not the same.
 
@@ -236,7 +251,7 @@ We will also make a copy of our FSBL and put it into partition _fsbl2_ because t
 
 Partition _fip_ stores our SSBL, which is U-Boot, and SP_MIN (BL32).
 
-Finally, we will **temporarily** use partition _bootfs_ to store our U-Boot Environment Variables. We will change this in the following pages.
+Finally, we will to store our _U-Boot Environment Variables_ in partition _bootfs_. We will add Linux kernel and Device Tree Blob (DTB) to partition _bootfs_ in the following pages.
 
 Plug in the microSD card into your ${\color{blue}host \space machine}$.
 
@@ -405,7 +420,9 @@ picocom -b 115200 /dev/ttyACM0
 
 > [!TIP]
 > You can open a second terminal window to run the `picocom -b 115200 /dev/ttyACM0` command, so that you use the first terminal window as a ${\color{blue}host \space machine's \space terminal}$ and use the second terminal/window session as a ${\color{green}target's \space terminal}$. The following image demonstrates the concept.
+>
 >![open a 2nd terminal window](https://github.com/user-attachments/assets/6b577471-4bae-4fdd-92f5-4aed7bde1b20)
+>
 >![two terminal sessions](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09c1d44d-a619-41bc-8ca1-636124e551c9)
 
 > [!IMPORTANT]
@@ -619,6 +636,18 @@ The ${\color{green}target's \space terminal}$ should print configuration setting
 ## Explore the U-Boot environment
 
 Now we can explore some commands of the U-Boot Shell.
+
+${\color{green}target's \space terminal}$, enter this command to show partition table.
+```
+STM32MP> mmc part
+```
+You should see the 4 partitions and their labels.
+
+${\color{green}target's \space terminal}$, enter this command to list .
+```
+STM32MP> ls mmc 0:4
+```
+You should see the file `uboot.env`; this is the file that store _U-Boot environment variables_.
 
 On ${\color{green}target's \space terminal}$, type:
 ```
