@@ -5,9 +5,9 @@ There are many methods the _rootfs_ can be mounted:
 * _initramfs_.
 * NFS (Network File System) protocol.
 
-Due to the fact that plugging out SD card, plugging it into the ${\color{blue}host \space machine}$, flashing it again, and plugging it back to the ${\color{green}target}$ are no fun and very prone to errors, we will temporarily use NFS protocol to mount our _rootfs_. We will change this in the following pages.
+Due to the fact that plugging the SD card out of ${\color{green}target}$, plugging it into the ${\color{blue}host \space machine}$, flashing it, and plugging it back to the ${\color{green}target}$ are no fun and very prone to errors, we will temporarily use NFS protocol to mount our _rootfs_ and add components to our _rootfs_. After we test our_rootfs_, we will create a partition of our SD card and put our _rootfs_ into it and then boot the ${\color{green}target}$ entirely from SD card. For now, we setup and use NFS in this page.
 
-The following diagram illustrates how NFS work.
+The following diagram illustrates how NFS works.
 
 ![NFS protocol](https://github.com/user-attachments/assets/3e068e9e-9939-4026-9d3a-f573cbbd2055)
 
@@ -82,18 +82,15 @@ cd $HOME/STM32MPU_workspace/manual/kernel/linux/
 ```
 
 Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
-
-Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
-
-Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
-
-Additionally, we need to specify which architecture the kernel will build for:
+3. Additionally, we need to specify which architecture to build for:
 ```
 export ARCH=arm
 ```
@@ -124,7 +121,7 @@ The following image shows an example.
 
 ![enable to automount devtmpfs](https://github.com/user-attachments/assets/56522de1-c996-464f-b23b-b9ab0683dd22)
 
-In the authors' case, we did not have to do any changes to _menuconfig_ because the required configurations are already set by default. 
+**In the authors' case, we did not have to do any changes to _menuconfig_ because the required configurations are already set by default. **
 
 > [!NOTE]
 > However, if that is not the case for you (i.e., you make any changes), save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
@@ -156,16 +153,7 @@ Recall that we have automated the booting steps by setting the _U-Boot environme
 
 Now we will boot the kernel again but this time we specify the **kernel command line** `root=...` to use our NFS root filesystem in directory `/home/tin/STM32MPU_workspace/manual/nfsroot`.
 
-Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port.
-
-Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
-```
-picocom -b 115200 /dev/ttyACM0
-```
-
-Now, we obtain a ${\color{green}target's \space terminal}$.
-
-Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port.
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
 
 When the ${\color{green}target}$ is booting, spam the combination `[Ctrl + [C]` immediately to stop the kernel booting. Stop spamming `[Ctrl + [C]` when you see the prompt `STM32MP>` appears.
 
