@@ -2,20 +2,9 @@ So far, we have been using TFTP protocol to download Linux kernel to our ${\colo
 
 
 
-## Setup
-
-We startup the ${\color{green}target}$:
-1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
-2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
-```
-picocom -b 115200 /dev/ttyACM0
-```
-3. We obtain a ${\color{green}target's \space terminal}$.
-4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
-
-
-
 ## Check what filesystems are enabled
+
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
 
 First we make sure that _SquashFS_ and _ext4_ are enabled in our Linux kernel.
 
@@ -34,6 +23,18 @@ On your ${\color{blue}host \space machine}$, locate to directory `$HOME/STM32MPU
 cd $HOME/STM32MPU_workspace/manual/kernel/linux/
 ```
 
+On your ${\color{blue}host \space machine's \space terminal}$, you can check if _SquashFS_ is enabled by:
+```
+cat .config | grep SQUASHFS
+```
+
+On your ${\color{blue}host \space machine's \space terminal}$, you can check if _ext4_ is enabled by:
+```
+cat .config | grep EXT4
+```
+
+Otherwise, we can go the old way we usually do, going to _menuconfig_.
+
 Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
@@ -48,17 +49,7 @@ export CROSS_COMPILE=arm-linux-
 export ARCH=arm
 ```
 
-On your ${\color{blue}host \space machine's \space terminal}$, you can check if _SquashFS_ is enabled by:
-```
-cat .config | grep SQUASHFS
-```
-
-On your ${\color{blue}host \space machine's \space terminal}$, you can check if _ext4_ is enabled by:
-```
-cat .config | grep EXT4
-```
-
-Otherwise, we can go the old way we usually do, go to _menuconfig_.
+${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 make menuconfig
 ```
@@ -68,7 +59,7 @@ In `File systems` submenu:
 * Under `Miscellaneous filesystems`:
   * Confirm that `SquashFS 4.0 - Squashed file system support` is ${\color{green}enabled}$.
 
-In the authors' case, we did not have to change anything because _SquashFS_ and _ext4_ support are enabled by default.
+**In the authors' case, we did not have to change anything because _SquashFS_ and _ext4_ support are enabled by default.**
 
 > [!NOTE]
 > However, if that is not the case for you (i.e., you make any changes), save and exit _menuconfig_. Additionally, you can save your configs to add it to Git (Git will not track `.config` file) by following [this guide](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM3%5D-Linux-kernel#tips-regarding-menuconfig).
@@ -101,10 +92,10 @@ In the authors' case, we did not have to change anything because _SquashFS_ and 
 ## Add partitions to our SD card
 
 Recall in [previous section where we partition our SD card for the first time](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#partition-the-sd-card), we partition our SD card into 4 partitions: _fsbl1_, _fsbl2_, _fip_, and _bootfs_:
-* **TF-A BL2** (FSBL) is stored in partition _fsbl1_.
-* TF-A BL2 is also duplicated in partition _fsbl2_. The reason for this is described in [previous section](* TF-A BL2 (FSBL) is stored in partition _fsbl1_.).
-* **U-Boot** (SSBL) and SP_MIN (BL32) are stored in partition _fip_.
-* _U-Boot Environment Variables_ are stored in partition _bootfs_.
+* _fsbl1_ stores our FSBL, which is TF-A BL2. The reason is that the ROM code of STM32MP15 is programmed to find FSBL in partition _fsbl1_ (Source: [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping)).
+* _fsbl2_ also stores a copy of our FSBL because the [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping) explains that _fsbl2_ acts as a backup partition for fail safe support.
+* _fip_ stores our SSBL (U-Boot), and SP_MIN (TF-A BL32).
+* _bootfs_ stores our _U-Boot Environment Variables_.
 
 We can easily check this on our ${\color{green}target}$:
 ```
