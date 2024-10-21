@@ -479,9 +479,9 @@ Flashing service completed successfully
 
 # 5 Boot the board
 
-![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
+Make sure the Switch is switched like the following image to boot the board.
 
-![STM32MP157x-DKx_connections](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/eb9aacc9-a45e-4cc3-9e78-b1d90a93fe37)
+![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
 
 ## 5.1. Set up Terminal
@@ -520,33 +520,35 @@ You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 ## 6.1. Basic commands
 
-[OpenSTLinux directory structure](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_directory_structure)
+You can have a look at [OpenSTLinux directory structure](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_directory_structure) to know the structure.
 
-Print system information
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# uname -a
 ```
+The command above print system information.
 
-Print Linux kernel and GCC versions
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# cat /proc/version
 ```
+The command above print Linux kernel and GCC versions
 
-Print the amount of disk space available on all mounted file systems
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# df -h
 ```
+The command above print the amount of disk space available on all mounted file systems
 
-Get board IP address
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# ip addr show end0
 ```
+The command above get board IP address
 
-`inet 192.168.0.105/24`
+The authors' ${\color{green}target's \space terminal}$ returns `inet 192.168.0.105/24`. So the ${\color{green}target}$'s local IP address is `192.168.0.105`. **Note that your terminal will return differently**.
 
-`192.168.0.105`
-
-ssh connection
+We can make a ssh connection to the ${\color{green}target}$ by entering the following command on ${\color{blue}host \space machine's \space terminal}$:
 ```
 ssh root@192.168.0.105
 ```
@@ -556,39 +558,47 @@ ssh root@192.168.0.105
 
 _This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
-## 6.2.1. Upload a file from your host machine to your board
+## 6.2.1. Upload a file from your host machine to your target
 
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 echo "scp example: from host PC to board" > ./example.txt
 scp ./example.txt root@192.168.0.105:/home/root
 ```
 
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# cat /home/root/example.txt
 ```
 
-## 6.2.2. Download a file from your board to your host PC
+## 6.2.2. Download a file from your target to your host PC
 
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# echo "scp example: from board to host PC" > /home/root/example.txt
 ```
 
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 scp root@192.168.0.105:/home/root/example.txt ./
 ```
+
 
 ## 6.3. Transfer a file over serial console (not a recommended method for transferring file)
 
 _This section is written based on ST's article on [how to transfer a file over serial console](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 sudo apt-get install ckermit
 ```
 
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 sudo nano kermit_ttyACM0.cfg
 ```
 
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 set line /dev/ttyACM0
 set speed 115200
@@ -600,16 +610,16 @@ set stop-bits 1
 set modem none
 ```
 
-### 6.3.1. Download a file from a board to your PC
+### 6.3.1. Download a file from target to host machine
 
-Get the file `/etc/hosts` from the board:
+On ${\color{blue}host \space machine's \space terminal}$, enter the following command to get the file `/etc/hosts` from the board:
 ```
 kermit kermit_ttyACM0.cfg -g /etc/hosts
 ```
 
-### 6.3.2. Upload a file from your PC to a board
+### 6.3.2. Upload a file from host machine to target
 
-Put the local file myfile.txt on the board at specific location: `/home/root/` 
+On ${\color{blue}host \space machine's \space terminal}$, enter the following command to put the local file `myfile.txt` on the board at specific location: `/home/root/` 
 ```
 kermit kermit_ttyACM0.cfg -s myfile.txt
 ```
