@@ -116,14 +116,7 @@ The authors' terminal returns `1,2M`, which is quite high. We can further shrink
 
 ## Successfully boot the Linux kernel and execute basic commands for the first time
 
-We start the ${\color{green}target}$:
-1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port.
-2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
-```
-picocom -b 115200 /dev/ttyACM0
-```
-3. Now, we obtain a ${\color{green}target's \space terminal}$.
-4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port.
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
 
 You should see the kernel booting runs and then stops at the message `Please press Enter to activate this console.`. Press `[Enter]` and you see the prompt `~ #`. We have successfully booted the kernel on our ${\color{green}target}$! We still have an error message `can't run '/etc/init.d/rcS': No such file or directory`, we will solve it in the next section.
 
@@ -207,9 +200,9 @@ _BusyBox init_ starts by reading the configuration file `/etc/inittab`. _BusyBox
 ::askfirst:/bin/sh
 ```
 
-The first line, `::sysinit:/etc/init.d/rcS`, runs the shell script named  `/etc/init.d/rcS` when _BusyBox init_ is started. That is the reason your ${\color{green}target's \space terminal}$ complain about `can't run '/etc/init.d/rcS': No such file or directory`.
+The first line `::sysinit:/etc/init.d/rcS` runs the shell script named  `/etc/init.d/rcS` when _BusyBox init_ is started. That is the reason your ${\color{green}target's \space terminal}$ complain about `can't run '/etc/init.d/rcS': No such file or directory`.
 
-The second line, ::askfirst:-/bin/sh, prints the message `Please press Enter to activate this console.` and starts the shell when you press `[Enter]`.
+The second line `::askfirst:-/bin/sh` prints the message `Please press Enter to activate this console.` and starts the shell when you press `[Enter]`.
 
 We have not created an `etc/` directory yet, so let's do it. On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -226,7 +219,9 @@ Each line in `/etc/inittab` has a form `<id>::<action>:<process>`.
 
 We found a sample `/etc/inittab` from [an example here](https://elixir.bootlin.com/busybox/1.36.1/source/examples/inittab), so we will use it.
 
-However, we will make one small modification to that example. In the line `::askfirst:-/bin/sh`, we will modify it to be `ttySTM0::askfirst:/bin/sh`. The reason is that we are communicating to the ${\color{green}target}$ through serial communication and the ${\color{green}target}$ is printing messages on serial terminal. If you look carefully at the kernel boot messages, it will print `[    0.297656] printk: console [ttySTM0] enabled`. So using `ttySTM0` will avoid some potential errors. ${\color{blue}host \space machine's \space terminal}$, copy the following to the file `/etc/inittab:
+However, we will make one small modification to that example. In the line `::askfirst:-/bin/sh`, we will modify it to be `ttySTM0::askfirst:/bin/sh`. The reason is that we are communicating to the ${\color{green}target}$ through serial communication and the ${\color{green}target}$ is printing messages on serial terminal. If you look carefully at the kernel boot messages, it will print `[    0.297656] printk: console [ttySTM0] enabled`. So using `ttySTM0` will avoid some potential errors.
+
+On your ${\color{blue}host \space machine's \space terminal}$, copy the following to the file `/etc/inittab`:
 ```
 # /etc/inittab init(8) configuration for BusyBox
 #
