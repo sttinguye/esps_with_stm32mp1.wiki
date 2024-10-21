@@ -401,7 +401,7 @@ Flashing service completed successfully
 
 
 
-# 5 Boot the board
+# 5. Boot the target
 
 Make sure the Switch is switched like the following image to boot the board.
 
@@ -440,7 +440,7 @@ picocom -b 115200 /dev/ttyACM0
 You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 
-# 6 Test
+# 6. Test
 
 ## 6.1. Basic commands
 
