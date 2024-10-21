@@ -98,10 +98,10 @@ Furthermore, the bootchain is also called a **trusted boot** because of the invo
 Generally, TF-A is used as a Fisrt Stage Boot Loader (FSBL) and Secure Monitor in the above image. To learn more about TF-A, you can read [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
 
 For 32-bit Arm processors (`AArch32`) like our STM32MP15, the **trusted boot** is divided into four stages (in order of execution):
-* Boot loader stage 1 (BL1): trusted ROM Code
-* Boot loader stage 2 (BL2): trusted boot firmware. E.g., TF-A BL2
-* Boot loader stage 3-2 (BL32): trusted runtime firmware. E.g., SP_MIN or OP_TEE.
-* Boot loader stage 3-3 (BL33) non-trusted firmware. E.g., U-Boot
+* Boot loader stage 1 (BL1): trusted ROM Code.
+* Boot loader stage 2 (BL2): trusted boot firmware. E.g., TF-A BL2.
+* Boot loader stage 3-2 (BL32): trusted runtime firmware; BL32 acts as a secure monitor that provides secure services, such as [SCMI](https://developer.arm.com/documentation/den0022/d/) and [PSCI](https://developer.arm.com/documentation/den0022/d/), to non-secure OSs (e.g. Linux). E.g., _SP_MIN_ or _OP_TEE_.
+* Boot loader stage 3-3 (BL33) non-trusted firmware. E.g., U-Boot.
 
 Yes, there is no BL31 for `AArch32` (but it does exist in `AArch64`).
 
@@ -110,11 +110,11 @@ Briefly, our **trusted bootchain** is showed on the following image. _Image sour
 ![Boot_ATF](https://github.com/user-attachments/assets/9fde9f71-328c-4654-9724-4adf0d616882)
 
 TF-A loading steps:
-1. ROM code loads and calls BL2
-2. BL2 loads BL32
-3. BL2 loads BL33
-4. BL2 calls BL32
-5. BL32 calls BL33
+1. ROM code (TF-A BL1) loads and calls TFA-BL2.
+2. TF-A BL2 loads TF-A BL32 (e.g., _SP_MIN_ or _OP_TEE_).
+3. TF-A BL2 loads TF-A BL33 (e.g., U-Boot).
+4. TF-A BL2 calls TF-A BL32.
+5. TF-A BL32 calls TF-A BL33 (e.g., U-Boot).
 
 Therefore, the following is the full **trusted bootchain** overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it. _Image source:_ [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
 
