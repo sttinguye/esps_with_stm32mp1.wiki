@@ -1,8 +1,11 @@
-Recall from [earlier section about STM32MPU bootchain overview](https://github.com/sttinguye/esps_with_stm32mp1/wiki#123-modern-bootchain-and-trusted-firware-a), we know the 2-stage boot sequence comprising of the **First Stage Boot Loader (FSBL)** and **Second Stage Boot Loader (SSBL)**.
+Recall from [earlier section about STM32MPU bootchain overview](https://github.com/sttinguye/esps_with_stm32mp1/wiki#123-trusted-bootchain-with-trusted-firware-a), we know the 2-stage boot sequence comprising of the **First Stage Boot Loader (FSBL)** and **Second Stage Boot Loader (SSBL)**.
 
-Furthermore, since the birth of TF-A, ARM also have their own terms, the 4 bootloader stages (for `AArch32` processor): **BL1**, **BL2**, **BL32**, and **BL33**.
+Furthermore, since the birth of TF-A, ARM defined the 4 bootloader stages for `AArch32` processor: **BL1**, **BL2**, **BL32**, and **BL33**.
 
-In our project, we used **TF-A BL2** as **FSBL** (a.k.a BL2). Also, We used **U-Boot** as **SSBL** (a.k.a BL33).
+In our project:
+* **FSBL** is **TF-A BL2**.
+* **SSBL** is **TF-A BL33** (**U-Boot**).
+* **TF-A BL32** is _SP_MIN_, a minimal TF-A built-in trusted runtime firmware that acts as a secure monitor that provides secure services (e.g., [SCMI](https://developer.arm.com/documentation/den0022/d/), [PSCI](https://developer.arm.com/documentation/den0022/d/), etc.) to non-secure OSs (e.g., Linux).
 
 We will get, configure, compile, and install **TF-A**, which includes TF-A BL2 and SP_MIN (BL32), and **U-Boot**.
 
@@ -29,29 +32,31 @@ cd bootloader
 
 ## Set up communication through serial port
 
-Plug the **micro USB Type-B to USB Type-A** cable from the ${\color{blue}host \space machine}$ to the the ${\color{green}target}$'s port named `CN11`/`ST-LINK`.
+Plug the **micro USB Type-B to USB Type-A** cable from the ${\color{blue}host \space machine}$ to the the ${\color{green}target}$'s port named `CN11`/`USB_STLINK`.
 
-Run this command. You should see `[ 1301.854501] cdc_acm 3-1:1.1: ttyACM0: USB ACM device` message appear. Our port is `/dev/ttyACM0`.
+On your ${\color{blue}host \space machine's \space terminal}$, run this command.
 ```
 sudo dmesg | grep tty
 ```
+You should see `[ 1301.854501] cdc_acm 3-1:1.1: ttyACM0: USB ACM device` message appear. So our serial device is `/dev/ttyACM0`.
 
 Run this command to install picocom, a program that communicates with the board through serial port.
 ```
 sudo apt install picocom
 ```
 
-Run this command to see who can read the serial console. You should see that only `root` and members of group `dialout` can read the serial console.
+Run this command to see who can read the serial console.
 ```
 ls -l /dev/ttyACM0
 ```
+You should see that only `root` and members of group `dialout` can read the serial console.
 
 Therefore, you need to run this command to add yourself to the group `dialout`.
 ```
 sudo adduser $USER dialout
 ```
 
-You may have to reboot the host machine to have everything up to date.
+Reboot the host machine to have everything up to date.
 
 Start the serial communication with this command.
 ```
@@ -67,13 +72,13 @@ You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 After completing the above section, we have a complete ${\color{green}target}$ startup sequence to obtain ${\color{green}target's \space terminal}$.
 
 We startup the ${\color{green}target}$ and obtain ${\color{green}target's \space terminal}$:
-1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`ST-LINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`USB_STLINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
 2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
 3. We obtain a ${\color{green}target's \space terminal}$.
-4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into the `PWR_IN` port. The ${\color{green}target's \space terminal}$ will be active when the prompt `STM32MP>` appears.
+4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into `CN6` port.
 
 
 
@@ -101,24 +106,26 @@ sudo apt install libssl-dev device-tree-compiler swig python3-distutils python3-
 
 ### U-Boot configuration
 
-Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
-
-Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
-
-Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
+
+Similarly to what we did when we configure _crosstool-NG_ to build our cross-compiling toolchain, we load a default configuration for our ${\color{green}target}$.
+
+[U-Boot documentation for STM32MP1xx boards](https://docs.u-boot.org/en/latest/board/st/stm32mp1.html#the-trusted-boot-chain-with-tf-a) recommends configuration `stm32mp15_defconfig`.
 
 Run this command to show the pre-defined configurations for the STM32MP15.
 ```
 ls -l configs | grep stm32mp15
 ```
 
-We will load the pre-defined configuration `stm32mp15_defconfig`. 
+We will load the default configuration `stm32mp15_defconfig`. 
 ```
 make stm32mp15_defconfig
 ```
@@ -136,20 +143,19 @@ The _menuconfig_ will be displayed like the following image.
 
 Now we will go to into some submenus to configure our toolchain.
 
-In `Environment` submenu, we will configure U-Boot so that it stores its environment inside a file called `uboot.env` in an ext4 filesystem:
-
+In `Environment` submenu, we will configure U-Boot so that it stores its environment inside a file called `uboot.env` in an _ext4_ filesystem:
 * ${\color{red}disable}$ `Environment is not stored`. We want changes to _U-Boot environment variables_ to be saved.
-  
+
 * ${\color{green}enable}$ `Environment is in a EXT4 filesystem`. This option means that we will store our _U-Boot environment variables_ in an EXT4 filesystem. Later when we partition our SD card, we will create one EXT4 partition and store _U-Boot environment variables_ to it.
-  
+
 * ${\color{red}disable}$ options for other storage:
   * `Environment is in an MMC device`
   * `Environment is in SPI flash`
   * `Environment in a UBI volume`.
 
-The following image shows example.
+  The following image shows example.
 
-![sample 1](https://github.com/user-attachments/assets/b05a845d-6c54-4f46-8e33-68f05257d5e8)
+  ![sample 1](https://github.com/user-attachments/assets/b05a845d-6c54-4f46-8e33-68f05257d5e8)
 
 * look for option `Name of the block device for the environment`, modify it to be `mmc`. `mmc` here means `<interface>` for SD card device. For example, `usb` would mean `<interface>` for USB device. Hence, this option means that we store _U-Boot environment variables_ in a SD card.
   
@@ -157,16 +163,17 @@ The following image shows example.
   
 * look for option `Name of the EXT4 file to use for the environment`, modify it to be `/uboot.env`. In the author's case, it already has that name but your case may or may not the same.
 
-The following image shows example.
+  The following image shows example.
 
-![sample 2](https://github.com/user-attachments/assets/3e860ac9-ca9f-4c41-9e60-98386135f30c)
+  ![sample 2](https://github.com/user-attachments/assets/3e860ac9-ca9f-4c41-9e60-98386135f30c)
 
 Exit to the main menu.
 
 In `Device Drivers` submenu:
-* In `Watchdog Timer Support` submenu, ${\color{red}disable}$ `IWDG watchdog driver for STM32 MP's family`.
+* In `Watchdog Timer Support` submenu:
+  * ${\color{red}disable}$ `IWDG watchdog driver for STM32 MP's family`.
 
-Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
+Save and exit, it will ask you confirm if you want to save into `.config` file. Choose OK.
 
 
 ### U-Boot compilation
@@ -176,7 +183,9 @@ Run this command to build U-Boot.
 make DEVICE_TREE=stm32mp157c-dk2 -j8
 ```
 
-The important file is an `u-boot.bin` file, which is the U-Boot image.
+The important result files are:
+* `u-boot-nodtb.bin`: TF-A BL33, which is U-Boot (SSBL).
+*  `u-boot.dtb`: U-Boot Device Tree.
 
 
 
@@ -196,12 +205,12 @@ git checkout v2.9.0
 
 ### TF-A configuration and compilation
 
-Add the cross-compilation binaries to our $PATH to use the cross-compiling toolchain easily.
+Add your cross-compiling toolchain binaries to our PATH to use your cross-compiling toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
 
-TF-A does not use `kconfig` for configuration like U-Boot and Linux kernel. Hence, there is no `make menuconfig` command. We configure TF-A by passing the variables to the `make` command.
+TF-A does not use `kconfig` for configuration like U-Boot and Linux kernel. Hence, there is **no** `make menuconfig` command. We configure TF-A by passing variables to `make` command.
 
 Compile TF-A BL2 with these parameters.
 ```
@@ -219,20 +228,20 @@ make CROSS_COMPILE=arm-linux- \
 ```
 
 Explanation of the parameters:
-* `CROSS_COMPILE`: cross-compiler prefix.
-* `ARCH`: CPU architecture, `aarch32` for 32-bit CPU.
-* `ARM_ARCH_MAJOR`: `7` for _ARMv7_.
-* `PLAT`: SoC family.
-* `AARCH32_SP`: Secure Payload, specific to ARMv7. `sp_min` means a built-in SP-MIN provided by TF-A.
-* `DTB_FILE_NAME`: path to the Device Tree of our board.
-* `BL33`: path to the SSBL, which is U-Boot.
-* `BL33_CFG`: path to the U-Boot Device Tree.
+* `CROSS_COMPILE=arm-linux-`: cross-compiler prefix.
+* `ARCH=aarch32`: CPU architecture, `aarch32` for ARM 32-bit CPU.
+* `ARM_ARCH_MAJOR=7`: `7` for _ARMv7_.
+* `PLAT=stm32mp1`: SoC family, `stm32mp1` means the STM32MP1 SoC family.
+* `AARCH32_SP=sp_min`: Secure Payload, specific to ARMv7. `sp_min` is a built-in Secure Payload called _SP-MIN_ provided by TF-A.
+* `DTB_FILE_NAME=stm32mp157c-dk2.dtb`: path to the Device Tree of our board, which is the STM32MP157C-DK2.
+* `BL33=/path/to/u-boot-nodtb.bin`: path to TF-A BL33, which is U-Boot (SSBL).
+* `BL33_CFG=/path/to/u-boot.dtb`: path to the U-Boot Device Tree.
 * `STM32MP_SDMMC=1`, enable support for SD card in TF-A.
-* `fip` means Firmware Image Package (FIP), a concept specific to TF-A. Read more about it [here](https://wiki.st.com/stm32mpu/wiki/How_to_configure_TF-A_FIP).
+* `fip` means Firmware Image Package (FIP), a packaging format used by TF-A to package TF-A BL32 (_SP_MIN_), TF-A BL33 (U-Boot) and other elements. Read more about it [here](https://wiki.st.com/stm32mpu/wiki/How_to_configure_TF-A_FIP).
 
 Build files are in `build/stm32mp1/release` directory. The important files are:
 * `tf-a-stm32mp157c-dk2.stm32` file contains TF-A BL2 code.
-* The FIP image `fip.bin` contains U-Boot and SP_MIN (BL32).
+* The FIP image `fip.bin` contains U-Boot and _SP_MIN_ (TF-A BL32).
 
 Run this command to see the FIP image contents.
 ```
@@ -243,17 +252,13 @@ Run this command to see the FIP image contents.
 
 ## Partition the SD card
 
-Our goal is to partition the SD card into 4 partitions: _fsbl1_, _fsbl2_, _fip_, and _bootfs_.
+Our goal is to partition the SD card into 4 partitions:
+* _fsbl1_ stores our FSBL, which is TF-A BL2. The reason is that the ROM code of STM32MP15 is programmed to find FSBL in partition _fsbl1_ (Source: [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping)).
+* _fsbl2_ also stores a copy of our FSBL because the [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping) explains that _fsbl2_ acts as a backup partition for fail safe support.
+* _fip_ stores our SSBL (U-Boot), and SP_MIN (TF-A BL32).
+* _bootfs_ stores our _U-Boot Environment Variables_. In the next pages, we will add Linux kernel and Device Tree Blob (DTB) to partition _bootfs_ to boot Linux from SD card.
 
-Our FSBL, which is TF-A BL2, will be stored in partition _fsbl1_. The reason is that the ROM code of STM32MP15 is programmed to find FSBL in partition _fsbl1_ (Source: [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping)).
-
-We will also make a copy of our FSBL and put it into partition _fsbl2_ because the [STM32MP1 SD-card memory mapping Wiki](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32_MPU_Flash_mapping#SD_card_memory_mapping) explains that _fsbl2_ acts as a backup partition for fail safe support.
-
-Partition _fip_ stores our SSBL, which is U-Boot, and SP_MIN (BL32).
-
-Finally, we will to store our _U-Boot Environment Variables_ in partition _bootfs_. We will add Linux kernel and Device Tree Blob (DTB) to partition _bootfs_ in the following pages.
-
-Plug in the microSD card into your ${\color{blue}host \space machine}$.
+Plug the microSD card into your ${\color{blue}host \space machine}$.
 
 On your ${\color{blue}host \space machine}$, run this command to show the connected drives to your computer
 ```
@@ -262,7 +267,7 @@ lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL
 
 If your computer has a microSD card port/slot, it should display something like `mmcblk0`.
 
-If you don't have a microSD card port/slot, you can put a microSD card into a USB card reader and plug it into your USB port, it will display `sdb`.
+If your ${\color{blue}host \space machine}$ does not have a microSD card port/slot, you can put a microSD card into a USB card reader and plug it into your USB port, your terminal will display `sdb`.
 
 In Linux terms, the `sdb` is called device `/dev/sdb` and `mmcblk0` is called device `/dev/mmcblk0`.
 
@@ -414,7 +419,7 @@ Insert our newly flashed microSD card into the microSD card slot of our ${\color
 Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence).
 
 > [!TIP]
-> You can open a second terminal window to run the `picocom -b 115200 /dev/ttyACM0` command, so that you use the first terminal window as a ${\color{blue}host \space machine's \space terminal}$ and use the second terminal/window session as a ${\color{green}target's \space terminal}$. The following image demonstrates the concept.
+> You can open a second terminal window to run the `picocom -b 115200 /dev/ttyACM0` command, so that you use the first terminal window as a ${\color{blue}host \space machine's \space terminal}$ and use the second terminal window as a ${\color{green}target's \space terminal}$. The following image demonstrates the concept.
 >
 >![open a 2nd terminal window](https://github.com/user-attachments/assets/6b577471-4bae-4fdd-92f5-4aed7bde1b20)
 >
@@ -510,14 +515,12 @@ On ${\color{blue}host \space machine's \space terminal}$, type this command to l
 cd $HOME/STM32MPU_workspace/manual/bootloader/u-boot
 ```
 
-Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
-
-Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
-
-Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
@@ -531,11 +534,11 @@ Enter `Command line interface` submenu:
 * Enter option `Info commands`:
   * ${\color{green}enable}$ `config` command.
 
-The following image shows an example.
+    The following image shows an example.
 
-![enable info command](https://github.com/user-attachments/assets/b9e72662-a0dd-42fa-8922-28a04fe80622)
+    ![enable info command](https://github.com/user-attachments/assets/b9e72662-a0dd-42fa-8922-28a04fe80622)
 
-Save and Exit menuconfig.
+Save and Exit _menuconfig_.
 
 On ${\color{blue}host \space machine's \space terminal}$, run this command to compile U-Boot again.
 ```
@@ -581,12 +584,7 @@ The authors' ${\color{blue}host \space machine's \space terminal}$ displays like
 
 ![example boot partition image](https://github.com/user-attachments/assets/ad5fd456-e6ec-4f2a-bd82-8947976d286b)
 
-Before doing anything, we need to check if there is any partition of the microSD card is mounted on the machine.
-```
-mount
-```
-
-If the result of the command above display any partitions from the microSD card. For example `/dev/sdb4`. We run this command to un-mount all partitions.
+We run this command to un-mount all partitions.
 ```
 sudo umount /dev/sdb*
 ```
@@ -606,16 +604,11 @@ sudo eject /dev/sdb
 Finally, plug out the SD card.
 
 
-### Test the SD card with the new command
+### Test the SD card with the newly added command
 
-Insert our newly flashed microSD card into the microSD card slot of our ${\color{green}target}$.
+Insert the newly flashed microSD card into the microSD card slot (a.k.a. port `CN15`) of our ${\color{green}target}$.
 
-Connect a 5V-3A power supply into the `PWR_IN` port of the ${\color{green}target}$.
-
-On our ${\color{blue}host \space machine}$, run the following command again to activate ${\color{green}target's \space terminal}$.
-```
-picocom -b 115200 /dev/ttyACM0
-```
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
 
 On ${\color{green}target's \space terminal}$, type command `config` again to test if we successfully add it to the U-Boot shell.
 ```
@@ -695,7 +688,7 @@ STM32MP> saveenv
 > [!IMPORTANT]
 > This section involves local IP address, which means do not copy the exact local IP address shown here into your command. Please read carefully.
 
-As we can see, plugging out SD card, plugging it into the ${\color{blue}host \space machine}$, flashing it again, and plugging it back to the ${\color{green}target}$ are no fun and very prone to errors.
+As we can see, plugging the SD card out of the ${\color{green}target}$, then plugging it into the ${\color{blue}host \space machine}$, flashing it again, and plugging it back to the ${\color{green}target}$ are no fun and very prone to errors.
 
 Hence, we will use TFTP protocols to download files from ${\color{blue}host \space machine}$ to ${\color{green}target}$.
 
