@@ -83,7 +83,9 @@ Thus, a firmware is executed on a context. _Image source:_ https://rabbitthief37
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/e9d03f94-637a-4481-bccb-ae7514d4ae12)
 
-### 1.2.3. Modern Bootchain and Trusted Firware-A
+We have Trusted Firmware-A , which is a reference implementation of ${\color{red}Arm \space Cortex-A \space secure \space (TrustZone)}$ firmware provided by ARM.
+
+### 1.2.3. Trusted Bootchain with Trusted Firware-A
 
 ST provided a comprehensive article on the [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview). So we will just summarize it here. For more information, please read the article.
 
@@ -91,11 +93,11 @@ The STM32MP15 has the following bootchain which is extended from the traditional
 
 ![STM32MP15_boot_chain](https://github.com/user-attachments/assets/e0862965-75fd-40ef-b2f9-b3207ab7e6a8)
 
-Furthermore, the bootchain is also called a trusted boot because of the involvement of Trusted Firmware-A (TF-A).
+Furthermore, the bootchain is also called a **trusted boot** because of the involvement of Trusted Firmware-A (TF-A).
 
 Generally, TF-A is used as a Fisrt Stage Boot Loader (FSBL) and Secure Monitor in the above image. To learn more about TF-A, you can read [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
 
-For 32-bit Arm processors (`AArch32`) like our STM32MP15, the trusted boot is actually divided into four stages (in order of execution):
+For 32-bit Arm processors (`AArch32`) like our STM32MP15, the **trusted boot** is divided into four stages (in order of execution):
 * Boot loader stage 1 (BL1): trusted ROM Code
 * Boot loader stage 2 (BL2): trusted boot firmware. E.g., TF-A BL2
 * Boot loader stage 3-2 (BL32): trusted runtime firmware. E.g., SP_MIN or OP_TEE.
@@ -103,7 +105,7 @@ For 32-bit Arm processors (`AArch32`) like our STM32MP15, the trusted boot is ac
 
 Yes, there is no BL31 for `AArch32` (but it does exist in `AArch64`).
 
-Briefly, our trusted bootchain is showed on the following image. _Image source:_ [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
+Briefly, our **trusted bootchain** is showed on the following image. _Image source:_ [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
 
 ![Boot_ATF](https://github.com/user-attachments/assets/9fde9f71-328c-4654-9724-4adf0d616882)
 
@@ -114,7 +116,7 @@ TF-A loading steps:
 4. BL2 calls BL32
 5. BL32 calls BL33
 
-Therefore, the following is the full bootchain overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it. _Image source:_ [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
+Therefore, the following is the full **trusted bootchain** overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it. _Image source:_ [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
 
 ![STM32MP13_boot_chain](https://github.com/user-attachments/assets/a9a0cd59-6483-4809-b618-e764f7ed62fb)
 
