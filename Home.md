@@ -40,11 +40,11 @@ To learn more about the **STM32MP15 microprocessor** and find documents about it
 
 ### 1.2.1. Traditional bootchain
 
-Traditionally, on Linux embedded systems, we only need a bootloader during the boot process. The bootloader loads the OS, and let the OS take control. 
+Traditionally, on Linux embedded systems, we only need a bootloader during the boot process. The bootloader loads the OS, and let the OS take control. _Image source:_ [STM32MPU boot chain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
 
 ![Boot_chains_overview](https://github.com/user-attachments/assets/6eb80458-6ec5-443f-ae33-2f13b2f67ce8)
 
-We generally have a concept called **2-stage booting sequence**.
+We generally have a concept called **2-stage booting sequence**. _Image source:_ bootlin's [Embedded Linux training](https://bootlin.com/training/embedded-linux/)
 
 ![image](https://github.com/user-attachments/assets/60441f76-21a4-44c5-bba4-072e6d09206e)
 
@@ -79,7 +79,7 @@ Our **STM32MP157C-DK2 Discovery kits** has 3 hardware execution contexts:
 
 Additionally, depending on the **boot time context** or **run time context**, the **Hardware execution context** execute different firmware.
 
-Thus, a firmware is executed on a context.
+Thus, a firmware is executed on a context. _Image source:_ https://rabbitthief37.github.io/assets/article_images/2020-09-02/(Day2-1)STM32MP1_Microprocessor.pdf
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/e9d03f94-637a-4481-bccb-ae7514d4ae12)
 
@@ -87,7 +87,7 @@ Thus, a firmware is executed on a context.
 
 ST provided a comprehensive article on the [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview). So we will just summarize it here. For more information, please read the article.
 
-The STM32MP15 has the following bootchain which is extended from the traditional 2-stage booting sequence mentioned above. The dotted line means that the `coprocessor` firmware, which is executed on the ${\color{purple}Arm \space Cortex-M \space non-secure}$ context, can be started by the second stage bootloader (SSBL) or Linux kernel. 
+The STM32MP15 has the following bootchain which is extended from the traditional 2-stage booting sequence mentioned above. The dotted line means that the `coprocessor` firmware, which is executed on the ${\color{purple}Arm \space Cortex-M \space non-secure}$ context, can be started by the second stage bootloader (SSBL) or Linux kernel. _Image source:_ [STM32MPU boot chain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
 
 ![STM32MP15_boot_chain](https://github.com/user-attachments/assets/e0862965-75fd-40ef-b2f9-b3207ab7e6a8)
 
@@ -103,7 +103,7 @@ For 32-bit Arm processors (`AArch32`) like our STM32MP15, the trusted boot is ac
 
 Yes, there is no BL31 for `AArch32` (but it does exist in `AArch64`).
 
-Briefly, our trusted bootchain is showed on the following image.
+Briefly, our trusted bootchain is showed on the following image. _Image source:_ [ST's article on TF-A](https://wiki.st.com/stm32mpu/wiki/TF-A_overview). 
 
 ![Boot_ATF](https://github.com/user-attachments/assets/9fde9f71-328c-4654-9724-4adf0d616882)
 
@@ -114,7 +114,7 @@ TF-A loading steps:
 4. BL2 calls BL32
 5. BL32 calls BL33
 
-Therefore, the following is the full bootchain overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it.
+Therefore, the following is the full bootchain overview. We used the bootchain diagram of STM32MP13, which does not have Cortex-M, to simplify it. _Image source:_ [STM32MPU32 Bootchain Overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview).
 
 ![STM32MP13_boot_chain](https://github.com/user-attachments/assets/a9a0cd59-6483-4809-b618-e764f7ed62fb)
 
@@ -139,14 +139,15 @@ We have Wiki pages on how to setup for all 3 methods.
 
 ## 2.1. Cross-compile elements from cross-compiling toolchain
 
-We used the _crosstool-NG_ cross-compiling toolchain generator to build our cross-compiling toolchain. Then we used it to cross-compile U-Boot, TF-A BL2, Linux kernel, and _BusyBox_ executable.
+A minimal embedded Linux system requires 4 elements: toolchain, bootloader, kernel, and root filesystem.
 
-Additionally, we used Trivial File Transfer Protocol (TFTP) to download the compressed kernel image file and compiled Device Tre Blob to the board. Thereby minimizing plugging the SD card in and out. We also used Network File System (NFS) as an initial _root_ filesystem (_rootfs_) so that we could easily add components to the board only by simply adding the same components on the host machine. We minimize plugging the SD card in and out to avoid errors and reduce development efforts. Finally, we .
+We begin by using the _crosstool-NG_ cross-compiling toolchain generator to build our cross-compiling toolchain. Then we used it to cross-compile U-Boot, TF-A BL2, Linux kernel, and _BusyBox_ executable.
+
+Additionally, we used Trivial File Transfer Protocol (TFTP) to download the compressed kernel image file and compiled Device Tre Blob to the board. Thereby minimizing plugging the SD card in and out. We also used Network File System (NFS) as an initial root filesystem (_rootfs_) so that we could easily add components to the board only by simply adding the same components on the host machine. We minimize plugging the SD card in and out to avoid errors and reduce development efforts. Finally, we put everything on a SD card and boot from it.
 
 This method is greatly inspired by bootlin's [Embedded Linux training](https://bootlin.com/training/embedded-linux/) and the book [Mastering Embedded Linux Programming](https://www.amazon.de/-/en/Mastering-Embedded-Linux-Programming-Simmonds/dp/1784392537) by Frank Vasquez and Chris Simmonds.
 
 Please refer to section 3 of this page where we will guide you on how to read this Wiki to replicate our work.
-
 
 
 ## 2.2. Buildroot
@@ -158,11 +159,7 @@ In this guide outlines how to customize and streamline the Buildroot process for
 
 ## 2.3. STM32MPU Embedded Software distribution
 
-The firmwares that are executed at **boot time** and **run time** contexts are mentioned in section 1.2.2 and 1.2.3 above.
-
-The STM32MPU Embedded Software distribution comprises all of those firmwares mentioned above and some bonus stuffs.
-
-However, most of the firmwares from ST's STM32MPU Embedded Software are patched by ST.
+STM32MPU Embedded Software distribution is a set of software, system build, and development tools created to make it easier to work with ST's STM32MPU variants. _Image source:_ [STM32MPU Embedded Software distribution](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution).
 
 ![STM32MPU_Embedded_Software_distribution](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/8f0da30d-d855-41bb-bfac-1e5fcba566ee)
 
@@ -170,7 +167,7 @@ To learn the exact details, you can dive deep into these 2 articles:
 * [STM32MPU Embedded Software distribution](https://wiki.st.com/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution)
 * [STM32MPU Embedded Software architecture overview](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Embedded_Software_architecture_overview)
 
-STM32MPU Embedded Software comes with 3 Packages: Starter Package, Developer Package, Distribution Package.
+STM32MPU Embedded Software comes with 3 Packages: _Starter Package_, _Developer Package_, _Distribution Package_.
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/d08a1459-3ad3-4bcb-9d69-538b91c5b91b)
 
@@ -178,6 +175,8 @@ STM32MPU Embedded Software comes with 3 Packages: Starter Package, Developer Pac
 
 * To quickly and easily start with any STM32MP microprocessor device.
 * This Package is generated from the Distribution Package.
+
+_Image source:_ [STM32MP15 Discovery kits - Starter Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package)
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a75aca89-93c3-4b36-b5a6-a0fba89b800d)
 
@@ -194,11 +193,15 @@ Developer Package contains:
 * Sources (Community Tarball + ST Patches + ST configs): Kernel and Boot (U-Boot, ATF)
 * STM32MP1-M4 Cube
 
+_Image source:_ [STM32MPU Developer Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MPU_Developer_Package)
+
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6bf5c10a-c785-49e8-8a68-526bf58a794d)
 
 ### 2.3.3. Distribution Package
 
 To create your own Linux® distribution, your own Starter Package and your own Developer Package.
+
+_Image source:_ [STM32MPU Distribution Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MPU_Distribution_Package)
 
 ![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6aa467c6-460a-4032-bbd2-032b1c9d180f)
 
@@ -208,6 +211,8 @@ To create your own Linux® distribution, your own Starter Package and your own D
 
 You start from the Page with in the number index (e.g., "1. Setup Workspace"), then if there is a page with number index "2.", read that one and so on. After that, you can choose your path:
 
-* If you want to cross-compile manually from cross-compiling toolchain, then start from the page with "[M1]" index (e.g., "[M1] Build cross‐compiling toolchain"), and follow up numbering order (e.g., after page [M1] is page [M2]).
+* If you want to cross-compile manually from cross-compiling toolchain, start from the page with "[M1]" index (e.g., "[M1] Cross‐compiling toolchain") and follow the numbering order (e.g., after page [M1] is page [M2]).
+
+* If you prefer Buildroot, start from the page with "[B1]" index and follow the numbering order (e.g., after page [B1] is page [B2]).
 
 * If you want to use **STM32MPU Embedded Software distribution**, then start from the page with "ST1" index (e.g., "[ST1] Setup Starter Package for the STM32MP157C‐DK2"), and follow the numbering order (e.g., after page [ST1] is page [ST2]).
