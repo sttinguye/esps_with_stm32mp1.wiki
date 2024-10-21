@@ -12,22 +12,25 @@ There are 2 ways to flash the M4 core: use **Production boot mode** (default mod
 
 ## 1.1. Location and structure of the Examples in filesystem
 
-This image...
+This image shows a directory structure of STM32CubeMPU Package.
+
 ![STM32CubeMPUPackageLinuxStructurev](https://github.com/user-attachments/assets/0e0926a5-6cf6-4b46-afa3-eac02014f380)
 
 
 ## 1.2. How to run examples
 
+When the ${\color{green}target}$ is booting.
 
 ![image](https://github.com/user-attachments/assets/dce9e6ac-6f70-4198-89a9-d8c71d50beb9)
 
-boot mode `stm32mp157c-dk2-m4-examples`
+Choose boot mode `stm32mp157c-dk2-m4-examples`
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# cd /usr/local/Cube-M4-examples/STM32MP157C-DK2/
 ```
 
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:/usr/local/Cube-M4-examples/STM32MP157C-DK2# ls -l *
 Applications:
@@ -58,12 +61,12 @@ drwxr-xr-x 5 root root 1024 May 15  2023 UART
 drwxr-xr-x 3 root root 1024 May 15  2023 WWDG
 ```
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# cd /usr/local/Cube-M4-examples/STM32MP157C-DK2/Examples/ADC/ADC_SingleConversion_TriggerTimer_DMA
 ```
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:/usr/local/Cube-M4-examples/STM32MP157C-DK2/Examples/ADC/ADC_SingleConversion_TriggerTimer_DMA# ls
 README	fw_cortex_m4.sh  lib
@@ -72,14 +75,14 @@ README	fw_cortex_m4.sh  lib
 * `fw_cortex_m4.sh`: script to start / stop firmware
 * `README`: all information about example
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:/usr/local/Cube-M4-examples/STM32MP157C-DK2/Examples/ADC/ADC_SingleConversion_TriggerTimer_DMA# ls -l lib/firmware/
 total 48
 -rwxr-xr-x 1 root root 217788 May 15  2023 ADC_SingleConversion_TriggerTimer_DMA.elf
 ```
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:/usr/local/Cube-M4-examples/STM32MP157C-DK2/Examples/ADC/ADC_SingleConversion_TriggerTimer_DMA# ./fw_cortex_m4.sh start
 fw_cortex_m4.sh: fmw_name=ADC_SingleConversion_TriggerTimer_DMA.elf
@@ -105,7 +108,7 @@ fw_cortex_m4.sh: fmw_name=ADC_SingleConversion_TriggerTimer_DMA.elf
 [ 1113.052488] remoteproc remoteproc0: remote processor m4 is now up
 ```
 
-
+On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:/usr/local/Cube-M4-examples/STM32MP157C-DK2/Examples/ADC/ADC_SingleConversion_TriggerTimer_DMA# ./fw_cortex_m4.sh stop
 fw_cortex_m4.sh: fmw_name=ADC_SingleConversion_TriggerTimer_DMA.elf
@@ -127,11 +130,11 @@ If there is an active picocom session with the board, press a combination of `[C
 
 ## 2.2. Open STM32CubeIDE and load an existing project
 
-Start STM32CubeIDE
+Start STM32CubeIDE.
 
 ![image](https://github.com/user-attachments/assets/34035b51-5d9c-43c4-8cb6-26000e70e757)
 
-Choose the default Workspace
+Choose the default Workspace.
 
 ![image](https://github.com/user-attachments/assets/c72dba5a-4c65-48b1-8518-f3db0ac168b5)
 
@@ -153,9 +156,7 @@ Open the import screen `File` > `Import...` and select `Existing Project into Wo
 
 Browse and select `OpenAMP_TTY_echo` application example in the folder matching your board 
 
-```
-/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/STM32Cube_FW_MP1_V1.6.0/Projects/STM32MP157C-DK2/Applications/OpenAMP/OpenAMP_TTY_echo/STM32CubeIDE
-```
+The authors' path to the `OpenAMP_TTY_echo` example is `/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/STM32Cube_FW_MP1_V1.6.0/Projects/STM32MP157C-DK2/Applications/OpenAMP/OpenAMP_TTY_echo/STM32CubeIDE`.
 
 STM32CubeIDE brings a specific project structure for dual core devices such as STM32MP1. A top level project contains sub-projects for each core.
 
@@ -167,7 +168,7 @@ The `OpenAMP_TTY_echo` project is opened and you can browse inside using the lef
 
 ![image](https://github.com/user-attachments/assets/9524ac52-d12a-4de8-a3a2-10d32094b67e)
 
-Furthermore,...
+The following is the further explanation.
 
 ![IDE_ExampleOpen](https://github.com/user-attachments/assets/b8450899-08fa-49ed-9849-ee290d8c5f69)
 
@@ -266,6 +267,7 @@ Select project `OpenAMP_TTY_Echo_CM4` and right-click, the menu will appear, cho
 ## 2.6. Check connection to the board
 
 STM32CubeIDE requires to be connected to Linux running on STM32MP1 device though serial connection.
+
 This connection is automatically detected and configured when you have put cable on ST-Link port and board has booted.
 
 You can check you can get Linux log and prompt by clicking on the "STM32 butterfly" button: 
@@ -312,6 +314,7 @@ Now, click `Upgrade`. The dialog will say "Upgrade successful"
 Click `X` to turn off the dialog.
 
 Select project `OpenAMP_TTY_Echo_CM4` again and right-click, the menu will appear, choose `Debug As` and `STM32 C/C++ Application`. The IDE will display this dialog telling you that the firmware is being loaded.
+
 ![how to click Debug AS](https://github.com/user-attachments/assets/99fef062-0e14-4989-afc3-bf624d655d27)
 
 Then it asks you to switch Perspective, click `Switch`.
