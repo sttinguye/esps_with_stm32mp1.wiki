@@ -81,7 +81,7 @@ If that is the case, then on your terminal, type the following command to locate
 cd $HOME/Downloads/
 ```
 
-Next, we move the tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki#53-create-our-workspace).
+Next, we move the tarball file `en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#34-create-our-workspace).
 ```
 mv en.SDK-x86_64-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
@@ -188,7 +188,7 @@ If that is the case, then on your terminal, type the following command to locate
 cd $HOME/Downloads/
 ```
 
-Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki#53-create-our-workspace).
+Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#34-create-our-workspace).
 ```
 mv en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
@@ -208,122 +208,44 @@ The OpenSTLinux BSP components are now in directory `$HOME/STM32MPU_workspace/ST
 
 
 
-# 4. Installing the components to develop software running on Arm Cortex-M4 (STM32CubeMPU Package)
+# 4. Install the components to develop software running on Arm Cortex-M4 (STM32CubeMPU Package)
 
 
 ## 4.1. Install STM32CubeIDE
 
-Go to ST's [STM32CubeIDE download page](https://www.st.com/en/development-tools/stm32cubeide.html#get-software).
+Head to [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/2.-Install-Tools-(optional)#2-stm32cubeide) for STM32CubeIDE installation instructions.
 
-Download _STM32CubeIDE Debian Linux Installer_ version **1.15.0** like the following image.
 
-The reason choosing Debian Linux Installer is because Ubuntu is Debian based.
+## 4.2. Install the STM32CubeMPU Package
 
-![STM32CubeIDE download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/2900a4f2-098e-4fc3-a8ae-fdc3df6259b0)
+Go to [STM32CubeMP1 Package download page](https://www.st.com/en/embedded-software/stm32cubemp1.html#get-software).
 
-Normally, the software should be downloaded as an archive file `en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip` in directory `$HOME/Downloads/`.
+Download _STM32CubeMP1_ package version `1.6.0` like the following image.
 
-![downloaded STM32CubeIDE archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/b209f327-4615-441e-bfe7-69d670157290)
+![STM32CubeMPU Package download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72132f2a-17d2-4f7b-92c1-7531c28b3fdf)
+
+Normally, the software should be downloaded as an archive file `en.STM32Cube_FW_MP1_V1.6.0.zip` in directory `$HOME/Downloads/`.
+
+![downloaded archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/9d56f392-1d1c-43b4-90fd-b052300d26b6)
 
 If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`.
 ```
 cd $HOME/Downloads/
 ```
 
-Next, we move the archive file `en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip`to our directory `$HOME/STM32MPU_workspace/tmp` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki#53-create-our-workspace).
-```
-mv en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip $HOME/STM32MPU_workspace/tmp
-```
-
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/tmp`.
-```
-cd $HOME/STM32MPU_workspace/tmp
-```
-
-Next, uncompress the archive file `en.stm32cubeprg-lin-v2-16-0.zip`.
-```
-unzip en.st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh.zip
-```
-
-Execute the extracted script to begin installing.
-```
-sudo sh ./st-stm32cubeide_1.15.0_20695_20240315_1429_amd64.deb_bundle.sh
-```
-
-After executing the above command, the terminal will display lots of things. You can press `q` on your keyboard to skip those and go straight to the prompt `I ACCEPT (y) / I DO NOT ACCEPT (N) [N/y]`. Remember to press `y` and hit `Enter`.
-
-Additionally, your terminal may display the following
-```
-N: Download is performed unsandboxed as root as file '/home/tin/STM32MPU_workspace/tmp/makeself_dir_KY59SV/segger-jlink-udev-rules-7.94h-linux-all.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
-STM32CubeIDE installed successfully
-```
-It is just a warning, STM32CubeIDE is still installed successfully. You can read more about this in [this article](https://linuxconfig.org/understanding-the-download-is-performed-unsandboxed-as-root-apt-error-in-ubuntu).
-
-STM32CubeIDE is now successfully installed in directory `/opt/st/stm32cubeide_1.15.0`
-
-> [!TIP]
-> In case you did something wrong accidentally, you can type the following commands to uninstall STM32CubeIDE.
-> ```
-> sudo apt-get remove st-stm32cubeide-1.15.0 st-stlink-udev-rules st-stlink-server segger-jlink-udev-rules
-> ```
-
-Execute this command to have a shortcut of STM32CubeIDE on our Desktop.
-```
-cp /usr/share/applications/st-stm32cubeide-1.15.0.desktop $HOME/Desktop
-```
-
-Finally, allow the Launcher to be launched.
-![Allow Launching for STM32CubeIDE](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/46a1a0ae-4230-4fa0-b9ab-bbb805d0659a)
-
-
-## 4.2. Install the STM32CubeMPU Package
-
-[STM32CubeMP1 Package download page](https://www.st.com/en/embedded-software/stm32cubemp1.html#get-software)
-
-![STM32CubeMPU Package download page](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/72132f2a-17d2-4f7b-92c1-7531c28b3fdf)
-
-![downloaded archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/9d56f392-1d1c-43b4-90fd-b052300d26b6)
-
-`en.STM32Cube_FW_MP1_V1.6.0.zip`
-
-```
-cd $HOME/Downloads/
-```
-
-
+Next, we move the archive file `en.STM32Cube_FW_MP1_V1.6.0.zip` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#34-create-our-workspace).
 ```
 mv en.STM32Cube_FW_MP1_V1.6.0.zip $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
 
-
+On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package`.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
 
+Next, uncompress the archive file `en.STM32Cube_FW_MP1_V1.6.0.zip`.
 ```
 unzip en.STM32Cube_FW_MP1_V1.6.0.zip
 ```
 
-`STM32Cube_FW_MP1_V1.6.0`
-
-[STM32CubeMP15 Package directory structure](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package#STM32CubeMP15_Package_structure)
-
-![STM32CubeMPUPackageStructurev3](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/1e213d09-5d5f-4ac6-a910-d06da7e9c28d)
-
-[STM32CubeMP15 Package content](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package#STM32CubeMP15_Package_content)
-
-[STM32CubeMP15 Package architecture](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package_architecture)
-
-```
-
-```
-
-
-```
-
-```
-
-
-```
-
-```
+The result is directory `STM32Cube_FW_MP1_V1.6.0`.
