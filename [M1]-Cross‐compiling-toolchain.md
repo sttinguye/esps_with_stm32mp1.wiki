@@ -1,8 +1,10 @@
 The **cross-compiling toolchain** runs on our ${\color{blue}host \space machine}$ but generates code for our ${\color{green}target}$ (the STM32MP157C-DK2).
 
-There are 2 ways to build a cross-compiling toolchain: build toolchain manually, and use toolchain building utilities to build toolchain.
+There are 2 ways to build a cross-compiling toolchain:
+* build toolchain manually.
+* use toolchain building utilities to build toolchain (e.g., crosstool-NG).
 
-This page shows how to use _crosstool-NG_ toolchain generator to build cross-compiling toolchain.
+This page shows how to use _crosstool-NG_ toolchain generator to build a cross-compiling toolchain.
 
 
 ## Set up
@@ -55,7 +57,7 @@ Install crosstool-NG locally in the current directory.
 ./configure --enable-local
 ```
 
-Type the `make` command to build the `ct-ng` executable of the _crosstool-NG_ toolchain generator. Note that this command itself does not build a ny toolchain.
+Type the `make` command to build the `ct-ng` executable of the _crosstool-NG_ toolchain generator. Note that this command itself does **not** build any toolchain.
 ```
 make
 ```
@@ -82,21 +84,22 @@ One of the samples listed by the command above should display the `arm-cortexa5-
 ./ct-ng arm-cortexa5-linux-uclibcgnueabihf
 ```
 
-Run this command to further configure our sample to suit our needs
+Run this command to further configure our sample to suit our needs.
 ```
 ./ct-ng menuconfig
 ```
 
-The menuconfig will be displayed like the following image
+The menuconfig will be displayed like the following image.
+
 ![crosstool-NG menuconfig](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6d5a3e83-6d01-4b87-ad64-4e0b32eecc8f)
 
 Now we will go to into some submenus to configure our toolchain.
 
 Enter `Paths and misc options` submenu:
-* ${\color{green}Enable}$ `Try features marked as EXPERIMENTAL`
+* ${\color{green}Enable}$ `Try features marked as EXPERIMENTAL`.
 
-The following figure shows a sample.
-![toggle try feature marked as experimental](https://github.com/user-attachments/assets/059560fb-1707-4954-807d-e8964d531d9d)
+  The following figure shows a sample.
+  ![toggle try feature marked as experimental](https://github.com/user-attachments/assets/059560fb-1707-4954-807d-e8964d531d9d)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
@@ -104,8 +107,9 @@ At main menuconfig, enter `Target options` submenu:
 * look for `Emit assembly for CPU` option, press Enter and modify it to be `cortex-a7`.
 * look for `Use specific FPU` option, press Enter and modify it to be `vfpv4`.
 
-The following figure shows a sample.
-![toggle cortexa7 and vfpv4](https://github.com/user-attachments/assets/c2c6b159-b62c-4fae-ab2b-33de66361bd1)
+  The following figure shows a sample.
+
+  ![toggle cortexa7 and vfpv4](https://github.com/user-attachments/assets/c2c6b159-b62c-4fae-ab2b-33de66361bd1)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
@@ -113,16 +117,18 @@ At main menuconfig, enter `Toolchain options` submenu:
 * look for `Tuple's vendor string` option, modify it to be `esps`.
 * look for `Tuple's alias` option, modify it to be `arm-linux`.
 
-The following figure shows a sample.
-![tuple string](https://github.com/user-attachments/assets/ae270783-e22d-4aed-ae7f-702d30c18e2e)
+  The following figure shows a sample.
+
+  ![tuple string](https://github.com/user-attachments/assets/ae270783-e22d-4aed-ae7f-702d30c18e2e)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
 At main menuconfig, enter `Operating System` submenu:
 * look for `Version of linux` option, choose a version of Linux that is older than `6.6` but as close to it as possible. For example, author's machine shows version `6.4` as the version that is older than `6.6` and closest to `6.6`.
 
-The following figure shows a sample.
-![linux version 6.4](https://github.com/user-attachments/assets/16ce40fd-6c91-45ec-b337-258a1e126291)
+  The following figure shows a sample.
+
+  ![linux version 6.4](https://github.com/user-attachments/assets/16ce40fd-6c91-45ec-b337-258a1e126291)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
@@ -130,6 +136,7 @@ At main menuconfig, enter `C-library`.
 * set `C library` to `musl`. Keep the default options.
 
 The following figure shows a sample.
+
 ![musl](https://github.com/user-attachments/assets/fa5ea231-d4ab-4e5e-a4e9-4416b451e9be)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
@@ -138,8 +145,9 @@ At main menuconfig, enter `C compiler` submenu:
 * look for `Version of gcc`, make sure it is version `13.2.0`.
 * look for `C++`, make sure it is ${\color{green}enabled}$.
 
-The following figure shows a sample.
-![image](https://github.com/user-attachments/assets/9091c473-2727-4ada-bc4a-689bb85a9e3d)
+  The following figure shows a sample.
+
+  ![image](https://github.com/user-attachments/assets/9091c473-2727-4ada-bc4a-689bb85a9e3d)
 
 Exit to the main menuconfig by pressing `[Esc]` key on keyboard or locate to `[Exit]` option at the bottom by pressing arrow keys `[->]` or `[<-]` on the key board and then follow by `[Enter]` key.
 
@@ -149,9 +157,11 @@ In `Debug facilities`
 Exit to the main menu.
 
 Save it, it will display to confirm if you want to save into `.config` file. Choose OK.
+
 ![saving menuconfig](https://github.com/user-attachments/assets/7df69fda-a2da-4686-b33f-cbf76248805f)
 
-The terminal should display the following
+The terminal should display the following.
+
 ![terminal display](https://github.com/user-attachments/assets/46723574-dcb3-4f8f-b13d-600c3a796b77)
 
 
@@ -164,13 +174,11 @@ Run this command to build our toolchain based on our configuration.
 
 If this is your first time building, it will take some time to build. In the author's case, it took 25 minutes.
 
-Alternatively, if you have a Quad-core ${\color{blue}host \space machine}$, you can try `make -j8` to build faster.
+Our toolchain will be installed by default in `$HOME/x-tools/`. You can change this in the _menuconfig_ too. However, this document will refer to this path only.
 
-Our toolchain will be installed by default in `$HOME/x-tools/`. You can change this in the menuconfig too. However, this document will refer to this path only.
-
-As a result,
+Important build results:
 * `$HOME/x-tools/arm-esps-linux-musleabihf/bin` directory contains our cross-compiling toolchain binaries.
-* `$HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/lib/` directory contains compiled library.
+* `$HOME/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/` _sysroot_ directory.
 
 
 ## Test crosstool-NG
@@ -246,6 +254,6 @@ Type the following command to use qemu-arm properly:
 qemu-arm -L /home/<user>/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello
 ```
 
-Remember to replace `tin` by your username. So for the authors' case, we type `qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello`.
+Remember to replace `<user>` by your username. So for the authors' case, we type `qemu-arm -L /home/tin/x-tools/arm-esps-linux-musleabihf/arm-esps-linux-musleabihf/sysroot/ hello`.
 
 The result should be `hello world!` on our ${\color{blue}host \space machine's \space terminal}$.
