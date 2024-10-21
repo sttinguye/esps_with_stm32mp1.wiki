@@ -112,20 +112,28 @@ Click `No (Possibly later)`.
 
 # 2. Setup OpenSTLinux
 
+Choose `Setup OpenSTLinux` like the following image.
+
 ![Setup OpenSTLinux](https://github.com/user-attachments/assets/0ed1cd9c-83ad-416a-a5db-6c9064cd613e)
+
+If this is your first time setting up OpenSTLinux, you will get this warning like the following image. Choose Continue.
 
 ![first time setting up OpenSTLinux](https://github.com/user-attachments/assets/3484787a-c257-47ba-9161-8a88f9927af0)
 
-![ask to download ...](https://github.com/user-attachments/assets/602b5ab0-3756-4151-9905-3c9cb395836e)
+Click Next.
 
 ![agree to install plugin](https://github.com/user-attachments/assets/02792eee-d7d3-47eb-a909-20901dd8269a)
 
+Click Next.
+
 ![review install](https://github.com/user-attachments/assets/e8d6e0da-a57a-450d-b3cb-73ed31a47367)
+
+Choose agree and press Finish.
 
 ![review license](https://github.com/user-attachments/assets/ab856f35-2a4f-41c6-8f1a-7b66d80869b0)
 
+Insert the path `/home/<user>/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`. So the authors inserted `/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
+
 ![locate the package](https://github.com/user-attachments/assets/3c7698b1-ad66-42ad-9c1a-5db7f9432df4)
 
-Path is `/home/tin/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
-
-Done
+Click Apply and Close and you are done.
