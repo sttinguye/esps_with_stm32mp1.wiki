@@ -106,19 +106,16 @@ make kernelversion
 
 ## Configure Linux kernel
 
-Remember that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling tool binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
-
-Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
+Recall that we built our cross-compiling toolchain in directory `$HOME/x-tools`. So the cross compiling toolchain binaries are in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+1. Therefore, before doing anything, we need to add the binaries to our `$PATH` to use the toolchain easily.
 ```
 export PATH=$HOME/x-tools/arm-esps-linux-musleabihf/bin:$PATH
 ```
-
-Specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
+2. Then, we specify the cross-compiler prefix to the toolchain we built earlier, which is the tuple part before "gcc" in our cross-compiling executable name `arm-linux-gcc` in directory `$HOME/x-tools/arm-esps-linux-musleabihf/bin`.
 ```
 export CROSS_COMPILE=arm-linux-
 ```
-
-Additionally, we need to specify which architecture the kernel will build for:
+3. Additionally, we need to specify which architecture to build for:
 ```
 export ARCH=arm
 ```
@@ -153,9 +150,9 @@ Now we will go to into some submenus to configure our kernel.
 In `General architecture-dependent options` submenu:
 * ${\color{red}disable}$ `GCC plugins` option if it is set. This will skip building additional gcc plugins, which we do not need right now.
 
-The following image shows an example.
+  The following image shows an example.
 
-![disable GCC plugin](https://github.com/user-attachments/assets/f428435f-d68e-4b9f-85ff-6ca5a853431b)
+  ![disable GCC plugin](https://github.com/user-attachments/assets/f428435f-d68e-4b9f-85ff-6ca5a853431b)
 
 Exit to the _menuconfig_.
 
@@ -163,15 +160,15 @@ In `System Type` submenu:
 * ${\color{red}disable}$ all SoC support options, except the `STMicroelectronics STM32MP157` options.
 * Remember to ${\color{red}disable}$ all TI options hidden in the `TI OMAP/AM/DM/DRA Family` submenu too.
 
-The following images shows example outputs.
+  The following images shows example outputs.
 
-![disable SoC-1](https://github.com/user-attachments/assets/c11693fd-8f75-44d6-a7ac-9a09d521f4c5)
+  ![disable SoC-1](https://github.com/user-attachments/assets/c11693fd-8f75-44d6-a7ac-9a09d521f4c5)
 
-![disable hidden TI](https://github.com/user-attachments/assets/662f3208-f37e-4137-9424-50b7ae221b1d)
+  ![disable hidden TI](https://github.com/user-attachments/assets/662f3208-f37e-4137-9424-50b7ae221b1d)
 
-![only leave STM32MP15](https://github.com/user-attachments/assets/55c0b2b4-36a9-4fc0-bd45-459985fff4f5)
+  ![only leave STM32MP15](https://github.com/user-attachments/assets/55c0b2b4-36a9-4fc0-bd45-459985fff4f5)
 
-![disable the rest](https://github.com/user-attachments/assets/56d478fc-328c-4781-96cb-2541108a2ec7)
+  ![disable the rest](https://github.com/user-attachments/assets/56d478fc-328c-4781-96cb-2541108a2ec7)
 
 Exit to the _menuconfig_.
 
@@ -226,14 +223,9 @@ In addition to the `.config` file we configure for the kernel, we can change som
 
 For example, `root=` determines the root filesystem, and `console=` determines where the kernel messages are printed on.
 
-To make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use `bootargs` environment variable of U-Boot. So we use the typical syntax `setenv` to set the `bootargs` environment variable: `setenv bootargs console=...`.
+To make U-Boot pass the **kernel command line** (e.g., `root=` and `console=`) to the kernel, we use `bootargs` _U-Boot environment variable_. So we use the typical syntax `setenv` to set the `bootargs` environment variable: `setenv bootargs console=...`.
 
-Open another ${\color{blue}host \space machine's \space terminal}$ session, run this command to set serial communication to the ${\color{green}target}$:
-```
-picocom -b 115200 /dev/ttyACM0
-```
-
-Power on the ${\color{green}target}$ and we obtain a ${\color{green}target's \space terminal}$.
+Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
 
 On your ${\color{green}target's \space terminal}$, enter:
 ```
