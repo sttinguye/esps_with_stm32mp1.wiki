@@ -482,7 +482,7 @@ ssh root@192.168.0.105
 
 _This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
-## 6.2.1. Upload a file from your host machine to your target
+### 6.2.1. Upload a file from your host machine to your target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -495,7 +495,7 @@ On ${\color{green}target's \space terminal}$, enter:
 root@stm32mp1:~# cat /home/root/example.txt
 ```
 
-## 6.2.2. Download a file from your target to your host PC
+### 6.2.2. Download a file from your target to your host PC
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
