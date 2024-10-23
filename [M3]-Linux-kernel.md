@@ -8,6 +8,25 @@ Additionally, chip vendors also have their own version of Linux kernel for their
 
 
 
+## Contents
+
+1. **Setup**
+
+2. **Get Linux kernel sources** \
+   2.1. Get the mainline Linux kernel versions \
+   2.2. Get the stable Linux kernel versions \
+   2.3. Choose a stable Linux kernel version
+
+3. **Configure Linux kernel**
+
+4. **Tips regarding menuconfig**
+
+5. **Compile Linux kernel**
+
+6. **Boot the Linux kernel**
+
+
+
 ## Setup
 
 On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory
