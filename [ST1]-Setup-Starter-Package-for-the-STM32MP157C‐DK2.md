@@ -84,21 +84,19 @@ Why the above command is a little bit complex than the simple one (tar xvf) is i
 The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`
 
 
-## 4.2. Flash image
+## 4.2. Flash image into the SD card
 
-To flash our STM32MP157C-DK2 Discovery kit with the downloaded image, we will use the STM32CubeProgrammer downloaded earlier.
+To flash our STM32MP157C-DK2 Discovery kit with the downloaded image, we will use the _STM32CubeProgrammer_ tool downloaded earlier.
 
-[STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) to know more about the supported Flash memory technologies, and the Flash partitions.
-
-As explained in the [boot chain overview](https://wiki.st.com/stm32mpu/wiki/Boot_chain_overview), the optee boot chain is the default solution delivered by STMicroelectronics. Thus, the steps below use the image for the optee boot chain.
+Visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) to learn more about specifically what partitions we are flashing on.
 
 The following image demonstrate the steps (numbers on the image are the steps):
 
-<ins>Step 1</ins>: Set the boot switches (located at the back of the board) to the OFF position.
+<ins>Step 1</ins>: Set the boot switches (located at the back of the board) to the OFF position so that we are flashing not booting.
 
-![boot mode](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a3dd5865-c2d3-4bb9-a10f-2aa53f4f8ff3)
+![boot mode](https://github.com/user-attachments/assets/1e96c24b-a2c9-48c3-ba71-7b36eab7a00c)
 
-"Boot 1" is grounded (always 0) on the Discovery kits
+Note that "Boot 1" is grounded (always 0) on the Discovery kits.
 
 <ins>Step 2</ins>: Connect the USB Type-C™ (OTG) port to our Ubuntu 22.04 host machine.
 
@@ -406,6 +404,10 @@ Flashing service completed successfully
 Make sure the Switch is switched like the following image to boot the board.
 
 ![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
+
+The reason is that we want to set it to boot from SD card.
+
+![boot mode](https://github.com/user-attachments/assets/5de5ab56-1343-426b-a61b-77331d572670)
 
 
 ## 5.1. Set up Terminal
