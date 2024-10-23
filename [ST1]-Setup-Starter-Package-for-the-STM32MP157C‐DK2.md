@@ -4,55 +4,51 @@ Therefore, this Wiki page serves as a guide to set up **Starter Package** with *
 
 
 
-# 1. Setup
+# 1. Starter Package content
+
+**Starter Package** includes the software image for the **STM32MPU Embedded Software distribution**, which includes:
+  * the binaries for the [OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_distribution).
+  * firmware example(s) for the [STM32Cube MPU Packages](https://wiki.st.com/stm32mpu/wiki/Category:STM32Cube_MPU_Packages).
+
+The following image illustrates the concept. _Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png).
+
+![STM32_MPU_Embedded_Software_Starter_Package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09d65853-5ccd-4c40-9540-652c31e57fed)
+
+
+
+# 2. Setup
 
 Make sure your workspace is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
 
 
-
-# 2. Starter Package content
-
-Starter Package includes:
-* the software image for the STM32MPU Embedded Software distribution, which includes:
-  * the binaries for the OpenSTLinux distribution 
-  * firmware example(s) for the STM32Cube MPU Package
-* the STM32CubeProgrammer tool to install this image on the STM32MP157C‐DK2
-
-![STM32_MPU_Embedded_Software_Starter_Package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09d65853-5ccd-4c40-9540-652c31e57fed)
-
-_Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png)
-
-
-
-# 3. Install the tools
-
-
-## 3.1. Install the STM32CubeProgrammer tool
+## 2.1. Install the STM32CubeProgrammer tool
 
 Head to [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/2.-Install-Tools-(optional)#1-stm32cubeprogrammer-stm32cubeprog) for _STM32CubeProgrammer_ installation steps.
 
 
-## 3.2. Prepare USB serial link to flash using the STM32CubeProgrammer tool
+## 2.2. Prepare USB serial link to flash using the STM32CubeProgrammer tool
 
 Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/an3156-usb-dfu-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf) to flash the image on our microSD card.
 
-On your terminal.
+On your ${\color{blue}host \space machine's \space terminal}$.
 
 Install the libusb1.0 package, which already includes USB DFU mode.
 ```
 sudo apt-get install libusb-1.0-0
 ```
 
-Type the following commands to allow STM32CubeProgrammer to access the USB port.
+Type the following commands to allow _STM32CubeProgrammer_ to access the USB port.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-2.16.0/Drivers/rules
 sudo cp *.* /etc/udev/rules.d/
 ```
 
 
-# 4. Download the image and flash on the microSD card
 
-## 4.1. Download image
+# 3. Download the image and flash on the microSD card
+
+
+## 3.1. Download image
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
@@ -64,7 +60,7 @@ Normally, the software should be downloaded as a tarball file `en.flash-stm32mp1
 
 ![downloaded STM32MP1-Ecosystem-v5.0.0 archive file](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/341dc809-69af-42f0-bc8a-bc056a4bbd48)
 
-If that is the case, then on your terminal, type the following command to locate to directory `$HOME/Downloads/`
+If that is the case, then on your ${\color{blue}host \space machine's \space terminal}$, type the following command to locate to directory `$HOME/Downloads/`
 ```
 cd $HOME/Downloads/
 ```
@@ -74,16 +70,16 @@ Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledo
 mv en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
 
-On your terminal, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then 
+On your ${\color{blue}host \space machine's \space terminal}$, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then 
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
 
-Next, uncompress the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to get the binaries for the different partitions of the image, and the Flash layout files.
+Next, un-compress the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz` to get the binaries for the different partitions of the image, and the Flash layout files.
 ```
 gzip -dc en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz | tar -xvzf -
 ```
-Why the above command is a little bit complex than the simple one (tar xvf) is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
+Why the above command is more complex than a simpler one `tar xvf` is explained in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
 The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`
 
@@ -94,25 +90,19 @@ To flash our STM32MP157C-DK2 Discovery kit with the downloaded image, we will us
 
 Visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) to learn more about specifically what partitions we are flashing on.
 
-The following image demonstrate the steps (numbers on the image are the steps):
+* **Step 1**: Make sure your workspace, which includes board connections, is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
 
-<ins>Step 1</ins>: Set the boot switches (located at the back of the board) to the OFF position so that we are flashing not booting.
+* **Step 2**: Set the boot switches (located at the back of the board) to the OFF position so that we are flashing not booting. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
+
+![STM32MP157C-DK2_jumper_flash](https://github.com/user-attachments/assets/035a57b0-01a8-4310-9a79-775f143c4700)
 
 ![boot mode](https://github.com/user-attachments/assets/1e96c24b-a2c9-48c3-ba71-7b36eab7a00c)
 
 Note that "Boot 1" is grounded (always 0) on the Discovery kits.
 
-<ins>Step 2</ins>: Connect the USB Type-C™ (OTG) port to our Ubuntu 22.04 host machine.
+* **Step 3**: Press the RESET button to reset the board.
 
-<ins>Step 3</ins>: Insert the microSD card into the dedicated slot.
-
-<ins>Step 4</ins>: Connect the power supply to the USB Type-C™ port.
-
-<ins>Step 5</ins>: Press the reset button to reset the board.
-
-![STM32MP157x-DKx_flashing_configuration](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/ccbbb808-c6ec-407a-8c60-a01d8cb96fd0)
-
-Go to the Starter Package directory that contains the binaries and the Flash layout files.
+After doing the 3 steps above. On ${\color{blue}host \space machine's \space terminal}$, go to the Starter Package directory that contains the binaries and the Flash layout files.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1
 ```
@@ -403,9 +393,12 @@ Flashing service completed successfully
 
 
 
-# 5. Boot the target
+# 5. Test the target with a newly flashed SD card
 
-Make sure the Switch is switched like the following image to boot the board.
+
+## 5.1. Boot the target
+
+* **Step 1**: Make sure the Switch is switched like the following image to boot the board. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
 
 ![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
@@ -413,32 +406,41 @@ The reason is that we want to set it to boot from SD card.
 
 ![boot mode](https://github.com/user-attachments/assets/5de5ab56-1343-426b-a61b-77331d572670)
 
+* **Step 2**: Press RESET button of the board to reset it.
 
-## 5.1. Set up Terminal
+After few seconds, the board starts goes through some screens.
 
-Plug the micro USB Type-B to USB Type-A cable to the board's USB port, named CN11 (a.k.a ST-LINK). Run this command. You should see `/dev/ttyACM0` appears
+
+## 5.2. Set up Terminal
+
+Plug the **micro USB Type-B to USB Type-A cable** from your ${\color{blue}host \space machine}$ to the the ${\color{green}target}$'s port named `CN11`/`USB_STLINK`.
+
+On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-sudo dmesg
+sudo dmesg | grep tty
 ```
+
+You should see `ttyACM0: USB ACM device` message appears. So our serial device is `/dev/ttyACM0`.
 
 Run this command to install picocom, a program that communicates with the board through serial port.
 ```
 sudo apt install picocom
 ```
 
-Run this command to see who can read the serial console. You should see that only `root` and members of group `dialout` can read the serial console.
+Run this command to see who can read the serial console.
 ```
 ls -l /dev/ttyACM0
 ```
+You should see that only `root` and members of group `dialout` can read the serial console.
 
-Therefore, you need to run this command to add yourself to the group `dialout`
+Therefore, you need to run this command to add yourself to the group `dialout`.
 ```
 sudo adduser $USER dialout
 ```
 
-You may have to reboot to have everything up to date.
+Reboot the host machine to have everything up to date.
 
-Start the serial communication with this command
+Start the serial communication with this command.
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
@@ -446,9 +448,33 @@ picocom -b 115200 /dev/ttyACM0
 You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 
 
-# 6. Test
+## 5.3. Target startup sequence 
 
-## 6.1. Basic commands
+After completing the above section, we have a complete ${\color{green}target}$ startup sequence to obtain ${\color{green}target's \space terminal}$.
+
+We startup the ${\color{green}target}$ and obtain ${\color{green}target's \space terminal}$:
+
+1. Make sure the Boot Switch `SW11` located at the back of ${\color{green}target}$ is switched ON like the following image. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description).
+
+![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
+
+The reason is that we want to set it to boot from SD card.
+
+![boot mode](https://github.com/user-attachments/assets/5de5ab56-1343-426b-a61b-77331d572670)
+
+2. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`USB_STLINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+
+3. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
+```
+picocom -b 115200 /dev/ttyACM0
+```
+
+4. We obtain a ${\color{green}target's \space terminal}$.
+
+5. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into `CN6` port.
+
+
+## 5.4. Test basic commands
 
 You can have a look at [OpenSTLinux directory structure](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_directory_structure) to know the structure.
 
@@ -484,11 +510,11 @@ ssh root@192.168.0.105
 ```
 
 
-## 6.2. Transfer a file over network (recommended method for transferring a file)
+## 5.5. Transfer a file over network (recommended method)
 
 _This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
-### 6.2.1. Upload a file from your host machine to your target
+### 5.5.1. Upload a file from your host machine to your target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -501,7 +527,7 @@ On ${\color{green}target's \space terminal}$, enter:
 root@stm32mp1:~# cat /home/root/example.txt
 ```
 
-### 6.2.2. Download a file from your target to your host PC
+### 5.5.2. Download a file from your target to your host PC
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
@@ -514,7 +540,7 @@ scp root@192.168.0.105:/home/root/example.txt ./
 ```
 
 
-## 6.3. Transfer a file over serial console (not a recommended method for transferring file)
+## 5.6. Transfer a file over serial console (not a recommended method)
 
 _This section is written based on ST's article on [how to transfer a file over serial console](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
@@ -540,14 +566,14 @@ set stop-bits 1
 set modem none
 ```
 
-### 6.3.1. Download a file from target to host machine
+### 5.6.1. Download a file from target to host machine
 
 On ${\color{blue}host \space machine's \space terminal}$, enter the following command to get the file `/etc/hosts` from the board:
 ```
 kermit kermit_ttyACM0.cfg -g /etc/hosts
 ```
 
-### 6.3.2. Upload a file from host machine to target
+### 5.6.2. Upload a file from host machine to target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter the following command to put the local file `myfile.txt` on the board at specific location: `/home/root/` 
 ```
