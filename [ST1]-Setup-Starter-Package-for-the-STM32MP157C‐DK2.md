@@ -32,7 +32,7 @@ Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/
 
 On your ${\color{blue}host \space machine's \space terminal}$.
 
-Install the libusb1.0 package, which already includes USB DFU mode.
+Install the `libusb-1.0-0` package, which already includes USB DFU mode.
 ```
 sudo apt-get install libusb-1.0-0
 ```
@@ -52,7 +52,7 @@ sudo cp *.* /etc/udev/rules.d/
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
-Download **version 5.0.0** like in the following image. Recalls that we are using release **STM32MP1-Ecosystem-v5.0.0**.
+Download **version 5.0.0** like in the following image. Recall that we are using release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0).
 
 ![STM32MP1-Ecosystem-v5.0.0 download](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/511634e2-0e92-4c40-9109-9e94b97d4e32)
 
@@ -70,7 +70,7 @@ Next, we move the tarball file `en.flash-stm32mp1-openstlinux-6-1-yocto-mickledo
 mv en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
 
-On your ${\color{blue}host \space machine's \space terminal}$, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package` and then 
+On your ${\color{blue}host \space machine's \space terminal}$, type the following commands to locate to directory `$HOME/STM32MPU_workspace/Starter-Package`:
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package
 ```
@@ -81,7 +81,10 @@ gzip -dc en.flash-stm32mp1-openstlinux-6-1-yocto-mickledore-mp1-v23-06-21.tar.gz
 ```
 Why the above command is more complex than a simpler one `tar xvf` is explained in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
-The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`
+The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1`. On your ${\color{blue}host \space machine's \space terminal}$, enter:
+```
+tree $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1
+```
 
 
 ## 4.2. Flash image into the SD card
