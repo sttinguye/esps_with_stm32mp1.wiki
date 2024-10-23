@@ -72,13 +72,25 @@ You can press a combination of `[Ctrl][a]` then `[Ctrl][x]` to exit the session.
 After completing the above section, we have a complete ${\color{green}target}$ startup sequence to obtain ${\color{green}target's \space terminal}$.
 
 We startup the ${\color{green}target}$ and obtain ${\color{green}target's \space terminal}$:
-1. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`USB_STLINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
-2. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
+
+1. Make sure the Boot Switch `SW11` located at the back of ${\color{green}target}$ is switched ON like the following image. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description).
+
+![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
+
+The reason is that we want to set it to boot from SD card.
+
+![boot mode](https://github.com/user-attachments/assets/5de5ab56-1343-426b-a61b-77331d572670)
+
+2. Plug in the **micro USB Type-B to USB Type-A** cable from ${\color{blue}host \space machine}$ to ${\color{green}target}$'s `CN11`/`USB_STLINK` port. Connect the Ethernet cable from ${\color{green}target}$ to Ethernet Switch as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#2-setup-your-real-life-workspace).
+
+3. Open another ${\color{blue}host \space machine's \space terminal}$ window, run this command to set serial communication to the ${\color{green}target}$:
 ```
 picocom -b 115200 /dev/ttyACM0
 ```
-3. We obtain a ${\color{green}target's \space terminal}$.
-4. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into `CN6` port.
+
+4. We obtain a ${\color{green}target's \space terminal}$.
+
+5. Power on the ${\color{green}target}$ by connecting a 5V-3A power supply into `CN6` port.
 
 
 
