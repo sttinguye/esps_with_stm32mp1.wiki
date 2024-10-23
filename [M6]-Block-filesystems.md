@@ -2,6 +2,22 @@ So far, we have been using TFTP protocol to download Linux kernel to our ${\colo
 
 
 
+## Contents
+
+1. **Check what filesystems are enabled**
+
+2. **Add partitions to our SD card**
+
+3. **Mix read-only and read-write filesystems** \
+   3.1. Create SquashFS filesystem \
+   3.2. Use the SquashFS partition as root filesystem  
+
+4. **Put a complete system in the SD card** \
+   4.1. Copy the Linux kernel and DTB to SD card \
+   4.2. Load Linux kernel and DTB from SD card \
+
+
+
 ## Check what filesystems are enabled
 
 Startup the ${\color{green}target}$ as described in [Target startup sequence](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#target-startup-sequence) to obtain a ${\color{green}target's \space terminal}$.
