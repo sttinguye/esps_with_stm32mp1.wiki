@@ -7,6 +7,23 @@ There are 2 ways to build a cross-compiling toolchain:
 This page shows how to use _crosstool-NG_ toolchain generator to build a cross-compiling toolchain.
 
 
+
+## Contents
+
+1. **Set up** 
+
+2. **Get crosstool-NG from its source repository** 
+
+3. **Install crosstool-NG** 
+
+4. **Configure crosstool-NG** 
+
+5. **Build crosstool-NG** 
+
+5. **Test crosstool-NG** 
+
+
+
 ## Set up
 
 Go to `$HOME/STM32MPU_workspace/manual` directory.
@@ -23,9 +40,6 @@ Locate to directory `toolchain`.
 ```
 cd toolchain
 ```
-
-
-## Install necessary packages to build crosstool-NG tool
 
 Type in this command to install necessary packages for our ${\color{blue}host \space machine}$.
 ```
