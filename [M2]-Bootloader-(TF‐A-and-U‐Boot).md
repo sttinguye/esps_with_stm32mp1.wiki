@@ -11,6 +11,35 @@ We will get, configure, compile, and install **TF-A**, which includes TF-A BL2 a
 
 
 
+## Contents
+
+1. **Setup** 
+
+2. **Set up communication through serial port**
+
+3. **Target startup sequence**
+
+4. **U-Boot** \
+   4.1. Get U-Boot from its source repository \
+   4.2. U-Boot configuration \
+   4.3. U-Boot compilation
+
+5. **TF-A** \
+   5.1. Get TF-A from its source repository \
+   5.2. TF-A configuration and compilation
+
+6. **Partition the SD card**
+
+7. **Test the newly flashed SD card on the Target**
+
+8. **Add command(s) to U-Boot Shell**
+
+9. **Explore U-Boot Environment Variables**
+
+10. **Setup Trivial File Transfer Protocol (TFTP) to download files from host machine to target**
+
+
+
 ## Set up
 
 On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory.
