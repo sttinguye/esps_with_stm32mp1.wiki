@@ -67,7 +67,8 @@ ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds for their _ARMv7_
   * Normal World (Non Secure World): OS related stuffs e.g. Linux
   * Secure World: stuffs independent of the OS. E.g., Secure Monitor (SP_MIN or OP_TEE).
 
-Think of the concept like a 4-by-2 Array. The following image shows an example. Source: https://www.embien.com/blog/arm-architecture-registers-exception-model
+Think of the concept like a 4-by-2 Array. The following image shows an example. Source: https://www.embien.com/blog/arm-architecture-registers-exception-model.
+
 ![arm-exception-level-usage](https://github.com/user-attachments/assets/a19bca8c-11ae-4afa-8c54-454f2e4fd1a6)
 
 Hence, we have the concept of **Hardware execution context**, which is composed of a **core**, and a **security mode (World)**.
@@ -161,7 +162,13 @@ In this guide outlines how to customize and streamline the Buildroot process for
 
 ## 2.3. STM32MPU Embedded Software distribution
 
-STM32MPU Embedded Software distribution is a set of software, system build, and development tools created to make it easier to work with ST's STM32MPU variants. _Image source:_ [STM32MPU Embedded Software distribution](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution).
+**STM32MPU Embedded Software distribution** is a set of software, system build, and development tools created to make it easier to work with ST's STM32MPU variants.
+
+Briefly, **STM32MPU Embedded Software distribution** includes:
+* ST's Linux distribution running on Cortex-A core: [OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_distribution).
+* A firmware package running on Cortex-M core: [STM32Cube MPU Packages](https://wiki.st.com/stm32mpu/wiki/Category:STM32Cube_MPU_Packages).
+
+The following image illustrates the concept. _Image source:_ [STM32MPU Embedded Software distribution](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/Category:STM32MPU_Embedded_Software_distribution).
 
 ![STM32MPU_Embedded_Software_distribution](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/8f0da30d-d855-41bb-bfac-1e5fcba566ee)
 
