@@ -67,9 +67,9 @@ ARM defined 4 Exception Levels (Privilege Levels) and 2 Worlds for their _ARMv7_
   * Normal World (Non Secure World): OS related stuffs e.g. Linux
   * Secure World: stuffs independent of the OS. E.g., Secure Monitor (SP_MIN or OP_TEE).
 
-Think of the concept like a 4-by-2 Array. The following image shows an example. Source: https://www.embien.com/blog/arm-architecture-registers-exception-model.
+Think of the concept like a 4-by-2 Array. The following image shows an example. Source: [ARM Exception levels](https://developer.arm.com/documentation/102412/0103/Privilege-and-Exception-levels/Exception-levels).
 
-![arm-exception-level-usage](https://github.com/user-attachments/assets/a19bca8c-11ae-4afa-8c54-454f2e4fd1a6)
+![arm-exception-level-usage](https://github.com/user-attachments/assets/403fdae3-d7c8-4b62-93d4-4483721015e3)
 
 Hence, we have the concept of **Hardware execution context**, which is composed of a **core**, and a **security mode (World)**.
 
