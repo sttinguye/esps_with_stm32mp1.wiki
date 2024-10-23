@@ -13,6 +13,16 @@ The following diagram illustrates how NFS works.
 
 
 
+## Contents
+
+1. **Setup NFS server**
+
+2. **Configure kernel to allow NFS**
+
+3. **Boot the kernel with our NFS**
+
+
+
 ## Set up NFS server
 
 On ${\color{blue}host \space machine}$, go to `$HOME/STM32MPU_workspace/manual` directory
