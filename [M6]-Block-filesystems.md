@@ -394,7 +394,7 @@ The reason is that we will edit _U-Boot environment variable_ `bootargs`. Since 
 
 Furthermore, we need to save our _U-Boot environment variable_ `bootargs` where we configured it to mount rootfs on NFS. This saved version `bootargsnfs` will become handy in the future when we need to use NFS again.
 ```
-setenv bootargsnfs ${bootargs}
+STM32MP> setenv bootargsnfs ${bootargs}
 ```
 
 On your ${\color{green}target's \space terminal}$, enter:
@@ -407,6 +407,16 @@ Edit `bootargs` like the following and hit `[Enter]`:
 console=ttySTM0,115200 root=/dev/mmcblk0p5 rootwait
 ```
 * The option `rootwait` tells the kernel to wait for the SD card to be initialized before actually mounting the root filesystem because SD cards are detected asynchronously by the kernel and the kernel might mount root filesystem too early. 
+
+Check to confirm:
+```
+STM32MP> printenv bootargsnfs
+```
+
+Your ${\color{green}target's \space terminal}$ should print:
+```
+bootargsnfs=console=ttySTM0,115200 root=/dev/nfs ip=<target's IP> nfsroot=<host's IP>:/home/<username>/STM32MPU_workspace/manual/nfsroot,nfsvers=3,tcp rw
+```
 
 Check to confirm:
 ```
