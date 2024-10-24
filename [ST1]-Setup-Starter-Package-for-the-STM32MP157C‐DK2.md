@@ -21,29 +21,6 @@ The following image illustrates the concept. _Image source_: [Starter Package](h
 Make sure your workspace is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
 
 
-## 2.1. Install the STM32CubeProgrammer tool
-
-Head to [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/2.-Install-Tools-(optional)#1-stm32cubeprogrammer-stm32cubeprog) for _STM32CubeProgrammer_ installation steps.
-
-
-## 2.2. Prepare USB serial link to flash using the STM32CubeProgrammer tool
-
-Let's use the [USB in DFU mode](https://www.st.com/resource/en/application_note/an3156-usb-dfu-protocol-used-in-the-stm32-bootloader-stmicroelectronics.pdf) to flash the image on our microSD card.
-
-On your ${\color{blue}host \space machine's \space terminal}$.
-
-Install the `libusb-1.0-0` package, which already includes USB DFU mode.
-```
-sudo apt-get install libusb-1.0-0
-```
-
-Type the following commands to allow _STM32CubeProgrammer_ to access the USB port.
-```
-cd $HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-2.16.0/Drivers/rules
-sudo cp *.* /etc/udev/rules.d/
-```
-
-
 
 # 3. Download the image and flash on the microSD card
 
