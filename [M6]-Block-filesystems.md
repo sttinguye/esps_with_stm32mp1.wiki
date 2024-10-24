@@ -281,7 +281,16 @@ To unmount the 6th partition of SD card (partition _data_), we can execute these
 ~# sync
 ```
 
-We would like the target to auto-mount `/dev/mmcblk0p6` on directory `/data`. To do this, simply add the line `mount -t ext4 /dev/mmcblk0p6 /data` to `$HOME/STM32MPU_workspace/manual/nfsroot/etc/init.d` file.
+We would like the target to auto-mount `/dev/mmcblk0p6` on directory `/data`. To do this, simply add the line `mount -t ext4 /dev/mmcblk0p6 /data` to `$HOME/STM32MPU_workspace/manual/nfsroot/etc/init.d/rcS` file. ${\color{blue}host \space machine's \space terminal}$, enter:
+```
+sudo nano $HOME/STM32MPU_workspace/manual/nfsroot/etc/init.d/rcS
+```
+
+Add 1 line:
+```
+mount -t ext4 /dev/mmcblk0p6 /data
+```
+Save and exit.
 
 
 
