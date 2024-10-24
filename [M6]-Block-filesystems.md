@@ -343,9 +343,9 @@ You should see the terminal displays contents just like our original `nfsroot` d
 Now, we un-mount the_SquashFS_ filesystem image.
 ```
 cd
-sudo umount /home/tin/STM32MPU_workspace/manual/nfsroot.sqfs
+sudo umount /home/<username>/STM32MPU_workspace/manual/nfsroot.sqfs
 ```
-Replace `tin` by your ${\color{blue}host \space machine}$'s username.
+Replace `<username>` by your ${\color{blue}host \space machine}$'s username.
 
 **Shutdown your ${\color{green}target}$ by using `halt` command then power off. Plug the SD card out of your ${\color{green}target}$, then plug the SD card into your ${\color{blue}host \space machine}$**.
 
