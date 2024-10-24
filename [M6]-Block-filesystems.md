@@ -28,7 +28,7 @@ There are generally 2 ways to check what filesystems are enabled: check from ${\
 
 1. Checking from ${\color{green}target}$ is straightforward:
 ```
-~ # cat /proc/filesystem
+~ # cat /proc/filesystems
 ```
 Find `squashfs` and `ext4` in the texts the terminal returns. You can also use `cat /proc/filesystem | grep squashfs` to find faster.
 
@@ -101,7 +101,7 @@ In `File systems` submenu:
 > ls -l /srv/tftp/
 > ```
 >
-> Finally, reset ${\color{green}target}$ then check the command `cat /proc/filesystem` again.
+> Finally, reset ${\color{green}target}$ then check the command `cat /proc/filesystems` again.
 
 
 
