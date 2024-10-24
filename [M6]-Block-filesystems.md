@@ -392,6 +392,11 @@ Drag the window of your ${\color{green}target's \space terminal}$ to lengthen it
 
 The reason is that we will edit _U-Boot environment variable_ `bootargs`. Since the content of `bootargs` is quite long and ${\color{green}target's \space terminal}$ will tend to behave strange when it cannot displays all content on 1 line, we need to lengthen the terminal's window in horizontal direction to avoid errors.
 
+Furthermore, we need to save our _U-Boot environment variable_ `bootargs` where we configured it to mount rootfs on NFS. This saved version `bootargsnfs` will become handy in the future when we need to use NFS again.
+```
+setenv bootargsnfs ${bootargs}
+```
+
 On your ${\color{green}target's \space terminal}$, enter:
 ```
 STM32MP> editenv bootargs
