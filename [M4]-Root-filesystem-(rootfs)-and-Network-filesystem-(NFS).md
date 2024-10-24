@@ -50,6 +50,8 @@ Edit the file `/etc/exports` to connect the NFS server, which is our ${\color{bl
 sudo nano /etc/exports
 ```
 
+Drag your terminal to lengthen it in the horizontal direction to edit easily.
+
 > [!IMPORTANT]
 > Recall in [the previous section about obtaining local IP address for host machine and target](https://github.com/sttinguye/esps_with_stm32mp1/wiki/%5BM2%5D-Bootloader-(TF%E2%80%90A-and-U%E2%80%90Boot)#obtain-local-ip-addresses):
 > * the authors' ${\color{blue}host \space machine}$ has local IP address `192.168.0.102`.
@@ -207,13 +209,13 @@ However, the kernel also gives the error `devtmpfs: error mounting -2`. The foll
 
 ![devtmpfs error mounting](https://github.com/user-attachments/assets/067aefa9-fd65-4a27-ac04-408fab1b7c8f)
 
-This error means that our kernel tried to mount the _devtmpfs_ filesystem in directory `/dev/` in root filesystem. Directory `/dev/` in root filesystem is the directory `dev/` under directory `/home/tin/STM32MPU_workspace/manual/nfsroot/`. We have not created any directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory yet.
+This error means that our kernel tried to mount the _devtmpfs_ filesystem in directory `/dev/` in root filesystem. Directory `/dev/` in root filesystem is the directory `dev/` under directory `/$HOME/STM32MPU_workspace/manual/nfsroot/`. We have not created any directory under `/$HOME/STM32MPU_workspace/manual/nfsroot/` directory yet.
 
 _devtmpfs_ filesystem is an essential element of Linux, it includes things like `/dev/tty#` and `/dev/ttyS#`. _devtmpfs_ indicates devices as they are connected.
 
-In order to fix this problem, we created a `dev/` directory under `/home/tin/STM32MPU_workspace/manual/nfsroot/` directory. On your ${\color{blue}host \space machine's \space terminal}$, enter:
+In order to fix this problem, we created a `dev/` directory under `/$HOME/STM32MPU_workspace/manual/nfsroot/` directory. On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-mkdir /home/tin/STM32MPU_workspace/manual/nfsroot/dev/
+mkdir /$HOME/STM32MPU_workspace/manual/nfsroot/dev/
 ```
 
 Press the RESET button of the ${\color{green}target}$.
