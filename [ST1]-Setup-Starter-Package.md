@@ -103,6 +103,7 @@ STM32_Programmer_CLI -l usb
 The terminal should show something like the following.
 
 
+
 Flash the microSD card with the image for the optee boot chain
 ```
 STM32_Programmer_CLI -c port=usb1 -w flashlayout_st-image-weston/optee/FlashLayout_sdcard_stm32mp157c-dk2-optee.tsv
