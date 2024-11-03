@@ -66,55 +66,42 @@ tree $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1
 
 To flash our ${\color{green}target}$ with the downloaded image, we will use the _STM32CubeProgrammer_ tool downloaded earlier.
 
-to learn more about specifically what partitions we are flashing on.Visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) 
+To learn what partitions we are flashing on, visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping).
 
 * **Step 1**: Make sure your workspace, which includes board connections, is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
 
-* **Step 2**: Set the boot switches (located at the back of the board) to the OFF position so that we are flashing not booting. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
+* **Step 2**: Set the boot switches (located at the back of the board) to the **OFF** position so that we are flashing not booting. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
 
 ![STM32MP157C-DK2_jumper_flash](https://github.com/user-attachments/assets/035a57b0-01a8-4310-9a79-775f143c4700)
 
 ![boot mode](https://github.com/user-attachments/assets/1e96c24b-a2c9-48c3-ba71-7b36eab7a00c)
 
-Note that "Boot 1" is grounded (always 0) on the Discovery kits.
+Note that "Boot 1" is grounded (always 0) on our ${\color{green}target}$.
 
 * **Step 3**: Press the RESET button to reset the board.
 
-After doing the 3 steps above. On ${\color{blue}host \space machine's \space terminal}$, go to the Starter Package directory that contains the binaries and the Flash layout files.
+After doing the 3 steps above. On ${\color{blue}host \space machine's \space terminal}$, go to the _Starter Package_ directory that contains the binaries and the Flash layout files.
 ```
 cd $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1
 ```
 
-Check that the STM32CubeProgrammer tool is installed and accessible; if not, go to the installation procedure
+Check if the _STM32CubeProgrammer_ tool is installed and works or not.
 ```
-export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-2.16.0/bin:$PATH
+export PATH=$HOME/STM32MPU_workspace/STM32MPU-Tools/STM32CubeProgrammer-2.17.0/bin:$PATH
 STM32_Programmer_CLI --h
 ```
 
-Get the device port location for the USB link
+Your ${\color{blue}host \space machine's \space terminal}$ should display like the following image.
+
+![STM32_Programmer_CLI --h](https://github.com/user-attachments/assets/c27afdb1-569c-403d-b267-c79343dfe39d)
+
+On your ${\color{blue}host \space machine's \space terminal}$, find the `DEVICE_PORT_LOCATION` parameter value for the USB link.
 ```
 STM32_Programmer_CLI -l usb
 ```
 
-The terminal should show something like the following
-```
-      -------------------------------------------------------------------
-                        STM32CubeProgrammer v2.16.0
-      -------------------------------------------------------------------
+The terminal should show something like the following.
 
-=====  DFU Interface   =====
-
-Total number of available STM32 device in DFU mode: 1
-
-  Device Index           : USB1
-  USB Bus Number         : 003
-  USB Address Number     : 001
-  Product ID             : DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000
-  Serial number          : 002A001A3338510939303435
-  Firmware version       : 0x0110
-  Device ID              : 0x0500
-
-```
 
 Flash the microSD card with the image for the optee boot chain
 ```
