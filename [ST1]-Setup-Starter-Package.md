@@ -1,12 +1,12 @@
-As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our STM32MP157C-DK2 Discovery kit.
+As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our ${\color{green}target}$ (**STM32MP157C-DK2** Discovery kit).
 
-Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our STM32MP157C-DK2.
+Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our ${\color{green}target}$.
 
 
 
 # 1. Starter Package content
 
-**Starter Package** includes the software image for the **STM32MPU Embedded Software distribution**, which includes:
+Briefly, **Starter Package** includes the software image for the **STM32MPU Embedded Software distribution**, which includes:
   * the binaries for the [OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_distribution).
   * firmware example(s) for the [STM32Cube MPU Packages](https://wiki.st.com/stm32mpu/wiki/Category:STM32Cube_MPU_Packages).
 
@@ -18,14 +18,11 @@ The following image illustrates the concept. _Image source_: [Starter Package](h
 
 # 2. Setup
 
-Make sure your workspace is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
+Make sure your workspace is setup as described in [this setup](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup). Additionally, you must install the _STM32CubeProgrammer_ as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/2.-Install-Tools-(optional)#1-stm32cubeprogrammer-stm32cubeprog).
 
 
 
-# 3. Download the image and flash on the microSD card
-
-
-## 3.1. Download image
+# 3. Download software image
 
 Go to [STM32MP1 OpenSTLinux Starter Package download page](https://www.st.com/en/embedded-software/stm32mp1starter.html#get-software).
 
@@ -64,11 +61,12 @@ tree $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1
 ```
 
 
-## 4.2. Flash image into the SD card
 
-To flash our STM32MP157C-DK2 Discovery kit with the downloaded image, we will use the _STM32CubeProgrammer_ tool downloaded earlier.
+# 4. Flash the image
 
-Visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) to learn more about specifically what partitions we are flashing on.
+To flash our ${\color{green}target}$ with the downloaded image, we will use the _STM32CubeProgrammer_ tool downloaded earlier.
+
+to learn more about specifically what partitions we are flashing on.Visit the article [STM32 MPU Flash mapping](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_Flash_mapping) 
 
 * **Step 1**: Make sure your workspace, which includes board connections, is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
 
