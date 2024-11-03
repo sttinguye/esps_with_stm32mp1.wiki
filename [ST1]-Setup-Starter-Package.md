@@ -530,85 +530,30 @@ ssh root@192.168.0.107
 
 # 6. Transfer files over network (recommended method)
 
-_This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
-## 6.1. Upload a file from your host machine to your target
+## 6.1. Upload a file from host machine to target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-echo "scp example: from host PC to board" > ./example.txt
-scp ./example.txt root@192.168.0.105:/home/root
+cd $HOME/STM32MPU_workspace/tmp/
+echo "hello from host to target" > ./host_to_target.txt
+scp ./host_to_target.txt root@192.168.0.107:/home/root
 ```
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
-root@stm32mp1:~# cat /home/root/example.txt
+root@stm32mp1:~# cat /home/root/host_to_target.txt
 ```
 
-## 6.2. Download a file from your target to your host PC
+
+## 6.2. Download a file from target to host machine
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
-root@stm32mp1:~# echo "scp example: from board to host PC" > /home/root/example.txt
+root@stm32mp1:~# echo "hello from target to host" > /home/root/target_to_host.txt
 ```
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-scp root@192.168.0.105:/home/root/example.txt ./
+scp root@192.168.0.107:/home/root/target_to_host.txt ./
 ```
-
-
-# 7. Transfer a file over serial console (not a recommended method)
-
-_This section is written based on ST's article on [how to transfer a file over serial console](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
-
-On ${\color{blue}host \space machine's \space terminal}$, enter:
-```
-sudo apt-get install ckermit
-```
-
-On ${\color{blue}host \space machine's \space terminal}$, enter:
-```
-sudo nano kermit_ttyACM0.cfg
-```
-
-On ${\color{blue}host \space machine's \space terminal}$, enter:
-```
-set line /dev/ttyACM0
-set speed 115200
-set carrier-watch off
-set flow-control none
-set prefixing all
-set parity none
-set stop-bits 1
-set modem none
-```
-
-## 7.1. Download a file from target to host machine
-
-On ${\color{blue}host \space machine's \space terminal}$, enter the following command to get the file `/etc/hosts` from the board:
-```
-kermit kermit_ttyACM0.cfg -g /etc/hosts
-```
-
-## 7.2. Upload a file from host machine to target
-
-On ${\color{blue}host \space machine's \space terminal}$, enter the following command to put the local file `myfile.txt` on the board at specific location: `/home/root/` 
-```
-kermit kermit_ttyACM0.cfg -s myfile.txt
-```
-
-> [!NOTE]
-> To close the kermit session properly, don't forget to run the following command: 
-> ```
-> kermit kermit_ttyACM0.cfg -f
-> ```
-
-> [!TIP]
-> If you encounter this kind of message (or if the command line is stuck, and displays random characters) when executing a command like `kermit kermit_ttyACM0.cfg -s /etc/hosts`
-> ```
-> Locked by process 24320
-> can't open device
-> ```
-> 
-> Please kill/close the serial console application (picocom on Linux) 
