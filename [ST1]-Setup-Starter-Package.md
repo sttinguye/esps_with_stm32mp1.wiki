@@ -526,8 +526,6 @@ On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ssh root@192.168.0.107
 ```
 
-![ssh example](https://github.com/user-attachments/assets/0a57830d-0388-4aad-b22f-0d843c9f2718)
-
 
 
 # 6. Transfer files over network (recommended method)
