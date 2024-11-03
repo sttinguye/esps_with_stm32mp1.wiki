@@ -557,3 +557,8 @@ On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
 scp root@192.168.0.107:/home/root/target_to_host.txt ./
 ```
+
+On ${\color{blue}host \space machine's \space terminal}$, enter:
+```
+cat $HOME/STM32MPU_workspace/tmp/target_to_host.txt
+```
