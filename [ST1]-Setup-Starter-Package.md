@@ -95,6 +95,14 @@ Your ${\color{blue}host \space machine's \space terminal}$ should display like t
 
 ![STM32_Programmer_CLI --h](https://github.com/user-attachments/assets/c27afdb1-569c-403d-b267-c79343dfe39d)
 
+We have the following command formula to flash our ${\color{green}target}$ (**please do not copy this command yet**):
+```
+STM32_Programmer_CLI -c port=<DEVICE_PORT_LOCATION> -w [<file.tsv>]
+```
+where:
+* `<file.tsv>` is the path to the file with format `*.tsv`, which is a file format that _STM32CubeProgrammer_ uses to flash our SD card. To learn more about this, you can visit ST's article on [Flash programming principle](https://wiki.st.com/stm32mpu/wiki/STM32CubeProgrammer#Flash_programming_principles).
+* `<DEVICE_PORT_LOCATION>` is which USB port we will use to flash our ${\color{green}target}$. How to find `<DEVICE_PORT_LOCATION>` will be discussed below.
+
 On your ${\color{blue}host \space machine's \space terminal}$, find the `DEVICE_PORT_LOCATION` parameter value for the USB link.
 ```
 STM32_Programmer_CLI -l usb
@@ -102,9 +110,13 @@ STM32_Programmer_CLI -l usb
 
 The terminal should show something like the following.
 
+![STM32_Programmer_CLI -l usb](https://github.com/user-attachments/assets/e999e559-1333-41ab-8b5c-0e2f98438d4e)
 
+As you can see from the above image, "Device Index: USB1" means that `DEVICE_PORT_LOCATION` is `usb1` (in lower case).
 
-Flash the microSD card with the image for the optee boot chain
+Additionally, our ${\color{green}target}$ is the **STM32MP157C-DK2** board. So we will use the file `flashlayout_st-image-weston/optee/FlashLayout_sdcard_stm32mp157c-dk2-optee.tsv`.
+
+Now, we can flash our microSD card.
 ```
 STM32_Programmer_CLI -c port=usb1 -w flashlayout_st-image-weston/optee/FlashLayout_sdcard_stm32mp157c-dk2-optee.tsv
 ```
@@ -116,7 +128,7 @@ A successful flashing outputs the following log:
 
 ```
       -------------------------------------------------------------------
-                        STM32CubeProgrammer v2.16.0                  
+                        STM32CubeProgrammer v2.17.0                  
       -------------------------------------------------------------------
 
 
@@ -147,7 +159,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:01.718
+Time elapsed during download operation: 00:00:01.867
 
 RUNNING Program ... 
   PartID:      :0x01 
@@ -164,7 +176,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:01.426
+Time elapsed during download operation: 00:00:02.184
 
 RUNNING Program ... 
   PartID:      :0x03 
@@ -212,7 +224,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:00.103
+Time elapsed during download operation: 00:00:00.139
 
 RUNNING Program ... 
   PartID:      :0x04 
@@ -229,7 +241,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:00.104
+Time elapsed during download operation: 00:00:00.153
 
 RUNNING Program ... 
   PartID:      :0x05 
@@ -280,7 +292,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:00.645
+Time elapsed during download operation: 00:00:00.878
 
 RUNNING Program ... 
   PartID:      :0x08 
@@ -297,7 +309,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:39.584
+Time elapsed during download operation: 00:00:48.219
 
 RUNNING Program ... 
   PartID:      :0x10 
@@ -314,7 +326,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:00:09.622
+Time elapsed during download operation: 00:00:12.505
 
 RUNNING Program ... 
   PartID:      :0x11 
@@ -331,7 +343,7 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:06:19.366
+Time elapsed during download operation: 00:08:08.042
 
 RUNNING Program ... 
   PartID:      :0x12 
@@ -348,13 +360,12 @@ Download in Progress:
 [==================================================] 100% 
 
 File download complete
-Time elapsed during download operation: 00:01:21.861
+Time elapsed during download operation: 00:01:47.037
 
 RUNNING Program ... 
   PartID:      :0x13 
 Start operation done successfully at partition 0x13
 Flashing service completed successfully
-
 ```
 
 
@@ -364,7 +375,9 @@ Flashing service completed successfully
 
 ## 5.1. Boot the target
 
-* **Step 1**: Make sure the Switch is switched like the following image to boot the board. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
+* **Step 1**: Make sure your workspace, which includes board connections, is setup as described in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#22-maximal-setup).
+
+* **Step 2**: Set the boot switches (located at the back of the board) to the **ON** position so that we are booting not flashing. _Image source:_ [STM32MP157x-DKx - hardware description](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_hardware_description)
 
 ![STM32MP157x-DKx_boot_switches_microSD_card](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/c22a45ba-935d-4dfe-98db-69738f02f09d)
 
@@ -372,9 +385,9 @@ The reason is that we want to set it to boot from SD card.
 
 ![boot mode](https://github.com/user-attachments/assets/5de5ab56-1343-426b-a61b-77331d572670)
 
-* **Step 2**: Press RESET button of the board to reset it.
+* **Step 3**: Press RESET button of the board to reset it.
 
-After few seconds, the board starts goes through some screens.
+After few seconds, the board starts going through some screens.
 
 
 ## 5.2. Set up Terminal
@@ -446,6 +459,24 @@ You can have a look at [OpenSTLinux directory structure](https://wiki.st.com/stm
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
+root@stm32mp1:~# cat /etc/build
+```
+The above command displays distribution specific information.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
+root@stm32mp1:~# grep DISTRO_CODENAME /etc/build
+```
+The above command prints Yocto Project.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
+root@stm32mp1:~# cat /etc/os-release
+```
+The above command also prints distribution specific information.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
 root@stm32mp1:~# uname -a
 ```
 The command above print system information.
@@ -454,33 +485,56 @@ On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# cat /proc/version
 ```
-The command above print Linux kernel and GCC versions
+The command above print Linux kernel version and GCC version.
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# df -h
 ```
-The command above print the amount of disk space available on all mounted file systems
+The command above print the filesystems and their mountpoints.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
+root@stm32mp1:~# weston --version
+```
+The above command prints Weston version.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
+root@stm32mp1:~# gst-play-1.0 --version
+```
+The above command prints GStreamer version.
+
+On ${\color{green}target's \space terminal}$, enter:
+```
+root@stm32mp1:~# cat /sys/kernel/debug/gc/version
+```
+The above command prints GPU version.
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
 root@stm32mp1:~# ip addr show end0
 ```
-The command above get board IP address
+The command above get board IP address.
 
-The authors' ${\color{green}target's \space terminal}$ returns `inet 192.168.0.105/24`. So the ${\color{green}target}$'s local IP address is `192.168.0.105`. **Note that your terminal will return differently**.
+The authors' ${\color{green}target's \space terminal}$ returns `inet 192.168.0.107/24`. So the ${\color{green}target}$'s local IP address is `192.168.0.107`. **Note that your terminal will return differently**.
 
-We can make a ssh connection to the ${\color{green}target}$ by entering the following command on ${\color{blue}host \space machine's \space terminal}$:
+We can make a ssh connection to the ${\color{green}target}$ by entering the following command on ${\color{blue}host \space machine's \space terminal}$.
+
+On your ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
-ssh root@192.168.0.105
+ssh root@192.168.0.107
 ```
 
+![ssh example](https://github.com/user-attachments/assets/0a57830d-0388-4aad-b22f-0d843c9f2718)
 
-## 5.5. Transfer a file over network (recommended method)
+
+
+# 6. Transfer files over network (recommended method)
 
 _This section is written based on ST's article on [how to transfer a file over network](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
-### 5.5.1. Upload a file from your host machine to your target
+## 6.1. Upload a file from your host machine to your target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter:
 ```
@@ -493,7 +547,7 @@ On ${\color{green}target's \space terminal}$, enter:
 root@stm32mp1:~# cat /home/root/example.txt
 ```
 
-### 5.5.2. Download a file from your target to your host PC
+## 6.2. Download a file from your target to your host PC
 
 On ${\color{green}target's \space terminal}$, enter:
 ```
@@ -506,7 +560,7 @@ scp root@192.168.0.105:/home/root/example.txt ./
 ```
 
 
-## 5.6. Transfer a file over serial console (not a recommended method)
+# 7. Transfer a file over serial console (not a recommended method)
 
 _This section is written based on ST's article on [how to transfer a file over serial console](https://wiki.st.com/stm32mpu/wiki/How_to_transfer_a_file_over_serial_console)_
 
@@ -532,14 +586,14 @@ set stop-bits 1
 set modem none
 ```
 
-### 5.6.1. Download a file from target to host machine
+## 7.1. Download a file from target to host machine
 
 On ${\color{blue}host \space machine's \space terminal}$, enter the following command to get the file `/etc/hosts` from the board:
 ```
 kermit kermit_ttyACM0.cfg -g /etc/hosts
 ```
 
-### 5.6.2. Upload a file from host machine to target
+## 7.2. Upload a file from host machine to target
 
 On ${\color{blue}host \space machine's \space terminal}$, enter the following command to put the local file `myfile.txt` on the board at specific location: `/home/root/` 
 ```
