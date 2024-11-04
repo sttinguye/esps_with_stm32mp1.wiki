@@ -12,19 +12,11 @@ Therefore, this Wiki page serves as a guide to set up **Developer Package** with
 
 2. **Setup** 
 
-3. **** 
+3. **Install components for Arm Cortex-A development** \
+   3.1. SDK \
+   5.2. OpenSTLinux BSP packages \
 
-4. **** 
-
-5. **** \
-   5.1.  \
-   5.2.  \
-   5.3.  \
-   5.4. 
-
-6. **** \
-   6.1.  \
-   6.2.  \
+4. **Install components for Arm Cortex-M4 development (STM32CubeMP1 Package)** 
 
 
 
@@ -123,6 +115,8 @@ Run the SDK installation script.
 
 The SDK is now installed in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
+![sdk installation success](https://github.com/user-attachments/assets/b91fbc2b-7085-48af-adbc-ba32851d1cbf)
+
 Refer to [Standard SDK directory structure](https://wiki.st.com/stm32mpu/wiki/Standard_SDK_directory_structure) for details of the resulting directory structure of the installed SDK.
 
 > [!WARNING]
@@ -174,13 +168,13 @@ Otherwise, The OpenSTLinux SDK is started.
 
 ## 3.2. OpenSTLinux BSP packages
 
-it is mandatory only if you want to modify the BSP (Linux kernel, TF-A, U-Boot, OP-TEE OS), or to add external out-of-tree Linux kernel modules.
+It is mandatory if you want to modify the BSP (Linux kernel, TF-A, U-Boot, OP-TEE OS), or to add external out-of-tree Linux kernel modules.
 
 ### 3.2.1. Install OpenSTLinux BSP packages
 
-Go to [STM32MP1 Developer Package download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software).
+Go to [STM32MP1 Developer Package download page](https://www.st.com/en/embedded-software/stm32mp1dev.html#get-software) again.
 
-Find `MP1-DEV-SRC`, which is OpenSTLinux BSP package.
+Find `MP1-DEV-SRC`, which is _OpenSTLinux BSP_ package.
 
 ![STM32MP1 Developer Package - OpenSTLinux BSP package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6af21814-5582-4eb8-8e8a-c4713c80e057)
 
@@ -197,7 +191,7 @@ If that is the case, then on your terminal, type the following command to locate
 cd $HOME/Downloads/
 ```
 
-Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#34-create-our-workspace).
+Next, we move the tarball file `en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier.
 ```
 mv en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.gz $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
@@ -219,9 +213,6 @@ The OpenSTLinux BSP components are now in directory `$HOME/STM32MPU_workspace/ST
 
 # 4. Install components for Arm Cortex-M4 development (STM32CubeMPU Package)
 
-
-## 4.2. Install the STM32CubeMPU Package
-
 Go to [STM32CubeMP1 Package download page](https://www.st.com/en/embedded-software/stm32cubemp1.html#get-software).
 
 Download _STM32CubeMP1_ package version `1.6.0` like the following image.
@@ -237,7 +228,7 @@ If that is the case, then on your terminal, type the following command to locate
 cd $HOME/Downloads/
 ```
 
-Next, we move the archive file `en.STM32Cube_FW_MP1_V1.6.0.zip` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier in [this section](https://github.com/sttinguye/esps_with_stm32mp1/wiki/1.-Setup-Workspace#34-create-our-workspace).
+Next, we move the archive file `en.STM32Cube_FW_MP1_V1.6.0.zip` to our directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package` created earlier.
 ```
 mv en.STM32Cube_FW_MP1_V1.6.0.zip $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package
 ```
