@@ -14,7 +14,7 @@ Therefore, this Wiki page serves as a guide to set up **Developer Package** with
 
 3. **Install components for Arm Cortex-A development** \
    3.1. SDK \
-   3.2. OpenSTLinux BSP packages \
+   3.2. OpenSTLinux BSP packages 
 
 4. **Install components for Arm Cortex-M4 development (STM32CubeMP1 Package)** 
 
