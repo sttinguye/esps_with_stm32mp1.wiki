@@ -18,6 +18,8 @@ Therefore, this Wiki page serves as a guide to set up **Developer Package** with
 
 4. **Install components for Arm Cortex-M4 development (STM32CubeMP1 Package)** 
 
+5. **Test the target with a hello-world application**
+
 
 
 # 1. Developer Package content
@@ -244,3 +246,11 @@ unzip en.STM32Cube_FW_MP1_V1.6.0.zip
 ```
 
 The result is directory `STM32Cube_FW_MP1_V1.6.0`.
+
+
+
+# 5. Test the target with a hello-world application
+
+We can create, build and execute a simple C code application using the freshly installed SDK.
+
+Please head to this ST's [article on creating a hello world application with GTK](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157x-DK2/Develop_on_Arm%C2%AE_Cortex%C2%AE-A7/Create_a_simple_hello-world_application) for instructions.
