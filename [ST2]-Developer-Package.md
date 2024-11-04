@@ -117,9 +117,7 @@ Run the SDK installation script.
 
 The SDK is now installed in the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`.
 
-![sdk installation success](https://github.com/user-attachments/assets/b91fbc2b-7085-48af-adbc-ba32851d1cbf)
-
-Refer to [Standard SDK directory structure](https://wiki.st.com/stm32mpu/wiki/Standard_SDK_directory_structure) for details of the resulting directory structure of the installed SDK.
+For specific explanations about each file and directory of `SDK` directory, please refer to [Standard SDK directory structure](https://wiki.st.com/stm32mpu/wiki/Standard_SDK_directory_structure).
 
 > [!WARNING]
 > The OpenSTLinux SDK install is now complete, do **NOT** move or rename the directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/SDK`. 
@@ -209,7 +207,9 @@ gzip -dc en.sources-stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21.tar.
 ```
 The reason why the above command is quite complex for an uncompress job is in this [forum answer](https://superuser.com/questions/841865/extracting-a-tar-gz-file-returns-this-does-not-look-like-a-tar-archive).
 
-The OpenSTLinux BSP components are now in directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`.
+The _OpenSTLinux BSP_ components are now in directory `$HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Developer-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`.
+
+For specific explanations about each file and directory in _OpenSTLinux BSP_ directory `stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/sources/arm-ostl-linux-gnueabi`, please refer to [here](https://wiki.st.com/stm32mpu/wiki/STM32MPU_Developer_Package#Installing_the_OpenSTLinux_BSP_packages).
 
 
 
@@ -246,6 +246,8 @@ unzip en.STM32Cube_FW_MP1_V1.6.0.zip
 ```
 
 The result is directory `STM32Cube_FW_MP1_V1.6.0`.
+
+For specific explanations about each file and directory in _STM32CubeMP1_ directory `STM32Cube_FW_MP1_V1.6.0`, please refer to [STM32CubeMP15 Package structure](https://wiki.st.com/stm32mpu/wiki/STM32CubeMP15_Package#STM32CubeMP15_Package_structure).
 
 
 
