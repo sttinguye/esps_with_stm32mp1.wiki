@@ -82,6 +82,8 @@ The binaries and the Flash layout files are in the directory `$HOME/STM32MPU_wor
 tree $HOME/STM32MPU_workspace/STM32MPU-Ecosystem-v5.0.0/Starter-Package/stm32mp1-openstlinux-6.1-yocto-mickledore-mp1-v23.06.21/images/stm32mp1
 ```
 
+For the specific explanations of each file in the directory `stm32mp1`, please refer to [here](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Image_download).
+
 
 
 # 4. Flash the image
