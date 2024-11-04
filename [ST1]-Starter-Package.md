@@ -1,4 +1,4 @@
-As mentioned earlier, we use the **Starter Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our ${\color{green}target}$ (**STM32MP157C-DK2** Discovery kit).
+As mentioned earlier, we use the **Starter Package** and **Developer Package** of the [STM32MP157x-DKx - software distributions](https://wiki.st.com/stm32mpu/wiki/STM32MP157x-DKx_-_software_distributions) with the release [STM32MPU-Ecosystem-v5.0.0](https://wiki.st.com/stm32mpu/wiki/STM32_MPU_ecosystem_release_note_-_v5.0.0) for our ${\color{green}target}$ (**STM32MP157C-DK2** Discovery kit).
 
 Therefore, this Wiki page serves as a guide to set up **Starter Package** with **STM32MPU-Ecosystem-v5.0.0** for our ${\color{green}target}$.
 
