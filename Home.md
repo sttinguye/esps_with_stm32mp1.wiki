@@ -182,33 +182,41 @@ STM32MPU Embedded Software comes with 3 Packages: _Starter Package_, _Developer 
 
 ### 2.3.1. Starter Package
 
-* To quickly and easily start with any STM32MP microprocessor device.
-* This Package is generated from the Distribution Package.
+* To start with any STM32MP microprocessor as fast as possible.
+* This Package is generated from the **Distribution Package**.
 
-_Image source:_ [STM32MP15 Discovery kits - Starter Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package)
+Briefly, **Starter Package** includes the software image for the **STM32MPU Embedded Software distribution**, which includes:
+  * the binaries for the [OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/OpenSTLinux_distribution).
+  * firmware example(s) for the [STM32Cube MPU Packages](https://wiki.st.com/stm32mpu/wiki/Category:STM32Cube_MPU_Packages).
 
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/a75aca89-93c3-4b36-b5a6-a0fba89b800d)
+The following image illustrates the concept. _Image source_: [Starter Package](https://wiki.st.com/stm32mpu/wiki/File:STM32_MPU_Embedded_Software_Starter_Package.png).
 
-Starter Package contains:
-* ST flashable images (Yocto based images).
+![STM32_MPU_Embedded_Software_Starter_Package](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/09d65853-5ccd-4c40-9540-652c31e57fed)
 
 ### 2.3.2. Developer Package
 
-* To add your own developments on top of the STM32MPU Embedded Software distribution, or to replace the Starter Package pre-built binaries.
-* This Package is generated from the Distribution Package.
+* To add your own developments on top of the **Starter Package** pre-built binaries.
+* This Package is generated from the **Distribution Package**.
 
-Developer Package contains:
-* SDK (Toolchain + Includes)
-* Sources (Community Tarball + ST Patches + ST configs): Kernel and Boot (U-Boot, ATF)
-* STM32MP1-M4 Cube
+Briefly, **Developer Package** includes:
+1. _Software components for Arm Cortex-A development:_
+   * **Software Development Kit (SDK)**, which is based on Yocto SDK, provides _cross-development toolchain_ and more for _OpenSTLinux distribution_. You can read more about ST's [SDK for OpenSTLinux distribution](https://wiki.st.com/stm32mpu/wiki/SDK_for_OpenSTLinux_distribution).
+   * Source code for:
+     * **Linux kernel**
+     * **U-Boot**
+     * **Trusted Firmware-A (TF-A)**
+     * **Open source Trusted Execution Environment (OP-TEE)**
+     * and more.
 
-_Image source:_ [STM32MPU Developer Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MPU_Developer_Package)
+2. _Software components for Arm Cortex-M development:_ the **STM32CubeMPU Package** including BSP, HAL, middlewares, and applications for M-core.
 
-![image](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/6bf5c10a-c785-49e8-8a68-526bf58a794d)
+The following image illustrates the content of **Developer Package**. _Image source_: [STM32MPU Developer Package](https://wiki.st.com/stm32mpu/index.php?title=STM32MPU_Developer_Package&sfr=stm32mpu)
+
+![344430884-6bf5c10a-c785-49e8-8a68-526bf58a794d](https://github.com/sttinguye/esps_with_stm32mp1/assets/131980841/22930542-f1f7-48fc-8eeb-67cee3db46e5)
 
 ### 2.3.3. Distribution Package
 
-To create your own Linux® distribution, your own Starter Package and your own Developer Package.
+To create your own Linux distribution, your own **Starter Package** and your own **Developer Package**.
 
 _Image source:_ [STM32MPU Distribution Package](https://wiki.stmicroelectronics.cn/stm32mpu/wiki/STM32MPU_Distribution_Package)
 
