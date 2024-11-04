@@ -4,6 +4,28 @@ Therefore, this Wiki page serves as a guide to set up **Starter Package** with *
 
 
 
+# Contents
+
+1. **Starter Package content** 
+
+2. **Setup** 
+
+3. **Download software image** 
+
+4. **Flash the image** 
+
+5. **Test the target with a newly flashed SD card** \
+   5.1. Boot the target \
+   5.2. Set up Terminal \
+   5.3. Target startup sequence \
+   5.4. Test basic commands
+
+6. **Transfer files over network** \
+   6.1. Upload a file from host machine to target \
+   6.2. Download a file from target to host machine \
+
+
+
 # 1. Starter Package content
 
 Briefly, **Starter Package** includes the software image for the **STM32MPU Embedded Software distribution**, which includes:
@@ -528,7 +550,7 @@ ssh root@192.168.0.107
 
 
 
-# 6. Transfer files over network (recommended method)
+# 6. Transfer files over network
 
 
 ## 6.1. Upload a file from host machine to target
